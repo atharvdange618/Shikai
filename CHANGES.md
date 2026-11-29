@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## v1.10.0 (November 29, 2026)
 
-Prepared for **v1.10.0**, Android versionCode **13**. This release has not been built or published. The latest tagged release remains v1.9.0. Some earlier fixes already shipped through the v1.9.0 OTAs listed below; the new binaries will include those fixes too.
+**v1.10.0** (Android version code **13**) is available on [Google Play](https://play.google.com/store/apps/details?id=com.atharvdange618.Shikai). It includes the fixes from the v1.9.0 over-the-air updates listed below.
 
 ### Features
 
