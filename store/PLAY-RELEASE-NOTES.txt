@@ -1,0 +1,6 @@
+Mermaid diagrams now render on your phone, including offline in cached Markdown.
+Fixed contribution widget sizing, resizing and refresh errors.
+Improved shared file links, code line navigation and blame highlighting.
+Fixed release comparisons and loading long Actions job lists.
+Improved credential storage errors, notification alerts and offline caching.
+Enabled Android predictive back in this release.

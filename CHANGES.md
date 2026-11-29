@@ -2,10 +2,15 @@
 
 ## Unreleased
 
-These changes are on `main`. The latest tagged release is v1.9.0, and the active production Android OTA was built from `823ee52`.
+Prepared for **v1.10.0**, Android versionCode **13**. This release has not been built or published. The latest tagged release remains v1.9.0. Some earlier fixes already shipped through the v1.9.0 OTAs listed below; the new binaries will include those fixes too.
+
+### Features
+
+- **Offline Mermaid diagrams** render on device with Pele. Supported diagrams in cached Markdown no longer need a network download to render. Unsupported diagrams stay readable as source. Nested and indented fences render in the local preview too. [#61](https://github.com/atharvdange618/Shikai/pull/61)
 
 ### Fixes
 
+- **Contribution widget** keeps its current data when a refresh fails, handles empty JSON responses without an unhandled rejection, and uses the launcher's dimensions after app and background updates. Resizing redraws the graph instead of leaving tiny cells in a larger widget. [Widget fixes](https://github.com/atharvdange618/Shikai/commit/11a7c38)
 - **Release Compare** finds the previous published release across pages, including when you open a release directly from a shared link. [#51](https://github.com/atharvdange618/Shikai/issues/51)
 - **Screen headers** apply titles and actions in the route's layout phase. Setup failures now reach the app's error handling. [#52](https://github.com/atharvdange618/Shikai/issues/52)
 - **Blame highlighting** uses the file viewer's tokenizer. Multiline syntax keeps its color across commit ranges, with source line numbers and attribution intact. [#53](https://github.com/atharvdange618/Shikai/issues/53)
@@ -20,7 +25,7 @@ These changes are on `main`. The latest tagged release is v1.9.0, and the active
 
 ### Build and development
 
-- Android predictive back is enabled in source and takes effect in a new Android build. [Android config change](https://github.com/atharvdange618/Shikai/commit/f239f25)
+- Android predictive back is enabled for the new v1.10.0 binary. Existing v1.9.0 installs cannot receive this manifest change through an OTA. [Android config change](https://github.com/atharvdange618/Shikai/commit/f239f25)
 - Source comment checks now run with lint and in the pre-commit hook. Implementation rationale belongs in the decision log. [Lint change](https://github.com/atharvdange618/Shikai/commit/62bc27f) · [D-047](notes/DECISIONS.md#d-047-store-implementation-rationale-in-adrs-and-ratchet-down-source-comments)
 
 ## v1.9.0 OTA updates (November 11, 2026)

@@ -12,6 +12,7 @@ const widgetConfig: WithAndroidWidgetsParams = {
       minHeight: "110dp",
       targetCellWidth: 4,
       targetCellHeight: 2,
+      resizeMode: "horizontal|vertical",
       description: "Your GitHub contribution streak and activity graph",
       previewImage: "./assets/widget-preview/contribution.png",
       updatePeriodMillis: 30 * 60 * 1000,
@@ -23,7 +24,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: "Shikai",
   slug: "shikai",
-  version: "1.9.0",
+  version: "1.10.0",
   orientation: "portrait",
   icon: "./assets/images/icon.png",
   scheme: "shikai",
@@ -39,7 +40,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     },
     predictiveBackGestureEnabled: true,
     package: "com.atharvdange618.Shikai",
-    versionCode: 12,
+    versionCode: 13,
     intentFilters: [
       {
         action: "VIEW",
