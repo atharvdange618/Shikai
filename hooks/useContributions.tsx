@@ -1,12 +1,10 @@
 import { getContributionStats } from "@/lib/contribution-stats";
 import { fetchContributionGraph } from "@/lib/github-graphql";
 import { queryKeys } from "@/lib/query-client";
-import { fetchContributionsForWidget } from "@/lib/widget-data";
+import { refreshContributionWidget } from "@/lib/widget-refresh";
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { AppState } from "react-native";
-import { requestWidgetUpdate } from "react-native-android-widget";
-import { ContributionWidget } from "@/widgets/ContributionWidget";
 
 export const contributionsQueryOptions = queryOptions({
   queryKey: queryKeys.contributions(),
@@ -48,30 +46,9 @@ export function useContributions() {
 
   useEffect(() => {
     if (query.data?.weeks.length) {
-      requestWidgetUpdate({
-        widgetName: "ContributionGraph",
-        renderWidget: async () => {
-          const data = await fetchContributionsForWidget();
-          if (data) {
-            return (
-              <ContributionWidget
-                totalContributions={data.totalContributions}
-                weeks={data.weeks}
-                currentStreak={data.currentStreak}
-                longestStreak={data.longestStreak}
-              />
-            );
-          }
-          return (
-            <ContributionWidget
-              totalContributions={0}
-              weeks={[]}
-              currentStreak={0}
-              longestStreak={0}
-            />
-          );
-        },
-      }).catch(() => console.error("Could not update the contribution widget"));
+      refreshContributionWidget().catch(() =>
+        console.warn("Could not update the contribution widget"),
+      );
     }
   }, [query.data?.weeks.length]);
 

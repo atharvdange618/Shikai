@@ -31,7 +31,7 @@ import { clearAllMMKV } from "@/lib/mmkv";
 import { prefetchOverview } from "@/lib/prefetch";
 import { queryClient, queryKeys } from "@/lib/query-client";
 import { persistSessionCredentials } from "@/lib/session";
-import { fetchContributionsForWidget } from "@/lib/widget-data";
+import { refreshContributionWidget } from "@/lib/widget-refresh";
 import {
   clearPendingAuth,
   CredentialStorageError,
@@ -40,8 +40,6 @@ import {
 } from "@/lib/secure-storage";
 import { useAuthStore } from "@/stores/auth.store";
 import { useSignInStore } from "@/stores/signin.store";
-import { ContributionWidget } from "@/widgets/ContributionWidget";
-import { requestWidgetUpdate } from "react-native-android-widget";
 
 const CLIENT_ID = process.env.EXPO_PUBLIC_GITHUB_CLIENT_ID!;
 const APP_SLUG = process.env.EXPO_PUBLIC_GITHUB_APP_SLUG!;
@@ -224,30 +222,9 @@ export default function SignInScreen() {
       queryClient.clear();
       queryClient.setQueryData(queryKeys.user(), user);
       prefetchOverview(queryClient, user.login);
-      requestWidgetUpdate({
-        widgetName: "ContributionGraph",
-        renderWidget: async () => {
-          const data = await fetchContributionsForWidget();
-          if (data) {
-            return (
-              <ContributionWidget
-                totalContributions={data.totalContributions}
-                weeks={data.weeks}
-                currentStreak={data.currentStreak}
-                longestStreak={data.longestStreak}
-              />
-            );
-          }
-          return (
-            <ContributionWidget
-              totalContributions={0}
-              weeks={[]}
-              currentStreak={0}
-              longestStreak={0}
-            />
-          );
-        },
-      }).catch(() => console.error("Could not update the contribution widget"));
+      refreshContributionWidget().catch(() =>
+        console.warn("Could not update the contribution widget"),
+      );
     },
     [setToken, setUser, setPat],
   );

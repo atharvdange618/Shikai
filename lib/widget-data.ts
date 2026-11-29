@@ -45,7 +45,9 @@ export interface WidgetContributionData {
 
 export async function fetchContributionsForWidget(): Promise<WidgetContributionData | null> {
   const token = await getStoredToken();
-  if (!token) return null;
+  if (!token) {
+    return { totalContributions: 0, weeks: [], currentStreak: 0, longestStreak: 0 };
+  }
 
   const response = await fetch(GRAPHQL_URL, {
     method: "POST",

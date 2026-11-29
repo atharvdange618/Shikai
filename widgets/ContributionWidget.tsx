@@ -33,8 +33,8 @@ interface Props {
   currentStreak: number;
   longestStreak: number;
   themeColors?: WidgetThemeColors;
-  widgetWidth?: number;
-  widgetHeight?: number;
+  widgetWidth: number;
+  widgetHeight: number;
 }
 
 function levelColor(
@@ -75,8 +75,8 @@ export function ContributionWidget({
   currentStreak,
   longestStreak,
   themeColors = DEFAULT_WIDGET_COLORS,
-  widgetWidth = 250,
-  widgetHeight = 110,
+  widgetWidth,
+  widgetHeight,
 }: Props) {
   const c = themeColors;
   const { cellSize, weeksToShow } = calcLayout(widgetWidth, widgetHeight);

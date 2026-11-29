@@ -1,6 +1,6 @@
 import React from "react";
 
-import { requestWidgetUpdate } from "react-native-android-widget";
+import { getWidgetInfo, requestWidgetUpdate } from "react-native-android-widget";
 import { themes, type ThemeName } from "../constants/themes";
 import { ContributionWidget, type WidgetThemeColors } from "../widgets/ContributionWidget";
 import { fetchContributionsForWidget } from "./widget-data";
@@ -20,22 +20,23 @@ export function colorsForTheme(themeName: ThemeName): WidgetThemeColors {
 }
 
 /**
- * Push updated widget colours immediately when the user changes their theme.
- * Safe to call from any screen — does not depend on the headless task context.
+ * Fetch contribution data before handing a synchronous renderer to the widget library.
  */
-export async function refreshWidgetTheme(themeName: ThemeName): Promise<void> {
-  const themeColors = colorsForTheme(themeName);
+export async function refreshContributionWidget(themeName?: ThemeName): Promise<void> {
+  if ((await getWidgetInfo("ContributionGraph")).length === 0) return;
+  const themeColors = themeName ? colorsForTheme(themeName) : undefined;
   const data = await fetchContributionsForWidget();
+  if (!data) return;
 
   await requestWidgetUpdate({
     widgetName: "ContributionGraph",
     widgetNotFound: () => {},
     renderWidget: (widgetInfo) => (
       <ContributionWidget
-        totalContributions={data?.totalContributions ?? 0}
-        weeks={data?.weeks ?? []}
-        currentStreak={data?.currentStreak ?? 0}
-        longestStreak={data?.longestStreak ?? 0}
+        totalContributions={data.totalContributions}
+        weeks={data.weeks}
+        currentStreak={data.currentStreak}
+        longestStreak={data.longestStreak}
         themeColors={themeColors}
         widgetWidth={widgetInfo.width}
         widgetHeight={widgetInfo.height}

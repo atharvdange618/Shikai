@@ -37,7 +37,7 @@ import { format24HourTime, relativeTime } from "@/lib/utils";
 import { AvatarSize, FontFamily, FontSize, IconSize, Radius, Spacing } from "@/constants/theme";
 import { themeList, type ColorTokens } from "@/constants/themes";
 import { useThemeContext } from "@/contexts/ThemeContext";
-import { refreshWidgetTheme } from "@/lib/widget-refresh";
+import { refreshContributionWidget } from "@/lib/widget-refresh";
 import { useAuthStore } from "@/stores/auth.store";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -294,7 +294,7 @@ export default function SettingsScreen() {
                   ]}
                   onPress={() => {
                     setThemeName(t.name);
-                    refreshWidgetTheme(t.name).catch(() => {});
+                    refreshContributionWidget(t.name).catch(() => {});
                   }}
                   accessibilityRole="radio"
                   accessibilityState={{ selected: isActive }}

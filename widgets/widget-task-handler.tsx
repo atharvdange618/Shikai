@@ -20,18 +20,21 @@ export async function widgetTaskHandler(props: WidgetTaskHandlerProps) {
 
   switch (props.widgetAction) {
     case "WIDGET_ADDED":
-    case "WIDGET_UPDATE": {
-      const [data, themeColors] = await Promise.all([
-        fetchContributionsForWidget(),
-        Promise.resolve(getWidgetColors()),
-      ]);
+    case "WIDGET_UPDATE":
+    case "WIDGET_RESIZED": {
+      const data = await fetchContributionsForWidget().catch(() => {
+        console.warn("Could not update the contribution widget");
+        return null;
+      });
+      if (!data) return;
+      const themeColors = getWidgetColors();
 
       props.renderWidget(
         <ContributionWidget
-          totalContributions={data?.totalContributions ?? 0}
-          weeks={data?.weeks ?? []}
-          currentStreak={data?.currentStreak ?? 0}
-          longestStreak={data?.longestStreak ?? 0}
+          totalContributions={data.totalContributions}
+          weeks={data.weeks}
+          currentStreak={data.currentStreak}
+          longestStreak={data.longestStreak}
           themeColors={themeColors}
           widgetWidth={widgetInfo.width}
           widgetHeight={widgetInfo.height}
@@ -39,7 +42,6 @@ export async function widgetTaskHandler(props: WidgetTaskHandlerProps) {
       );
       break;
     }
-    case "WIDGET_RESIZED":
     case "WIDGET_DELETED":
     case "WIDGET_CLICK":
     default:

@@ -509,3 +509,15 @@ The comment rule uses Oxlint's own JavaScript and TypeScript comment tokens. It 
 **Rejected.** The full `pele` entry, 268 KB gzip against 120 KB for the nine registered types; the long tail is 24 types that rarely appear. Shipping the renderer inside the WebView would put 733 KB of JavaScript in every page.
 
 **Consequences.** The app uses the same TanStack Markdown parser as the website so it can find fences inside quotes and lists. The local preview formats the surrounding Markdown, escapes raw HTML and displays labels for links and images. Pele renders with links and images disabled so diagram authors cannot cause network requests. A successful GitHub response replaces the local preview with GitHub's HTML and keeps link, copy, height reporting and anchor behavior. Adding a diagram type takes one import and one argument to `register()`.
+
+## D-049: Fetch widget data before rendering
+
+**Date.** 2026-11-29. **Status.** Accepted.
+
+**Context.** SHIKAI-4 reported an unhandled JSON parse rejection after a successful GraphQL HTTP response. An empty HTTP 200 response reproduces the error in the emulator's widget fetch. The installed `react-native-android-widget` 0.20.3 invokes render callbacks with `forEach(async ...)` without awaiting them, so a catch on `requestWidgetUpdate()` cannot catch a rejected async renderer.
+
+**Decision.** Overview, sign-in and theme changes use `refreshContributionWidget()`. It checks for installed widgets, fetches once before requesting an update and supplies a synchronous renderer. Callers catch refresh failures. The background task catches fetch failures too. Missing calendar data and failed refreshes leave the current widget intact rather than replacing its contribution counts with zeros. With no stored session, the fetch helper returns empty contribution data so a refresh still clears the previous account's widget. Warnings use fixed text without response bodies or credentials.
+
+**Consequences.** A failed refresh can leave stale data or delay the first widget render until a later update. HTTP 200 alone does not establish that a response contains valid JSON. The production event does not establish why the response was incomplete; no GitHub, network or Expo cause has been confirmed.
+
+**Sizing.** Overview and sign-in previously omitted widget dimensions, so their updates used a 250 × 110 fallback and reduced cells to 4 dp even in a larger widget. Adding or resetting the widget used the launcher's dimensions, which explains the different layout after a reset. Dimensions are now required component props, all refresh paths pass the launcher's width and height, and `WIDGET_RESIZED` redraws the graph for its new size.
