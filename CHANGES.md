@@ -28,6 +28,12 @@
 - Android predictive back is enabled for the new v1.10.0 binary. Existing v1.9.0 installs cannot receive this manifest change through an OTA. [Android config change](https://github.com/atharvdange618/Shikai/commit/f239f25)
 - Source comment checks now run with lint and in the pre-commit hook. Implementation rationale belongs in the decision log. [Lint change](https://github.com/atharvdange618/Shikai/commit/62bc27f) · [D-047](notes/DECISIONS.md#d-047-store-implementation-rationale-in-adrs-and-ratchet-down-source-comments)
 
+## v1.10.0 OTA update (December 1, 2026)
+
+Production Android update for runtime 1.10.0.
+
+- **Route prefetching** no longer crashes the app when a press lands before the navigation container mounts. Every list screen warms its route on press-in, and that call now fails quietly instead of reaching React Native's fatal error handler. Update group `e11e8904-2179-4fbc-9709-7e5e14b29e37`. [Update source](https://github.com/atharvdange618/Shikai/commit/4c980f6) · [D-050](notes/DECISIONS.md#d-050-route-prefetch-never-throws-when-the-router-is-unbound)
+
 ## v1.9.0 OTA updates (November 11, 2026)
 
 Both updates went to the production channel for Android runtime 1.9.0.
