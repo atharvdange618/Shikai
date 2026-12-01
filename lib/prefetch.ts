@@ -24,8 +24,15 @@ import { queryKeys } from "@/lib/query-client";
 import { useAuthStore } from "@/stores/auth.store";
 import type { GitHubRepo, GitHubTreeItem } from "@/types/github.types";
 
+/**
+ * Warms a route while the press is still in progress. Prefetching only saves time, so a router
+ * that has not finished its first render (the imperative router throws until a navigation
+ * container mounts, and throws again after one unmounts) is a no-op instead of a crash.
+ */
 export function prefetchRoute(href: string) {
-  router.prefetch(href as Parameters<typeof router.prefetch>[0]);
+  try {
+    router.prefetch(href as Parameters<typeof router.prefetch>[0]);
+  } catch {}
 }
 
 export function prefetchRepoDetails(queryClient: QueryClient, owner: string, repo: string) {

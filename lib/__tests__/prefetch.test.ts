@@ -93,3 +93,19 @@ describe("prefetch and the GitHub rate limit", () => {
     expect(m.routerPrefetch).toHaveBeenCalledWith("/repo/1");
   });
 });
+
+describe("prefetchRoute before the router mounts", () => {
+  it("swallows the error an unbound router throws", () => {
+    m.routerPrefetch.mockImplementationOnce(() => {
+      throw new Error("The imperative router is unavailable before the first render has finished.");
+    });
+
+    expect(() => prefetchRoute("/repo/1")).not.toThrow();
+  });
+
+  it("keeps prefetching once the router is bound", () => {
+    prefetchRoute("/repo/2");
+
+    expect(m.routerPrefetch).toHaveBeenCalledWith("/repo/2");
+  });
+});
