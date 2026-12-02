@@ -166,10 +166,10 @@ const Dark: Theme = {
     star: "#FACC15",
 
     contributeEmpty: "#161B22",
-    contributeL1: "#0E4429",
-    contributeL2: "#006D32",
-    contributeL3: "#26A641",
-    contributeL4: "#39D353",
+    contributeL1: "#003820",
+    contributeL2: "#00602D",
+    contributeL3: "#10983D",
+    contributeL4: "#27D545",
 
     tabBarBackground: "#161B22",
     tabBarBorder: "#30363D",
@@ -240,7 +240,7 @@ const Dracula: Theme = {
   label: "Dracula",
   isDark: true,
   colors: {
-    background: "#282A36",
+    background: "#181818",
     backgroundSubtle: "#21222C",
 
     surface: "#343746",
@@ -277,11 +277,11 @@ const Dracula: Theme = {
 
     star: "#F1FA8C",
 
-    contributeEmpty: "#343746",
-    contributeL1: "#42265E",
-    contributeL2: "#622E82",
-    contributeL3: "#82369E",
-    contributeL4: "#BD40C0",
+    contributeEmpty: "#282A36",
+    contributeL1: "#44475A",
+    contributeL2: "#6272A4",
+    contributeL3: "#BD93F9",
+    contributeL4: "#FF79C6",
 
     tabBarBackground: "#343746",
     tabBarBorder: "#6272A4",
