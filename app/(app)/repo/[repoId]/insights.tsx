@@ -170,7 +170,7 @@ function ActivityBars({
             style={[
               s.bar,
               w.total === 0
-                ? { height: 2, backgroundColor: colors.contributeEmpty }
+                ? { height: 2, backgroundColor: colors.borderSubtle }
                 : {
                     height: Math.max(3, (w.total / max) * BAR_CHART_HEIGHT),
                     backgroundColor: colors.accent,
