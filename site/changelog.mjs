@@ -18,7 +18,7 @@ export const changelogCodeTheme = createThemeCss({
   lineNumbersSelector: ".changelog .tm-code--line-numbers",
 });
 
-/** @typedef {{ title: string, id: string, tag: string | null, notes: import("@tanstack/markdown").BlockNode[] }} Release */
+/** @typedef {{ title: string, id: string, tag: string | null, date: string | null, notes: import("@tanstack/markdown").BlockNode[] }} Release */
 
 /** @param {string} markdown */
 export function renderChangelog(markdown) {
@@ -40,10 +40,11 @@ export function renderChangelog(markdown) {
     }
     const title = titles.get(block.id ?? "");
     if (!title) throw new Error("A Shikai changelog section is missing its title.");
-    const name = title.replace(/ \([^)]*\)$/, "");
+    const datedTitle = /^(.*?) \(([^)]*)\)$/.exec(title);
+    const name = datedTitle?.[1] ?? title;
     const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
     const tag = /^v\d+\.\d+\.\d+$/.test(name) ? name : null;
-    entries.push({ title, id, tag, notes: [] });
+    entries.push({ title, id, tag, date: datedTitle?.[2] ?? null, notes: [] });
   }
 
   const latest = entries.find((entry) => entry.tag);
@@ -61,14 +62,21 @@ export function renderChangelog(markdown) {
 
   /** @param {Release} entry @param {"h2" | "h3"} heading */
   function article(entry, heading) {
-    const links =
-      entry === latest
-        ? `<div class="release-links">
-          <a class="button" href="https://play.google.com/store/apps/details?id=com.atharvdange618.Shikai">Get Shikai on Google Play</a>
-          <a class="text-link" href="${repo}/releases/tag/${entry.tag}">View GitHub release</a>
-        </div>`
-        : "";
     const title = entry.id === "unreleased" ? "In development" : escapeHtml(entry.title);
+    const summary =
+      entry === latest && entry.tag
+        ? `<header class="release-summary">
+          <div class="release-topline">
+            <${heading}>${escapeHtml(entry.tag)}</${heading}>
+            <span class="release-state">Latest release</span>
+          </div>
+          ${entry.date ? `<p class="release-date">${escapeHtml(entry.date)}</p>` : ""}
+          <div class="release-links">
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.atharvdange618.Shikai">Get on Google Play</a>
+            <a class="btn ghost" href="${repo}/releases/tag/${entry.tag}">View GitHub release</a>
+          </div>
+        </header>`
+        : `<${heading}><a href="#${entry.id}">${title}</a></${heading}>`;
     /** @type {Release["notes"]} */
     const children = entry.notes.map((block) =>
       heading === "h3" && block.type === "heading" && block.depth === 3
@@ -77,8 +85,7 @@ export function renderChangelog(markdown) {
     );
     const notes = renderHtml({ type: "root", children }, { highlighter });
     return `<section class="release${entry === latest ? " release-latest" : ""}" id="${entry.id}">
-      <${heading}><a href="#${entry.id}">${entry === latest ? "Latest tagged release · " : ""}${title}</a></${heading}>
-      ${links}${notes}
+      ${summary}${notes}
     </section>`;
   }
 

@@ -28,13 +28,25 @@ Initial release with <em>literal text</em>.
 
   it("leads with the tagged release and keeps OTA and upcoming work distinct", () => {
     const { body, contents } = renderChangelog(sample.replaceAll("\n", "\r\n"));
-    expect(body).toContain("Latest tagged release · v2.0.0 (November 7, 2026)");
+    expect(body).toContain('<section class="release release-latest" id="v2-0-0">');
+    expect(body).toContain("<h2>v2.0.0</h2>");
+    expect(body).toContain('<span class="release-state">Latest release</span>');
+    expect(body).toContain('<p class="release-date">November 7, 2026</p>');
+    expect(body).toContain(
+      'href="https://play.google.com/store/apps/details?id=com.atharvdange618.Shikai"',
+    );
     expect(body).toContain('href="https://github.com/atharvdange618/Shikai/releases/tag/v2.0.0"');
     expect(body.indexOf('id="v2-0-0"')).toBeLessThan(body.indexOf('id="v2-0-0-ota-update"'));
     expect(body.indexOf('id="unreleased"')).toBeLessThan(body.indexOf('id="release-history"'));
     expect(contents).toContain('href="#unreleased">In development');
     expect(contents).toContain('href="#release-history"');
     expect(body).toContain('<h3><a href="#v1-0-0">v1.0.0</a></h3>');
+  });
+
+  it("keeps the latest release readable when its heading has no date", () => {
+    const { body } = renderChangelog("## v2.0.0\n\nRelease notes.");
+    expect(body).toContain("<h2>v2.0.0</h2>");
+    expect(body).not.toContain('class="release-date"');
   });
 
   it("renders release formatting and preserves repo links without inserting raw HTML", () => {

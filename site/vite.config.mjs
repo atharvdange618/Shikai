@@ -19,25 +19,22 @@ const policies = new Map([
   [normalizePath(entries[2]), path("../docs/delete-data.html")],
 ]);
 
-const header = `<a class="skip-link" href="#main">Skip to content</a>
-<header class="wrap site-header">
-  <a class="brand" href="/"><img src="/assets/icon.png" width="36" height="36" alt="" />Shikai</a>
-  <nav aria-label="Main navigation">
-    <a href="/#tour">Product tour</a>
-    <a href="/changelog/">Changelog</a>
-    <a href="https://github.com/atharvdange618/Shikai">GitHub</a>
-  </nav>
-</header>`;
+const header = `<a class="btn skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation"><div class="w">
+  <a class="logo" href="/"><img class="mark" src="/assets/icon.png" width="28" height="28" alt="" /><span>Shikai</span><small lang="ja">始解</small></a>
+  <div class="links"><a href="/#tour">Product tour</a><a href="/#themes">Themes</a><a href="/changelog/">Changelog</a><a href="https://github.com/atharvdange618/Shikai">GitHub</a></div>
+  <a class="btn sm" href="https://play.google.com/store/apps/details?id=com.atharvdange618.Shikai">Get the app</a>
+</div></nav>`;
 
-const footer = `<footer class="wrap site-footer">
-  <a class="brand" href="/"><img src="/assets/icon.png" width="32" height="32" alt="" />Shikai</a>
-  <nav aria-label="Footer navigation">
-    <a href="/privacy/">Privacy Policy</a>
-    <a href="/delete-data/">Delete Data</a>
-    <a href="/terms/">Terms of Service</a>
-    <a href="https://x.com/atharvdangedev">Atharv Dange</a>
-  </nav>
-</footer>`;
+const footer = `<div class="w"><footer>
+  <span>MIT. The Shikai name and logo aren’t licensed for forks.</span>
+  <nav class="fl" aria-label="Footer navigation"><a href="/privacy/">Privacy Policy</a><a href="/delete-data/">Delete Data</a><a href="/terms/">Terms of Service</a><a href="mailto:atharvdange618@gmail.com">Contact</a><a href="https://x.com/atharvdangedev">Atharv Dange</a></nav>
+</footer></div>`;
+
+const sharedHead = `<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script type="module" src="/src/theme.ts"></script>`;
 
 export default defineConfig({
   appType: "mpa",
@@ -49,6 +46,7 @@ export default defineConfig({
         order: "pre",
         handler(html, context) {
           const page = html
+            .replace("</head>", () => sharedHead + "\n</head>")
             .replace("<!-- site-header -->", () => header)
             .replace("<!-- site-footer -->", () => footer);
           const filename = normalizePath(context.filename);
@@ -66,7 +64,11 @@ export default defineConfig({
           if (!source) return page;
 
           const { title, updated, body, sections } = readPolicy(readFileSync(source, "utf8"));
-          const contents = sections
+          const websiteSection =
+            filename === normalizePath(entries[1])
+              ? [{ id: "website-preview", label: "Website contribution preview" }]
+              : [];
+          const contents = [...sections, ...websiteSection]
             .map(({ id, label }) => `<li><a href="#${id}">${label}</a></li>`)
             .join("");
           return page
