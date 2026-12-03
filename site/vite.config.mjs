@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { defineConfig, normalizePath } from "vite";
+import { escapeHtml } from "@tanstack/highlight/core";
+import { defineConfig, loadEnv, normalizePath } from "vite";
 
 import { changelogCodeTheme, renderChangelog } from "./changelog.mjs";
 import { renderPolicy } from "./policies.mjs";
@@ -50,41 +51,55 @@ const initialTheme = `<script>
     /^(light|dark|tokyo|dracula|atom)$/.test(savedTheme ?? "") ? savedTheme : systemTheme;
 </script>`;
 
-export default defineConfig({
-  appType: "mpa",
-  build: { rolldownOptions: { input: entries } },
-  plugins: [
-    {
-      name: "shikai-site-html",
-      transformIndexHtml: {
-        order: "pre",
-        handler(html, context) {
-          const filename = normalizePath(context.filename);
-          const page = html
-            .replace("<head>", () => "<head>\n" + initialTheme)
-            .replace("</head>", () => sharedHead + "\n</head>")
-            .replace("<!-- site-header -->", () => header(filename === normalizePath(storyPage)))
-            .replace("<!-- site-footer -->", () => footer);
-          if (filename === normalizePath(changelogPage)) {
-            const { contents, body } = renderChangelog(readFileSync(path("../CHANGES.md"), "utf8"));
-            return {
-              html: page
-                .replace("<!-- changelog-contents -->", () => contents)
-                .replace("<!-- changelog-body -->", () => body),
-              tags: [{ tag: "style", children: changelogCodeTheme, injectTo: "head" }],
-            };
-          }
+export default defineConfig(({ command, mode }) => {
+  const { VITE_TELEMETRY_TENANT_ID, VITE_TELEMETRY_API_KEY } = loadEnv(
+    mode,
+    path("./"),
+    "VITE_TELEMETRY_",
+  );
+  const telemetry =
+    command === "build" && VITE_TELEMETRY_TENANT_ID && VITE_TELEMETRY_API_KEY
+      ? `<script defer src="https://usetelemetry.hogyoku.cloud/analytics.js" data-tenant-id="${escapeHtml(VITE_TELEMETRY_TENANT_ID)}" data-api-key="${escapeHtml(VITE_TELEMETRY_API_KEY)}"></script>\n`
+      : "";
 
-          const source = policies.get(filename);
-          if (!source) return page;
+  return {
+    appType: "mpa",
+    build: { rolldownOptions: { input: entries } },
+    plugins: [
+      {
+        name: "shikai-site-html",
+        transformIndexHtml: {
+          order: "pre",
+          handler(html, context) {
+            const filename = normalizePath(context.filename);
+            const page = html
+              .replace("<head>", () => "<head>\n" + initialTheme)
+              .replace("</head>", () => sharedHead + "\n" + telemetry + "</head>")
+              .replace("<!-- site-header -->", () => header(filename === normalizePath(storyPage)))
+              .replace("<!-- site-footer -->", () => footer);
+            if (filename === normalizePath(changelogPage)) {
+              const { contents, body } = renderChangelog(
+                readFileSync(path("../CHANGES.md"), "utf8"),
+              );
+              return {
+                html: page
+                  .replace("<!-- changelog-contents -->", () => contents)
+                  .replace("<!-- changelog-body -->", () => body),
+                tags: [{ tag: "style", children: changelogCodeTheme, injectTo: "head" }],
+              };
+            }
 
-          const { heading, contents, body } = renderPolicy(readFileSync(source, "utf8"));
-          return page
-            .replace("<!-- policy-contents -->", () => contents)
-            .replace("<!-- policy-title -->", () => heading)
-            .replace("<!-- policy-body -->", () => body);
+            const source = policies.get(filename);
+            if (!source) return page;
+
+            const { heading, contents, body } = renderPolicy(readFileSync(source, "utf8"));
+            return page
+              .replace("<!-- policy-contents -->", () => contents)
+              .replace("<!-- policy-title -->", () => heading)
+              .replace("<!-- policy-body -->", () => body);
+          },
         },
       },
-    },
-  ],
+    ],
+  };
 });

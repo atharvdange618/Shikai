@@ -1,6 +1,6 @@
 # Privacy Policy - Shikai
 
-**Last updated:** December 3, 2026
+**Last updated:** December 4, 2026
 
 ## Overview
 
@@ -45,6 +45,12 @@ This policy covers the Shikai Android app and website. Shikai shows GitHub data 
 
 - When you choose to render a graph, your browser sends the GitHub username you enter to the [GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api). This third-party service returns public contribution data. The website does not save your username or results, and the Android app does not use this service.
 - Your browser saves your theme choice locally. The website loads fonts from Google Fonts and an icon script from jsDelivr on the Story page.
+
+## Website Analytics
+
+- When enabled, Shikai uses its Telemetry service to measure page views, referring URLs, campaign tags, scroll depth, outbound link URLs and page performance. It also records browser and operating system details, language, screen size and approximate location.
+- Telemetry uses a random session ID stored in your browser tab and uses no cookies. The server uses your IP address to look up location and, with your browser details, create a pseudonymous visitor ID. It does not store the raw IP address in its database.
+- To measure page performance, your browser downloads the Web Vitals library from jsDelivr. jsDelivr receives your IP address and the site's origin.
 
 ## Data Security
 
