@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.10.0 OTA update 2 (December 3, 2026)
+
+Android update for runtime `1.10.0` on the `production` channel. Update group `8d40c8a4-e3f8-4fd7-b1c2-b227c08fddc1`. [Update source](https://github.com/atharvdange618/Shikai/commit/3a8352972e48cc8c79e2416bde90c0541445e318)
+
+- **About** presents the Privacy Policy as one tappable row and uses a single link to the GitHub repository.
+- **Contribution graphs** use updated colors in Dracula and GitHub Dark. The Insights chart makes weeks with zero commits easier to see.
+
 ## v1.10.0 (November 29, 2026)
 
 **v1.10.0** (Android version code **13**) is available on [Google Play](https://play.google.com/store/apps/details?id=com.atharvdange618.Shikai). It includes the fixes from the v1.9.0 over-the-air updates listed below.
