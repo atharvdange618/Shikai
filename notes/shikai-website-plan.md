@@ -10,7 +10,7 @@
 
 - [x] Capture Overview, a public repo, a PR overview, a diff, an Actions run, Search, and the home screen widget. Argent drove the Pixel 10 Pro emulator. Android's native screenshot command supplied fresh frames when Argent's saved images became stale.
 - [x] Use the public Shikai repo, PR #60, its Oxlint diff, and CI #155 for the repo and workflow screens. The PR shows checks and an empty review count. Search uses public React Native results.
-- [x] Review the captures and export seven WebP files under `site/assets/tour/`. Crop Overview to the contribution chart and streaks. Crop the widget to its launcher panel. The repo and workflow captures keep their headers and relevant content, and Search keeps its query and results.
+- [x] Review and export seven captures for the original screenshot tour. The site now uses HTML previews.
 - [x] **Verify** the hero graph and the diff or check detail are legible at the size they will appear on a 390 px viewport.
 
 ## 2. Build the homepage and tour · 2–3 hours
@@ -23,12 +23,13 @@
 ## 3. Recreate both policy pages · 45–75 minutes
 
 - [x] Add `site/privacy/index.html` and `site/delete-data/index.html` as HTML build entries. Apply the shared fonts, navigation, link and focus styles, and a text layout with readable line lengths. Put the deletion options near the top using the existing text and order.
-- [x] Use the published body text, headings, lists, links, and dates directly from the GitHub Pages source files at build time. Point the deletion page to the new Privacy Policy route and keep the existing external support links.
-- [x] **Verify** normalized policy body text and update dates against `docs/index.html` and `docs/delete-data.html`. Check links and section anchors. Load both routes directly with JavaScript off.
+- [x] Build Privacy and Terms from the store Markdown. Keep Delete Data's copy in its website route, with a link to the Privacy Policy and the external support links.
+- [x] **Verify** that the production policy pages include their dates, section links and text in the initial HTML response.
 
 ## 4. Verify the production build and publish · 45–60 minutes plus hosting access
 
 - [x] Verify the Vite production output locally. Run site type checks and the build. Run root lint, typecheck, and tests in Git Bash. Check asset loading, keyboard navigation, route metadata, and Google Play, GitHub, and policy links.
 - [x] Verify that the two existing GitHub Pages policy URLs still respond over HTTPS.
-- [ ] Check Play Console policy destinations before launch and test all three new URLs over HTTPS after deployment.
+- [x] Atharv confirmed on December 3, 2026 that he switched both Play Console fields to the website. Privacy Policy points to `/privacy/` and data deletion points to `/delete-data/`.
+- [ ] Verify all three website policy URLs over HTTPS after deployment.
 - [ ] Publish the site build output through the verified hosting account for `shikaihq.atharvdange.com`. Hosting access is a separate dependency. The earlier SSH attempt to the VPS was rejected.

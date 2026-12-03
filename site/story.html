@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>The story | Shikai</title>
+    <meta
+      name="description"
+      content="How Shikai started, why it only lets you look, and what it has taken to build it."
+    />
+    <meta name="theme-color" content="#0D1117" />
+    <link rel="canonical" href="https://shikaihq.atharvdange.com/story.html" />
+    <link rel="icon" href="/assets/icon.png" type="image/png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      i[data-lucide],
+      svg.lucide {
+        width: 1.15em;
+        height: 1.15em;
+        stroke-width: 1.75;
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      /* hero */
+      .hero {
+        position: relative;
+        padding: 96px 0 90px;
+        overflow: hidden;
+      }
+      .kanji {
+        position: absolute;
+        right: -8px;
+        top: -30px;
+        writing-mode: vertical-rl;
+        font:
+          800 clamp(220px, 30vw, 420px)/0.9 "Shippori Mincho",
+          serif;
+        color: var(--bg2);
+        user-select: none;
+        z-index: 0;
+        transition: color 0.5s;
+      }
+      .hero .w {
+        position: relative;
+      }
+      .hero h1 {
+        font-size: clamp(46px, 7.4vw, 108px);
+        letter-spacing: -0.03em;
+        max-width: 880px;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--acc);
+      }
+      .hero .lead {
+        max-width: 560px;
+        font-size: 19px;
+        color: var(--mute);
+        margin: 30px 0 0;
+      }
+      .hero .lead b {
+        color: var(--fg);
+        font-weight: 500;
+      }
+      .byline {
+        margin-top: 34px;
+        font:
+          400 12px "JetBrains Mono",
+          monospace;
+        color: var(--mute);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .byline span::before {
+        content: "/ ";
+        color: var(--acc);
+      }
+      /* sections */
+      section {
+        padding: 110px 0;
+        position: relative;
+      }
+      .cut {
+        background: var(--bg2);
+        clip-path: polygon(0 0, 100% 6vw, 100% 100%, 0 calc(100% - 6vw));
+        padding: calc(110px + 6vw) 0;
+        transition: background 0.5s;
+      }
+      .chap {
+        display: grid;
+        grid-template-columns: 90px 1fr 1.1fr;
+        gap: 36px;
+        align-items: start;
+      }
+      .chap .n {
+        font:
+          400 13px "JetBrains Mono",
+          monospace;
+        color: var(--acc);
+        padding-top: 14px;
+      }
+      .chap h2 {
+        font-size: clamp(32px, 4.4vw, 58px);
+        letter-spacing: -0.02em;
+      }
+      .chap .body p {
+        color: var(--mute);
+        margin: 0 0 18px;
+        max-width: 560px;
+      }
+      .chap .body p:last-child {
+        margin-bottom: 0;
+      }
+      .chap .body b {
+        color: var(--fg);
+        font-weight: 500;
+      }
+      .pull {
+        margin: 26px 0 0;
+        padding-left: 20px;
+        border-left: 2px solid var(--acc);
+        font:
+          500 clamp(20px, 2.2vw, 27px)/1.4 "Shippori Mincho",
+          serif;
+        max-width: 520px;
+      }
+      /* name */
+      .name {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+      .name .big {
+        font:
+          800 clamp(110px, 17vw, 230px)/1 "Shippori Mincho",
+          serif;
+        color: var(--acc);
+        writing-mode: vertical-rl;
+        letter-spacing: 0.05em;
+      }
+      .name blockquote {
+        margin: 0;
+        font:
+          500 clamp(24px, 3vw, 38px)/1.35 "Shippori Mincho",
+          serif;
+        max-width: 640px;
+      }
+      .name p {
+        color: var(--mute);
+        max-width: 560px;
+      }
+      .name p b {
+        color: var(--fg);
+        font-weight: 500;
+      }
+      /* timeline */
+      .strip {
+        padding: 16px;
+        background: var(--bg2);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        overflow-x: auto;
+        margin-bottom: 44px;
+        transition: background 0.5s;
+      }
+      .cut .strip {
+        background: var(--bg);
+      }
+      .graph {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(7, auto);
+        grid-template-columns: repeat(52, minmax(0, 1fr));
+        gap: clamp(1px, 0.25vw, 3px);
+      }
+      .graph i {
+        aspect-ratio: 1;
+        border-radius: 2px;
+        background: var(--c0);
+        opacity: 0;
+        animation: pop 0.4s forwards;
+      }
+      .graph i.l1 {
+        background: var(--c1);
+      }
+      .graph i.l2 {
+        background: var(--c2);
+      }
+      .graph i.l3 {
+        background: var(--c3);
+      }
+      .graph i.l4 {
+        background: var(--c4);
+      }
+      @keyframes pop {
+        to {
+          opacity: 1;
+        }
+      }
+      .tl {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 28px;
+        padding: 24px 0;
+        border-top: 1px solid var(--line);
+      }
+      .tl:last-of-type {
+        border-bottom: 1px solid var(--line);
+      }
+      .tl .v {
+        font:
+          500 14px "JetBrains Mono",
+          monospace;
+        color: var(--acc);
+      }
+      .tl .v small {
+        display: block;
+        margin-top: 4px;
+        font-size: 12px;
+        color: var(--mute);
+      }
+      .tl p {
+        margin: 0;
+        color: var(--mute);
+        max-width: 640px;
+      }
+      .tl p b {
+        color: var(--fg);
+        font-weight: 500;
+      }
+      .chap a,
+      .tl p a {
+        color: var(--acc);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .more {
+        margin-top: 26px;
+        font:
+          400 13px "JetBrains Mono",
+          monospace;
+        color: var(--mute);
+      }
+      .more a {
+        color: var(--acc);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      /* promises */
+      .prom {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border: 1px solid var(--line);
+      }
+      .prom div {
+        padding: 30px 24px 28px;
+        border-right: 1px solid var(--line);
+      }
+      .prom div:last-child {
+        border-right: 0;
+      }
+      .prom i,
+      .prom svg {
+        color: var(--acc);
+        margin-bottom: 18px;
+      }
+      .prom h3 {
+        font-size: 26px;
+        margin-bottom: 10px;
+      }
+      .prom p {
+        margin: 0;
+        color: var(--mute);
+        font-size: 15.5px;
+      }
+      .sec-h {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 40px;
+        align-items: end;
+        margin-bottom: 50px;
+      }
+      .sec-h h2 {
+        font-size: clamp(34px, 5vw, 66px);
+        letter-spacing: -0.02em;
+      }
+      .sec-h p {
+        color: var(--mute);
+        margin: 0;
+        max-width: 520px;
+      }
+      /* testers */
+      .crew {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        border-top: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+      }
+      .tester {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 20px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        transition: background 0.25s;
+      }
+      .tester:hover {
+        background: var(--bg2);
+      }
+      .av {
+        flex: none;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: var(--bg2);
+        border: 2px solid var(--line);
+        display: grid;
+        place-items: center;
+        font:
+          800 22px "Shippori Mincho",
+          serif;
+        color: var(--acc);
+        transition: border-color 0.25s;
+      }
+      .tester:hover .av {
+        border-color: var(--acc);
+      }
+      .tester span {
+        font:
+          400 14px "JetBrains Mono",
+          monospace;
+        color: var(--mute);
+        overflow-wrap: anywhere;
+      }
+      .tester:hover span {
+        color: var(--fg);
+      }
+      .crew-note {
+        margin-top: 26px;
+        color: var(--mute);
+        max-width: 620px;
+      }
+      /* thanks */
+      .thanks {
+        padding: 120px 0 40px;
+      }
+      .thanks h2 {
+        font-size: clamp(48px, 9vw, 140px);
+        letter-spacing: -0.03em;
+      }
+      .thanks h2 em {
+        font-style: normal;
+        color: var(--acc);
+      }
+      .thanks p {
+        color: var(--mute);
+        font-size: 19px;
+        max-width: 600px;
+        margin: 26px 0 0;
+      }
+      .sign {
+        margin-top: 28px;
+        font:
+          500 28px "Shippori Mincho",
+          serif;
+      }
+      .sign small {
+        display: block;
+        font:
+          400 12px "JetBrains Mono",
+          monospace;
+        color: var(--mute);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-top: 4px;
+      }
+      .thanks .cta {
+        margin-top: 40px;
+      }
+      .dots {
+        margin-top: 24px;
+        display: flex;
+        gap: 8px;
+      }
+      .dot {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 2px solid var(--line);
+        background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%);
+        cursor: pointer;
+        padding: 0;
+      }
+      .dot[aria-pressed="true"] {
+        border-color: var(--fg);
+      }
+      /* reveal */
+      .reveal .rv {
+        transition:
+          opacity 0.8s,
+          transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .reveal .rv:not(.in):not(:focus-within) {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      @media (max-width: 900px) {
+        .chap,
+        .sec-h,
+        .name {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        .chap .n {
+          padding-top: 0;
+        }
+        .name .big {
+          writing-mode: horizontal-tb;
+        }
+        .tl {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .prom {
+          grid-template-columns: 1fr;
+        }
+        .prom div {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .prom div:last-child {
+          border-bottom: 0;
+        }
+        .kanji {
+          opacity: 0.6;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- site-header -->
+    <main id="main" data-page="story" tabindex="-1">
+      <header class="hero" id="top">
+        <div class="kanji" aria-hidden="true">始</div>
+        <div class="w">
+          <h1>It started with a <em>conversation.</em></h1>
+          <p class="lead">
+            Shikai is the longest thing I have worked on, and the one I care about most. This page
+            is the part that
+            <b>does not fit in a changelog.</b>
+          </p>
+          <div class="byline">
+            <span>Written by Atharv</span><span>Android · Free · Open source</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="cut">
+        <div class="w">
+          <div class="chap rv">
+            <div class="n">01</div>
+            <h2>Where it began</h2>
+            <div class="body">
+              <p>
+                A mentor gave me a brief to build a GitHub dashboard in React Native and Expo. I
+                used a chat with Claude to sketch an app for looking through your GitHub work on a
+                phone. I checked in
+                <a href="https://github.com/atharvdange618/Shikai/commit/4dafe3c">the first plan</a>
+                on April 6, 2026. It ruled out edits to GitHub from day one.
+              </p>
+              <p>
+                I built the early Overview around three things I wanted to see when I opened the
+                app: my contribution streak, pinned repos and recent activity. By the second beta, I
+                could also browse issues and pull requests by state.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-top: -6vw">
+        <div class="w">
+          <div class="chap rv">
+            <div class="n">02</div>
+            <h2>The itch</h2>
+            <div class="body">
+              <p>
+                GitHub’s mobile app is built for the people doing the work: reviewing, merging,
+                triaging. Sometimes I did not want to work. I wanted to <b>look</b> at my own code.
+                Read a diff. Check a log. See the streak.
+              </p>
+              <p>
+                A phone is a bad place to make a decision you cannot undo, so I took every write
+                action out. No merge, no delete, no push.
+              </p>
+              <div class="pull">Nothing on screen can change your work.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cut">
+        <div class="w name rv">
+          <div class="big" aria-hidden="true">始解</div>
+          <div>
+            <div class="eyebrow" style="margin-bottom: 20px">始解 · shikai · “initial release”</div>
+            <blockquote>The first form a blade takes when its true name is called.</blockquote>
+            <p style="margin-top: 24px">
+              The name is a nod to <b>Bleach</b>. GitHub’s app is the full toolkit, and Shikai is
+              the first, quiet form of it.
+            </p>
+            <p>
+              It also nods to <b>field of view</b>, which is what the app gives you: a window on
+              your own work, and nothing else in the frame.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-top: -6vw">
+        <div class="w">
+          <div class="sec-h rv">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 16px">The long part</div>
+              <h2>Release by release.</h2>
+            </div>
+            <p>
+              The first beta was out five days after the first commit. After that I had to work out
+              how sign-in, notifications and pull requests should fit into a read-only app.
+            </p>
+          </div>
+
+          <div class="strip rv" aria-hidden="true">
+            <div class="graph" id="g-story"></div>
+          </div>
+
+          <div class="rv">
+            <div class="tl">
+              <div class="v">First beta<small>Apr 11, 2026</small></div>
+              <p>
+                <b>A dashboard and a file browser.</b> The first
+                <a href="https://github.com/atharvdange618/Shikai/releases/tag/v1.0.0-beta.1"
+                  >beta</a
+                >
+                had the contribution graph, repos and a profile card. The first stable release
+                followed in May.
+              </p>
+            </div>
+            <div class="tl">
+              <div class="v">GitHub sign-in<small>May 2026</small></div>
+              <p>
+                The early builds asked everyone to make a personal access token. I switched to
+                <a href="https://github.com/atharvdange618/Shikai/commit/2e30c35"
+                  >GitHub App sign-in</a
+                >
+                so users could log in through the browser and Shikai could ask for read-only access
+                to their repos.
+              </p>
+            </div>
+            <div class="tl">
+              <div class="v">v1.2–v1.3<small>Jul–Aug 2026</small></div>
+              <p>
+                A token became optional for people who wanted notifications. I added global search,
+                offline support and a
+                <a href="https://github.com/atharvdange618/Shikai/commit/cabf5f1"
+                  >home screen widget</a
+                >
+                so I could see my streak without opening the app.
+              </p>
+            </div>
+            <div class="tl">
+              <div class="v">v1.4–v1.5<small>Sep–Oct 2026</small></div>
+              <p>
+                GitHub links started opening the matching screen in Shikai. I added blame, file
+                history and Actions logs so I could trace a change or read a failed job on my phone.
+                When Google Play’s review environment couldn’t finish the browser sign-in, I added
+                <a href="https://github.com/atharvdange618/Shikai/commit/b31dd0e">token sign-in</a>
+                as a second way in.
+              </p>
+            </div>
+            <div class="tl">
+              <div class="v">v1.6–v1.7<small>Oct–Nov 2026</small></div>
+              <p>
+                Repos got a year of commit activity. Review requests and mentions could alert me in
+                the background, and a patch could finally use the full screen.
+              </p>
+            </div>
+            <div class="tl">
+              <div class="v">v1.8–v1.9<small>Nov 2026</small></div>
+              <p>
+                I upgraded Expo and
+                <a href="https://github.com/atharvdange618/Shikai/issues/42"
+                  >split up the pull request screen</a
+                >. Files, review threads, commits and checks each got their own view. The
+                description and conversation stayed on the overview so a long check log could never
+                bury them.
+              </p>
+            </div>
+            <div class="tl">
+              <div class="v">v1.10.0<small>Nov 29, 2026</small></div>
+              <p>
+                Mermaid diagrams began rendering on the phone. If a Markdown file is already cached,
+                its supported diagrams open offline too.
+              </p>
+            </div>
+          </div>
+          <div class="more rv">
+            Every release, in full:
+            <a href="/changelog/">the changelog</a>.
+          </div>
+        </div>
+      </section>
+
+      <section class="cut">
+        <div class="w">
+          <div class="sec-h rv">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 16px">What I promised myself</div>
+              <h2>Three things that stay.</h2>
+            </div>
+            <p>
+              I made these early, before anyone else was using it. They are easier to keep when you
+              decide them first.
+            </p>
+          </div>
+          <div class="prom rv">
+            <div>
+              <i data-lucide="eye"></i>
+              <h3>Read only</h3>
+              <p>
+                Shikai will not gain a button that merges, closes or deletes. Looking is the whole
+                job.
+              </p>
+            </div>
+            <div>
+              <i data-lucide="ban"></i>
+              <h3>No ads</h3>
+              <p>
+                Your repos are not a place to sell anything. Shikai is free and will stay that way.
+              </p>
+            </div>
+            <div>
+              <i data-lucide="code-2"></i>
+              <h3>Open source</h3>
+              <p>
+                MIT licensed. You can read every line, and you do not have to take my word for any
+                of this.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-top: -6vw">
+        <div class="w">
+          <div class="sec-h rv">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 16px">Early testers</div>
+              <h2>You gave Shikai a chance.</h2>
+            </div>
+            <p>
+              I was used to seeing Shikai on my own phone. It meant a lot to know you wanted to try
+              it on yours, back when I was still figuring out what it could be.
+            </p>
+          </div>
+          <div class="crew rv" id="crew"></div>
+          <p class="crew-note rv">
+            I wanted your names here because you’re part of how I remember those first days. Thank
+            you for being there.
+          </p>
+        </div>
+      </section>
+
+      <div class="w thanks" style="margin-top: -3vw">
+        <div class="rv">
+          <div class="eyebrow" style="margin-bottom: 24px">One last thing</div>
+          <h2>Thank <em>you.</em></h2>
+          <p>
+            I built Shikai for myself first. If you installed it, opened an issue, told a friend, or
+            read this far, thank you. It means a great deal that something I made for one person is
+            useful to anyone else.
+          </p>
+          <div class="sign">Atharv<small>Maker of Shikai</small></div>
+          <div class="cta">
+            <a
+              class="btn"
+              href="https://play.google.com/store/apps/details?id=com.atharvdange618.Shikai"
+              ><i data-lucide="download"></i>Get Shikai</a
+            >
+            <a class="btn ghost" href="https://github.com/atharvdange618/Shikai"
+              ><i data-lucide="github"></i>Read the source</a
+            >
+            <a class="btn ghost" href="https://github.com/sponsors/atharvdange618"
+              ><i data-lucide="heart"></i>Sponsor</a
+            >
+            <a class="btn ghost" href="mailto:atharvdange618@gmail.com"
+              ><i data-lucide="mail"></i>Say hello</a
+            >
+          </div>
+          <div class="dots" role="group" aria-label="Theme">
+            <button
+              class="dot"
+              type="button"
+              data-t="light"
+              title="Light"
+              aria-label="Light theme"
+              style="--a: #3b82f6; --b: #faf9f6"
+            ></button>
+            <button
+              class="dot"
+              type="button"
+              data-t="dark"
+              title="Dark"
+              aria-label="Dark theme"
+              style="--a: #58a6ff; --b: #0d1117"
+            ></button>
+            <button
+              class="dot"
+              type="button"
+              data-t="tokyo"
+              title="Tokyo Night"
+              aria-label="Tokyo Night theme"
+              style="--a: #7aa2f7; --b: #1a1b26"
+            ></button>
+            <button
+              class="dot"
+              type="button"
+              data-t="dracula"
+              title="Dracula"
+              aria-label="Dracula theme"
+              style="--a: #bd93f9; --b: #282a36"
+            ></button>
+            <button
+              class="dot"
+              type="button"
+              data-t="atom"
+              title="Atom One Dark"
+              aria-label="Atom One Dark theme"
+              style="--a: #61afef; --b: #282c34"
+            ></button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- site-footer -->
+  </body>
+</html>

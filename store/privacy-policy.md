@@ -1,66 +1,63 @@
 # Privacy Policy - Shikai
 
-**Last updated:** November 1, 2026
+**Last updated:** December 3, 2026
 
 ## Overview
 
-Shikai is a read-only GitHub companion app. This privacy policy explains how we handle your data.
+This policy covers the Shikai Android app and website. Shikai shows GitHub data without changing your repositories. If you add a token for notifications, you can mark notifications as read on GitHub.
 
 ## Data Collection
 
-Shikai collects minimal data necessary to provide its services:
-
 ### Authentication Data
 
-- **OAuth Token:** Stored locally on your device using secure encrypted storage (expo-secure-store). This token is used to authenticate with GitHub's API.
-- **Personal Access Token (Optional):** If you turn on notification alerts, open Your work, search issues, or view stargazers, you may provide a GitHub Personal Access Token. This is stored locally on your device only.
+- You can sign in through the Shikai GitHub App or use a GitHub personal access token. Shikai stores the credential you use to sign in in encrypted storage on your device.
+- You can add a separate personal access token in Settings for features such as notifications, issue search, Your work and stargazers. Shikai keeps it in the same encrypted storage.
 
 ### Cached Data
 
-- **Repository Data:** Repos, contributions, and activity are cached locally using MMKV for offline access.
-- **User Profiles:** Basic profile information (avatar, bio, stats) may be cached.
+- Shikai caches data such as repositories, contributions, activity and profile details on your device so you can view it offline.
+- Shikai also keeps your watchlist, recent searches and theme choice on your device.
 
 ### Notification Alerts (Optional)
 
-- **What:** When you turn on notification alerts in Settings, Shikai checks GitHub's notifications API in the background about every 15 minutes, using your Personal Access Token. It asks only for notifications that involve you directly, such as review requests, mentions and assignments.
-- **Stored on your device:** The time of the newest notification Shikai has seen, and a cache tag GitHub sends so that a check with nothing new costs almost nothing. Nothing else is saved.
-- **Alerts:** Shikai posts alerts itself, on your device. It does not use a push service, and no server sees your notifications.
-- **Permission:** Shikai asks for permission to show notifications only when you turn alerts on.
+- When you enable alerts, Shikai uses your optional access token to check GitHub for participating notifications, such as review requests and mentions. Android schedules these checks at least 15 minutes apart and may run them later.
+- Shikai keeps the latest notification timestamp, GitHub’s cache tag, the time and result of the last check, and a flag if GitHub rejects your token.
+- Shikai asks Android for permission when you enable alerts and posts them on your device without a push service. An alert can show the thread title and repository name. Opening an individual alert can mark its thread as read on GitHub.
 
 ### Crash and Performance Data
 
-- **What:** When the app crashes or hits an error, Shikai sends a diagnostic report to Sentry. The report contains the error and stack trace, the device model, the OS version, the app version, and a short trail of the in-app actions that led up to it. It also samples a fraction of sessions for screen-load and network timing.
-- **What it does not contain:** No name, email, GitHub username, or account id. Your GitHub OAuth token and Personal Access Token are stripped from every report before it leaves the device. No repository contents. No session recording.
-- **API failures:** When GitHub returns a 5xx or a status Shikai never expects, the report carries the HTTP status and a templated endpoint such as `GET /repos/{owner}/{repo}/issues`. The owner, repo, and username are removed, so the tag says which kind of request failed, not which account made it. Offline, cancelled, and ordinary 4xx answers are not reported, and the same failure is sent at most once a minute.
-- **Why:** Play Console's built-in crash reporting is aggregated, partial, and cannot tell which over-the-air update a device is running. Sentry provides the per-crash detail, the trail of actions, and the update version needed to actually fix issues.
-- **Where:** Sentry (Functional Software, Inc.), on servers in the European Union.
-- **Turning it off:** There is no in-app toggle. Reporting is disabled entirely in development builds and is only active in released builds.
+- Release builds with diagnostics configured send crash and error reports and sampled performance traces to Sentry. Reports can include errors, stack traces, device and app details, recent activity, and request URLs. A URL can include a GitHub username, repository name or search term.
+- Shikai turns off Sentry’s default personal data collection. For JavaScript error reports, Shikai removes request headers and redacts recognized GitHub token formats from selected text fields. The redaction does not cover every field or diagnostic type.
+- For server errors and unexpected statuses, Shikai adds the HTTP status and a generalized endpoint to a diagnostic report. It omits expected statuses from this reporting and limits repeats of the same report to once per minute per app process.
+- Shikai uses these diagnostics to investigate crashes, errors and performance problems. Development builds disable reporting. Release builds have no in-app switch for Sentry, and Shikai does not enable session replay.
 
 ## Data Usage
 
-- **API Communication:** Your OAuth token, and your Personal Access Token when a feature needs it, are sent directly from your device to GitHub's API. The OAuth token passes through a secure Cloudflare Worker proxy only during the initial authentication exchange.
-- **Background Checks:** When notification alerts are on, your Personal Access Token is sent directly from your device to GitHub's API about every 15 minutes. Tapping an alert marks that notification as read on GitHub, the same as tapping it in the Notifications tab.
-- **No Server Storage:** Shikai does not store your tokens or personal data on any external servers.
-- **Crash Reporting:** Anonymous crash and performance data is sent to Sentry as described above. It is not used for advertising or profiling.
+- Shikai sends credentials directly to GitHub for API requests, including automatic refreshes, widget updates and optional notification checks. When you sign in through the GitHub App, a Cloudflare Worker exchanges your authorization code for a token and returns it to your device. The Worker does not keep an account database or store credentials. Signing in with a personal access token uses GitHub directly.
 
 ## Data Sharing
 
-- **GitHub API:** Your data is shared with GitHub only as part of normal API requests you initiate.
-- **Sentry:** Anonymous crash and performance diagnostics only, as described under Crash and Performance Data.
-- **No One Else:** We do not share your data with any other third parties, and we do not sell it.
+- Sentry processes the diagnostics described above. Shikai is configured to use Sentry’s EU endpoint. Signing out or uninstalling does not delete reports already sent. Sentry retains them under the project’s retention settings.
+- On supported release builds, the app checks Expo’s update service and downloads updates when available.
+- We do not sell your data.
+
+## Website Preview
+
+- When you choose to render a graph, your browser sends the GitHub username you enter to the [GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api). This third-party service returns public contribution data. The website does not save your username or results, and the Android app does not use this service.
+- Your browser saves your theme choice locally. The website loads fonts from Google Fonts and an icon script from jsDelivr on the Story page.
 
 ## Data Security
 
-- **Encryption:** Tokens are encrypted on-device using expo-secure-store's encryption.
-- **Secure Transmission:** All API requests use HTTPS.
-- **Root Detection:** The app detects rooted devices and blocks usage on compromised environments to protect your data.
+- Shikai stores credentials on-device using expo-secure-store. Android backup rules exclude that encrypted credential storage.
+- Shikai uses HTTPS for its API requests.
+- Shikai detects signs of root access and blocks use when its security checks fail.
 
 ## Data Deletion
 
-- **Sign Out:** Signing out clears locally cached data and tokens. Your theme choice is kept.
-- **Uninstall:** Uninstalling the app removes all local data.
-- **PAT Removal:** You can remove your Personal Access Token from Settings at any time.
-- **Notification Alerts:** Turning alerts off, removing your Personal Access Token, or signing out stops the background checks and deletes the stored check state.
+- A successful sign-out clears the credentials and account cache Shikai keeps in the app, including your watchlist and recent searches. It keeps your theme.
+- You can remove the separate access token from Settings. To remove a token you used to sign in, sign out.
+- Turning alerts off, removing the optional token or signing out stops future alert checks and clears the saved check state. Dismiss alerts that Android already shows from the notification shade.
+- Uninstalling removes the app and its local data from that device. Use GitHub settings to revoke the GitHub App’s authorization or delete a personal access token. See [Delete Your Data](https://shikaihq.atharvdange.com/delete-data/) for steps and details about data already sent to Sentry.
 
 ## Children's Privacy
 
@@ -68,11 +65,12 @@ Shikai is not directed at children under 13. We do not knowingly collect data fr
 
 ## Changes to This Policy
 
-We may update this privacy policy. Changes will be reflected in the app's About page.
+We publish updates on this page. In the Android app, open **About → Privacy Policy** to find the current version.
 
 ## Contact
 
 For questions about this privacy policy, contact:
 
-- Twitter: [@atharvdangedev](https://x.com/atharvdangedev)
-- GitHub: [atharvdange618](https://github.com/atharvdange618)
+- [atharvdange618@gmail.com](mailto:atharvdange618@gmail.com)
+- [@atharvdangedev](https://x.com/atharvdangedev)
+- [atharvdange618](https://github.com/atharvdange618)

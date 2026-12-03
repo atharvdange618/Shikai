@@ -3,26 +3,30 @@ import { fileURLToPath } from "node:url";
 import { defineConfig, normalizePath } from "vite";
 
 import { changelogCodeTheme, renderChangelog } from "./changelog.mjs";
-import { readPolicy } from "./policies.mjs";
+import { renderPolicy } from "./policies.mjs";
 
 const path = (name) => fileURLToPath(new URL(name, import.meta.url));
 const changelogPage = path("./changelog/index.html");
+const storyPage = path("./story.html");
+const privacyPage = path("./privacy/index.html");
+const termsPage = path("./terms/index.html");
 const entries = [
   path("./index.html"),
-  path("./privacy/index.html"),
+  privacyPage,
   path("./delete-data/index.html"),
-  path("./terms/index.html"),
+  termsPage,
   changelogPage,
+  storyPage,
 ];
 const policies = new Map([
-  [normalizePath(entries[1]), path("../docs/index.html")],
-  [normalizePath(entries[2]), path("../docs/delete-data.html")],
+  [normalizePath(privacyPage), path("../store/privacy-policy.md")],
+  [normalizePath(termsPage), path("../store/terms-of-service.md")],
 ]);
 
-const header = `<a class="btn skip-link" href="#main">Skip to content</a>
+const header = (isStory) => `<a class="btn skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Main navigation"><div class="w">
   <a class="logo" href="/"><img class="mark" src="/assets/icon.png" width="28" height="28" alt="" /><span>Shikai</span><small lang="ja">始解</small></a>
-  <div class="links"><a href="/#tour">Product tour</a><a href="/#themes">Themes</a><a href="/changelog/">Changelog</a><a href="https://github.com/atharvdange618/Shikai">GitHub</a></div>
+  <div class="links"><a href="/#tour">Product tour</a><a href="/#themes">Themes</a><a href="/story.html"${isStory ? ' aria-current="page"' : ""}>Story</a><a href="/changelog/">Changelog</a><a href="https://github.com/atharvdange618/Shikai">GitHub</a></div>
   <a class="btn sm" href="https://play.google.com/store/apps/details?id=com.atharvdange618.Shikai">Get the app</a>
 </div></nav>`;
 
@@ -34,7 +38,17 @@ const footer = `<div class="w"><footer>
 const sharedHead = `<link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<script type="module" src="/src/theme.ts"></script>`;
+<script type="module" src="/src/site.ts"></script>`;
+
+const initialTheme = `<script>
+  const systemTheme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  let savedTheme;
+  try {
+    savedTheme = localStorage.getItem("shikai-site-theme");
+  } catch {}
+  document.documentElement.dataset.theme =
+    /^(light|dark|tokyo|dracula|atom)$/.test(savedTheme ?? "") ? savedTheme : systemTheme;
+</script>`;
 
 export default defineConfig({
   appType: "mpa",
@@ -45,11 +59,12 @@ export default defineConfig({
       transformIndexHtml: {
         order: "pre",
         handler(html, context) {
-          const page = html
-            .replace("</head>", () => sharedHead + "\n</head>")
-            .replace("<!-- site-header -->", () => header)
-            .replace("<!-- site-footer -->", () => footer);
           const filename = normalizePath(context.filename);
+          const page = html
+            .replace("<head>", () => "<head>\n" + initialTheme)
+            .replace("</head>", () => sharedHead + "\n</head>")
+            .replace("<!-- site-header -->", () => header(filename === normalizePath(storyPage)))
+            .replace("<!-- site-footer -->", () => footer);
           if (filename === normalizePath(changelogPage)) {
             const { contents, body } = renderChangelog(readFileSync(path("../CHANGES.md"), "utf8"));
             return {
@@ -63,20 +78,10 @@ export default defineConfig({
           const source = policies.get(filename);
           if (!source) return page;
 
-          const { title, updated, body, sections } = readPolicy(readFileSync(source, "utf8"));
-          const websiteSection =
-            filename === normalizePath(entries[1])
-              ? [{ id: "website-preview", label: "Website contribution preview" }]
-              : [];
-          const contents = [...sections, ...websiteSection]
-            .map(({ id, label }) => `<li><a href="#${id}">${label}</a></li>`)
-            .join("");
+          const { heading, contents, body } = renderPolicy(readFileSync(source, "utf8"));
           return page
             .replace("<!-- policy-contents -->", () => contents)
-            .replace(
-              "<!-- policy-title -->",
-              () => `<header class="policy-heading"><h1>${title}</h1>${updated}</header>`,
-            )
+            .replace("<!-- policy-title -->", () => heading)
             .replace("<!-- policy-body -->", () => body);
         },
       },

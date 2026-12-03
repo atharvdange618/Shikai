@@ -12,8 +12,6 @@ Read-only GitHub companion. View repos, contributions, and activity safely.
 
 Shikai is a read-only GitHub companion built for Android. See your repos, contributions, and activity clearly, without the anxiety of accidentally merging something on a tiny screen.
 
-GitHub's mobile app is built for work, reviewing PRs, responding to issues, managing projects. Shikai is built for you. No write operations. No accidental mistakes. Just your work, at a glance.
-
 OVERVIEW
 Your personal GitHub dashboard with pinned repos, contribution graph with streaks, a live activity feed, and a following preview. Pushes, stars, forks, releases, PRs, and issues, all in one place. Tap any item to jump to the repo. Your work collects the review requests, assignments, and mentions that need you.
 
@@ -51,6 +49,6 @@ SECURITY
 Your OAuth code is exchanged for a token through a Cloudflare Worker proxy, so the client secret never ships inside the app. The token is kept in Android's encrypted storage and sent only to GitHub. The app detects rooted devices and debuggers to prevent usage on compromised environments.
 
 READ-ONLY BY DESIGN
-Shikai requests only read-only access to your GitHub data. It cannot modify, create, or delete anything. This is your safe viewing space.
+Browse your repositories without changing them. If you add a notification token, you can mark notifications as read on GitHub.
 
 Built by Atharv Dange.

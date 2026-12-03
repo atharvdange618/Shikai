@@ -31,7 +31,7 @@
 
 ## Overview
 
-Shikai gives you a clean, read-only view of your GitHub world. No write operations. No accidental merges on a tiny screen. Just your work, at a glance.
+Shikai lets you browse your GitHub repositories, contributions, and activity on Android.
 
 <table>
   <tr>
@@ -140,12 +140,11 @@ No browser handy, or GitHub's device verification getting in the way? Use **Sign
 
 Shikai takes security seriously:
 
-- **Read-only access** - Cannot modify, create, or delete anything on your GitHub account
+- **Read-only repositories** - Browse your repos without changing them. With a notification token, you can mark notifications as read.
 - **Secure token exchange** - OAuth codes are exchanged for tokens by a Cloudflare Worker proxy, so the client secret never ships inside the app
 - **On-device encryption** - Tokens stored with `expo-secure-store` (Keychain/Keystore)
 - **Root/debugger detection** - Blocks usage on compromised environments
-- **Token safety** - PATs and OAuth tokens are used only for direct GitHub API calls, and are stripped from crash reports before they are sent
-- **Crash reporting** - Released builds send anonymous crash and performance diagnostics to Sentry (EU). No PII, no repository contents, no session recording. Off in development. See the [privacy policy](store/privacy-policy.md).
+- **Crash reporting** - Configured release builds send crash and performance diagnostics to Sentry. See the [privacy policy](store/privacy-policy.md) for what reports can contain.
 - **Cache hygiene** - Completing sign-in or sign-out clears account data from the local cache and keeps your theme. Shikai shows a retry message if it cannot save or remove credentials.
 
 Developer mode is blocked by default on release builds. Developers can override this after accepting a risk warning.

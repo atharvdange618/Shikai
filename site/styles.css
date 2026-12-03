@@ -187,7 +187,8 @@ nav.site-nav .w {
   font-size: 14px;
   color: var(--mute);
 }
-.links a:hover {
+.links a:hover,
+.links a[aria-current="page"] {
   color: var(--fg);
 }
 .btn {

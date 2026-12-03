@@ -9,6 +9,20 @@
         "files": ["lib/markdown-html.ts"],
         "createdAt": "2026-11-20T17:47:26.627Z",
         "reason": "Agent reviewed: the existing border marks a rendered Markdown blockquote so readers can distinguish quoted text from surrounding prose."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": ["site/story.html"],
+        "createdAt": "2026-12-03T07:11:02.417Z",
+        "reason": "Codex: isolated the remaining warning to the aria-hidden decorative kanji behind the story headline"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": ["site/story.html"],
+        "createdAt": "2026-12-03T07:11:02.492Z",
+        "reason": "Codex: the browser measured 224.72px of vertical padding on each flagged section"
       }
     ]
   }

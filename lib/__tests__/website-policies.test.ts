@@ -1,56 +1,61 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-import { readPolicy } from "../../site/policies.mjs";
+import { renderPolicy } from "../../site/policies.mjs";
 
 describe("website policies", () => {
-  it.each(["index.html", "delete-data.html"])("preserves the published text in %s", (file) => {
-    const source = readFileSync(new URL(`../../docs/${file}`, import.meta.url), "utf8");
-    const { title, updated, body, sections } = readPolicy(source);
-    const original = source
-      .slice(source.indexOf('<p class="updated">'), source.indexOf('<div class="footer">'))
-      .trim();
+  it.each([
+    ["privacy-policy.md", "Privacy Policy"],
+    ["terms-of-service.md", "Terms of Service"],
+  ])("renders the store's %s as legal HTML", (file, title) => {
+    const source = readFileSync(new URL(`../../store/${file}`, import.meta.url), "utf8");
+    const { heading, contents, body } = renderPolicy(source);
+    const date = /^\*\*Last updated:\*\* (.+)$/m.exec(source)?.[1];
 
-    expect(source).toContain(`<h1>${title}</h1>`);
-    expect(original.startsWith(updated)).toBe(true);
-    expect(body.replace(/ id="[^"]+"/g, "").replace('href="/privacy/"', 'href="index.html"')).toBe(
-      original.slice(updated.length).trimStart(),
-    );
-    for (const { id, label } of sections) {
-      expect(body).toContain(`<h2 id="${id}">${label}</h2>`);
+    expect(date).toBeDefined();
+    expect(heading).toContain(`<h1>${title}</h1>`);
+    expect(heading).toContain(`Last updated: ${date}</p>`);
+
+    const links = Array.from(source.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g));
+    expect(links.length).toBeGreaterThan(0);
+    for (const [, text, href] of links) {
+      expect(body).toContain(`href="${href}">${text}</a>`);
     }
-    if (file === "delete-data.html") expect(body).toContain('href="/privacy/"');
+
+    const sections = Array.from(body.matchAll(/<h2 id="([^"]+)">/g), ([, id]) => id);
+    const anchors = Array.from(contents.matchAll(/href="#([^"]+)"/g), ([, id]) => id);
+    expect(sections.length).toBeGreaterThan(0);
+    expect(anchors).toEqual(sections);
   });
 
-  it("fails the build when the source markers disappear", () => {
-    expect(() => readPolicy("<h1>Privacy Policy</h1>")).toThrow(/missing its title or body/);
+  it("fails the build when the policy header or sections are missing", () => {
+    expect(() => renderPolicy("# Privacy Policy - Shikai")).toThrow(
+      /missing its title, date, or body/,
+    );
+    expect(() =>
+      renderPolicy("# Privacy Policy - Shikai\n\n**Last updated:** Today\n\nText."),
+    ).toThrow(/needs at least one section/);
   });
 
-  it("preserves the terms wording, update date, and contact link", () => {
-    const source = readFileSync(
-      new URL("../../store/terms-of-service.md", import.meta.url),
+  it("keeps the published privacy anchors", () => {
+    const home = readFileSync(new URL("../../site/index.html", import.meta.url), "utf8");
+    const privacy = readFileSync(new URL("../../store/privacy-policy.md", import.meta.url), "utf8");
+    const { body } = renderPolicy(privacy);
+    expect(home).toContain('href="/privacy/#website-preview"');
+    expect(body).toContain('id="website-preview"');
+    expect(body).toContain('id="childrens-privacy"');
+  });
+
+  it("serves Delete Data with local section anchors and the canonical privacy link", () => {
+    const page = readFileSync(
+      new URL("../../site/delete-data/index.html", import.meta.url),
       "utf8",
     );
-    const page = readFileSync(new URL("../../site/terms/index.html", import.meta.url), "utf8");
-    const body = /<article class="policy-body">([\s\S]+)<\/article>/.exec(page)?.[1] ?? "";
-    const date = /^\*\*Last updated:\*\* (.+)$/m.exec(source)?.[1];
-    const contact = /\[@atharvdangedev\]\((https:\/\/[^)]+)\)/.exec(source)?.[1];
-    const wording = source
-      .replace(/^# .+\r?\n/, "")
-      .replace(/^\*\*Last updated:\*\* .+\r?\n/m, "")
-      .replace(/^(?:## |- )/gm, "")
-      .replaceAll("**", "")
-      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
-
-    expect(
-      body
-        .replace(/<[^>]+>/g, "")
-        .replace(/\s+/g, " ")
-        .trim(),
-    ).toBe(wording.replace(/\s+/g, " ").trim());
-    expect(date).toBeDefined();
-    expect(contact).toBeDefined();
-    expect(page).toContain(`Last updated: ${date}</p>`);
-    expect(body).toContain(`href="${contact}">@atharvdangedev</a>`);
+    const sections = Array.from(page.matchAll(/<h2 id="([^"]+)">/g), ([, id]) => id);
+    const anchors = Array.from(page.matchAll(/href="#([^"]+)"/g), ([, id]) => id);
+    expect(anchors).toEqual(sections);
+    expect(sections).toContain("how-to-delete-your-data");
+    expect(sections).toContain("data-retention");
+    expect(page).toContain('href="/privacy/">privacy policy</a>');
   });
 });

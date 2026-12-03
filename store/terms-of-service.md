@@ -1,6 +1,6 @@
 # Terms of Service - Shikai
 
-**Last updated:** October 26, 2026
+**Last updated:** December 3, 2026
 
 ## Acceptance
 
@@ -12,14 +12,14 @@ Shikai is a read-only GitHub companion app. It displays your GitHub data (reposi
 
 ## Usage
 
-- **Read-Only:** Shikai only reads your GitHub data. It cannot modify, create, or delete anything on GitHub.
-- **Personal Use:** This app is for personal use. Commercial use is permitted under the MIT license.
+- Shikai lets you browse GitHub without changing your repositories. With a notification access token, you can mark individual or all notifications as read on GitHub. Opening an individual alert can also mark it as read.
+- You can use Shikai’s code for personal or commercial purposes under the MIT license. The name and logo terms below still apply.
 - **API Compliance:** Your use of GitHub's API through this app is subject to GitHub's Terms of Service.
 
 ## Accounts
 
 - **GitHub Account:** You need a GitHub account to use Shikai.
-- **Authentication:** Shikai uses GitHub OAuth for authentication. You can revoke access at any time from your GitHub settings.
+- Sign in through the Shikai GitHub App using OAuth or use a GitHub personal access token. You can revoke the app’s authorization or delete your token in GitHub settings.
 
 ## Intellectual Property
 

@@ -2,6 +2,7 @@ import { Octicons } from "@expo/vector-icons";
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 import Constants from "expo-constants";
 import { Image } from "expo-image";
+import { Link } from "expo-router";
 import { useMemo } from "react";
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
@@ -20,31 +21,12 @@ import {
 const APP_VERSION = Constants.expoConfig?.version ?? "1.0.0";
 
 const FEATURES = [
-  {
-    icon: "repo" as const,
-    text: "Browse repos, files, branches, and commit history",
-  },
-  { icon: "graph" as const, text: "Contribution graphs and streaks" },
-  {
-    icon: "issue-opened" as const,
-    text: "Issue and PR detail, with diffs, checks, reviewers, and commits",
-  },
-  {
-    icon: "bell" as const,
-    text: "Notifications and following activity from users you follow",
-  },
-  {
-    icon: "search" as const,
-    text: "Global search across repos, users, issues, and topics",
-  },
-  {
-    icon: "paintbrush" as const,
-    text: "5 themes and offline support with disk caching",
-  },
-  {
-    icon: "lock" as const,
-    text: "Read-only · Your GitHub data stays on your device",
-  },
+  "Read-only browsing for repos, files, branches, and commit history",
+  "Contribution graphs and streaks",
+  "Issue and PR detail, with diffs, checks, reviews, and commits",
+  "Following feed and optional GitHub notifications",
+  "Global search across repos, users, issues, and topics",
+  "Five themes for the app and contribution widget",
 ];
 
 const CREDITS = [
@@ -105,10 +87,10 @@ export default function AboutScreen() {
 
       <View style={s.card}>
         <Text style={s.cardTitle}>Features</Text>
-        {FEATURES.map((f, i) => (
-          <View key={i} style={s.featureRow}>
+        {FEATURES.map((feature) => (
+          <View key={feature} style={s.featureRow}>
             <View style={s.featureDot} />
-            <Text style={s.featureText}>{f.text}</Text>
+            <Text style={s.featureText}>{feature}</Text>
           </View>
         ))}
       </View>
@@ -116,16 +98,25 @@ export default function AboutScreen() {
       <View style={s.card}>
         <Text style={s.cardTitle}>About</Text>
         <Text style={s.bodyText}>
-          Shikai brings GitHub&apos;s web experience to mobile. Pinned repos, contribution graphs,
-          recent activity, the features that make GitHub&apos;s web version so useful, beautifully
-          crafted for mobile.
+          Shikai caches GitHub data on your device so you can keep browsing offline.
         </Text>
         <View style={s.divider} />
-        <Text style={s.bodyText}>
-          Built by a developer who wanted a better way to check GitHub on the go. Read-only by
-          design. Your GitHub data stays on your device; only anonymous crash and performance
-          diagnostics are sent, with your tokens stripped out. See the privacy policy for details.
-        </Text>
+        <Link href="https://shikaihq.atharvdange.com/privacy/" asChild>
+          <Pressable
+            accessibilityRole="link"
+            accessibilityLabel="Privacy Policy"
+            accessibilityHint="Opens in your browser"
+            android_ripple={{ color: colors.accentSubtle }}
+            style={s.linkRow}
+          >
+            <Octicons name="shield" size={IconSize.md} color={colors.accent} />
+            <View style={s.privacyCopy}>
+              <Text style={s.privacyTitle}>Privacy Policy</Text>
+              <Text style={s.privacyDescription}>How Shikai handles your data</Text>
+            </View>
+            <Octicons name="link-external" size={IconSize.sm} color={colors.textMuted} />
+          </Pressable>
+        </Link>
       </View>
 
       <View style={s.card}>
@@ -171,28 +162,14 @@ export default function AboutScreen() {
 
       <View style={s.card}>
         <Text style={s.cardTitle}>Open Source</Text>
-        <Text style={s.bodyText}>
-          Shikai is open source. Found a bug or want to contribute? Check out the repository on
-          GitHub.
-        </Text>
+        <Text style={s.bodyText}>Browse the source code or open an issue on GitHub.</Text>
         <Pressable
           style={({ pressed }) => [s.openSourceButton, pressed && { opacity: 0.7 }]}
-          onPress={() => Linking.openURL("https://github.com/atharvdange618/shikai")}
+          onPress={() => Linking.openURL("https://github.com/atharvdange618/Shikai")}
         >
           <Octicons name="mark-github" size={IconSize.sm} color={colors.textPrimary} />
           <Text style={s.openSourceButtonText}>View on GitHub</Text>
           <Octicons name="link-external" size={12} color={colors.textMuted} />
-        </Pressable>
-        <View style={s.divider} />
-        <Text style={s.bodyText}>
-          Enjoying Shikai? A star on the repo helps others discover it and keeps the project going.
-        </Text>
-        <Pressable
-          style={({ pressed }) => [s.starButton, pressed && { opacity: 0.7 }]}
-          onPress={() => Linking.openURL("https://github.com/atharvdange618/shikai#readme")}
-        >
-          <Octicons name="star" size={IconSize.sm} color={colors.accent} />
-          <Text style={s.starButtonText}>Star on GitHub</Text>
         </Pressable>
       </View>
 
@@ -375,6 +352,24 @@ function buildStyles(colors: ColorTokens, shadows: object) {
       alignItems: "center",
       gap: Spacing.md,
       paddingVertical: Spacing.xs,
+      minHeight: 48,
+    },
+
+    privacyCopy: {
+      flex: 1,
+      gap: 2,
+    },
+
+    privacyTitle: {
+      fontFamily: FontFamily.semiBold,
+      fontSize: FontSize.body,
+      color: colors.accent,
+    },
+
+    privacyDescription: {
+      fontFamily: FontFamily.regular,
+      fontSize: FontSize.caption,
+      color: colors.textSecondary,
     },
 
     linkText: {
@@ -399,23 +394,6 @@ function buildStyles(colors: ColorTokens, shadows: object) {
       fontFamily: FontFamily.medium,
       fontSize: FontSize.body,
       color: colors.textPrimary,
-    },
-
-    starButton: {
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: Spacing.sm,
-      backgroundColor: colors.surfaceSecondary,
-      borderRadius: Radius.md,
-      padding: Spacing.md,
-      marginTop: Spacing.xs,
-    },
-
-    starButtonText: {
-      fontFamily: FontFamily.medium,
-      fontSize: FontSize.body,
-      color: colors.accent,
     },
 
     creditName: {

@@ -10,7 +10,7 @@ Shikai’s website gives Android developers a short, screenshot-led tour of the 
 | `/privacy/`     | The existing Privacy Policy with its update date, section headings, lists, and contact links. Use a reading layout with anchor links to each section.                                                                                      |
 | `/delete-data/` | The existing deletion instructions in the order they are published today. Sign Out and Uninstall should be easy to find, with retention, crash reports, help, and the privacy cross-link below.                                            |
 
-Use [the published Privacy Policy](../docs/index.html), [the published deletion instructions](../docs/delete-data.html), and [the Terms of Service](../store/terms-of-service.md) as the content sources. Preserve wording and dates. The footer links to the site's own `/privacy/`, `/delete-data/`, and `/terms/` pages. Terms uses the same reading layout and section links as the other policy pages.
+The website builds [Privacy Policy](../store/privacy-policy.md) and [Terms of Service](../store/terms-of-service.md) from the store Markdown. [Delete Data](../site/delete-data/index.html) keeps its copy in the website route. All three pages share the policy layout and footer navigation.
 
 ## Visual foundations
 
@@ -25,7 +25,7 @@ Use [the published Privacy Policy](../docs/index.html), [the published deletion 
 | Code stage          | `#0d1117`                           | Diff and Actions scenes, drawn from the app's dark theme                     |
 | Contribution greens | Sample the app's dark graph palette | Decorative contribution blocks. Use the screenshot itself to show real data. |
 
-- Use self-hosted Manrope throughout. Start with 36 px mobile and 60 px desktop for the hero, 28–40 px for section headings, 16–18 px for body copy, and 14 px for captions. Reserve JetBrains Mono for actual paths and Git refs if they appear outside a screenshot.
+- The site uses Shippori Mincho for display headings, Hanken Grotesk for body text, and JetBrains Mono for code and technical labels.
 - Use an 8 px spacing base, a content width around 1152 px, and a policy reading column around 68 characters. Start with radii of 8 px on buttons, 16 px on image frames, and 24 px on the hero stage.
 - Use the Shikai app icon as the brand mark. Use one outlined icon set for interface actions and official marks on store and repo links. Choose the icon set before adding a package.
 - Use a shared header, footer, buttons, focus states, and type across all routes. Policies use a quiet reading layout with a visible last-updated date.

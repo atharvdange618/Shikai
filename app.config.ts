@@ -36,7 +36,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   android: {
     adaptiveIcon: {
       backgroundColor: "#FAF9F6",
-      foregroundImage: "./assets/images/adaptive-icon.png",
+      foregroundImage: "./assets/images/splash-icon.png",
     },
     predictiveBackGestureEnabled: true,
     package: "com.atharvdange618.Shikai",
