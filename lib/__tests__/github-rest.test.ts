@@ -27,9 +27,12 @@ import {
   fetchFollowers,
   fetchFollowing,
   fetchForks,
+  fetchNotificationCheckRun,
+  fetchNotificationComment,
   fetchParticipatingNotifications,
   fetchPreviousReleaseTag,
   fetchPullRequestFiles,
+  fetchPullRequestReviews,
   fetchPunchCard,
   fetchStargazers,
   fetchUserEvents,
@@ -348,5 +351,47 @@ describe("fetchParticipatingNotifications", () => {
       notifications: data,
       etag: '"etag-2"',
     });
+  });
+});
+
+describe("notification enrichment fetches", () => {
+  beforeEach(() => get.mockReset());
+
+  it("fetches a comment by its absolute URL with the PAT", async () => {
+    const url = "https://api.github.com/repos/o/r/issues/comments/99";
+    get.mockResolvedValue({ status: 200, data: { id: 99, body: "hi" }, headers: {} });
+
+    await expect(fetchNotificationComment("ghp_abc", url)).resolves.toEqual({ id: 99, body: "hi" });
+    expect(get).toHaveBeenCalledWith(url, { headers: { Authorization: "Bearer ghp_abc" } });
+  });
+
+  it("fetches a check run with the PAT", async () => {
+    const url = "https://api.github.com/repos/o/r/check-runs/7";
+    get.mockResolvedValue({ status: 200, data: { id: 7, name: "build" }, headers: {} });
+
+    await expect(fetchNotificationCheckRun("ghp_abc", url)).resolves.toEqual({
+      id: 7,
+      name: "build",
+    });
+    expect(get).toHaveBeenCalledWith(url, { headers: { Authorization: "Bearer ghp_abc" } });
+  });
+
+  it("refuses to send the PAT to a non-GitHub origin", async () => {
+    await expect(
+      fetchNotificationComment("ghp_abc", "https://evil.example/comments/1"),
+    ).resolves.toBe(null);
+    await expect(fetchNotificationCheckRun("ghp_abc", "not a url")).resolves.toBe(null);
+    expect(get).not.toHaveBeenCalled();
+  });
+
+  it("sends the PAT on PR reviews when one is given, and no header otherwise", async () => {
+    get.mockResolvedValue({ status: 200, data: [], headers: {} });
+    await fetchPullRequestReviews("o", "r", 93, 1, "ghp_abc");
+    expect(get.mock.calls[0][0]).toBe("/repos/o/r/pulls/93/reviews");
+    expect(get.mock.calls[0][1]?.headers).toEqual({ Authorization: "Bearer ghp_abc" });
+
+    get.mockClear();
+    await fetchPullRequestReviews("o", "r", 93);
+    expect(get.mock.calls[0][1]?.headers).toBeUndefined();
   });
 });

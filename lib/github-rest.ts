@@ -756,6 +756,43 @@ export async function fetchParticipatingNotifications(
   };
 }
 
+/** True only for api.github.com URLs, the only origin a thread payload may send the PAT to. */
+function isApiGitHubUrl(url: string): boolean {
+  try {
+    return new URL(url).origin === "https://api.github.com";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Latest comment behind a notification thread, fetched by the absolute URL
+ * GitHub put on the thread. Returns null without a request when the URL is
+ * not on api.github.com. Issue comments and PR review comments both carry
+ * the parts alert enrichment needs: author login and body.
+ */
+export async function fetchNotificationComment(
+  pat: string,
+  url: string,
+): Promise<GitHubComment | null> {
+  if (!isApiGitHubUrl(url)) return null;
+  const { data } = await githubAxios.get<GitHubComment>(url, { headers: patHeaders(pat) });
+  return data;
+}
+
+/**
+ * Check run behind a `ci_activity` thread. Returns null without a request
+ * when the subject URL is not on api.github.com.
+ */
+export async function fetchNotificationCheckRun(
+  pat: string,
+  url: string,
+): Promise<GitHubCheckRun | null> {
+  if (!isApiGitHubUrl(url)) return null;
+  const { data } = await githubAxios.get<GitHubCheckRun>(url, { headers: patHeaders(pat) });
+  return data;
+}
+
 export async function markNotificationAsRead(threadId: string, pat?: string | null): Promise<void> {
   await githubAxios.patch(`/notifications/threads/${encodeURIComponent(threadId)}`, undefined, {
     headers: patHeaders(pat),
@@ -824,10 +861,11 @@ export async function fetchPullRequestReviews(
   repo: string,
   prNumber: number,
   page: number = 1,
+  pat?: string | null,
 ): Promise<{ reviews: GitHubReview[]; pagination: GitHubPagination }> {
   const { data, headers } = await githubAxios.get<GitHubReview[]>(
     `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/pulls/${prNumber}/reviews`,
-    { params: { page, per_page: 100 } },
+    { params: { page, per_page: 100 }, headers: patHeaders(pat) },
   );
   return { reviews: data, pagination: parseLinkHeader(headers["link"]) };
 }

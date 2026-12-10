@@ -153,6 +153,12 @@ describe("the background task", () => {
     repoFullName: "o/r",
     subjectType: "PullRequest" as const,
     subjectUrl: "https://api.github.com/repos/o/r/pulls/1",
+    reason: "review_requested",
+    subjectNumber: 1,
+    updatedAt: "2026-10-15T10:05:00Z",
+    latestCommentUrl: null,
+    headline: null,
+    snippet: null,
   };
 
   it("posts each alert plus an overflow summary on the alerts channel", async () => {
@@ -161,12 +167,33 @@ describe("the background task", () => {
 
     expect(m.scheduleNotificationAsync).toHaveBeenCalledTimes(2);
     expect(m.scheduleNotificationAsync.mock.calls[0][0]).toEqual({
-      content: { title: "Fix the build", body: "o/r", data: alert },
+      content: {
+        title: "Review requested on pull request #1",
+        body: "o/r #1 \u00B7 Fix the build",
+        data: alert,
+      },
       trigger: { channelId: "github-notifications" },
     });
     expect(m.scheduleNotificationAsync.mock.calls[1][0].content.title).toBe(
       "2 more GitHub notifications",
     );
+  });
+
+  it("posts the enriched headline and snippet when the poll fetched them", async () => {
+    const rich = {
+      ...alert,
+      reason: "author",
+      headline: "@gaurang-at-GitHub approved your pull request",
+      snippet: "LGTM, ship it.",
+    };
+    m.pollNotifications.mockResolvedValue({ kind: "checked", alerts: [rich], overflow: 0 });
+    await m.task.run!();
+
+    expect(m.scheduleNotificationAsync.mock.calls[0][0].content).toEqual({
+      title: "@gaurang-at-GitHub approved your pull request",
+      body: "o/r #1 \u00B7 Fix the build\nLGTM, ship it.",
+      data: rich,
+    });
   });
 
   it("posts nothing on a quiet poll", async () => {

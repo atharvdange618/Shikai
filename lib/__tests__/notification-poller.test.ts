@@ -1,9 +1,22 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const { store, getStoredPAT, fetchParticipatingNotifications, GitHubApiError } = vi.hoisted(() => ({
+const {
+  store,
+  getStoredPAT,
+  fetchParticipatingNotifications,
+  fetchNotificationComment,
+  fetchNotificationCheckRun,
+  fetchPullRequestReviews,
+  isRateLimited,
+  GitHubApiError,
+} = vi.hoisted(() => ({
   store: new Map<string, string>(),
   getStoredPAT: vi.fn(),
   fetchParticipatingNotifications: vi.fn(),
+  fetchNotificationComment: vi.fn(),
+  fetchNotificationCheckRun: vi.fn(),
+  fetchPullRequestReviews: vi.fn(),
+  isRateLimited: vi.fn(() => false),
   GitHubApiError: class GitHubApiError extends Error {
     constructor(
       public status: number,
@@ -14,9 +27,14 @@ const { store, getStoredPAT, fetchParticipatingNotifications, GitHubApiError } =
   },
 }));
 
-vi.mock("@/lib/axios", () => ({ GitHubApiError }));
+vi.mock("@/lib/axios", () => ({ GitHubApiError, isRateLimited }));
 vi.mock("@/lib/secure-storage", () => ({ getStoredPAT }));
-vi.mock("@/lib/github-rest", () => ({ fetchParticipatingNotifications }));
+vi.mock("@/lib/github-rest", () => ({
+  fetchParticipatingNotifications,
+  fetchNotificationComment,
+  fetchNotificationCheckRun,
+  fetchPullRequestReviews,
+}));
 vi.mock("@/lib/mmkv", () => ({
   mmkv: {
     getString: (k: string) => store.get(k),
@@ -38,7 +56,12 @@ import type { GitHubNotification } from "@/types/github.types";
 const MARKER_KEY = "notification-alerts.marker";
 const ETAG_KEY = "notification-alerts.etag";
 
-function thread(id: string, updatedAt: string, unread = true): GitHubNotification {
+function thread(
+  id: string,
+  updatedAt: string,
+  unread = true,
+  overrides: Partial<GitHubNotification> = {},
+): GitHubNotification {
   return {
     id,
     unread,
@@ -52,6 +75,7 @@ function thread(id: string, updatedAt: string, unread = true): GitHubNotificatio
       type: "PullRequest",
     },
     repository: { full_name: "o/r" },
+    ...overrides,
   } as GitHubNotification;
 }
 
@@ -76,6 +100,12 @@ describe("planAlerts", () => {
       repoFullName: "o/r",
       subjectType: "PullRequest",
       subjectUrl: "https://api.github.com/repos/o/r/pulls/2",
+      reason: "review_requested",
+      subjectNumber: 2,
+      updatedAt: "2026-10-15T10:10:00Z",
+      latestCommentUrl: null,
+      headline: null,
+      snippet: null,
     });
     expect(overflow).toBe(0);
   });
@@ -136,6 +166,10 @@ describe("pollNotifications", () => {
     store.clear();
     getStoredPAT.mockReset().mockResolvedValue("ghp_abc");
     fetchParticipatingNotifications.mockReset();
+    fetchNotificationComment.mockReset().mockResolvedValue(null);
+    fetchNotificationCheckRun.mockReset().mockResolvedValue(null);
+    fetchPullRequestReviews.mockReset().mockResolvedValue({ reviews: [], pagination: {} });
+    isRateLimited.mockReset().mockReturnValue(false);
   });
 
   afterEach(() => vi.useRealTimers());
@@ -159,6 +193,7 @@ describe("pollNotifications", () => {
       expect(store.get(MARKER_KEY)).toBe("2026-10-15T10:10:00Z");
       expect(store.get(ETAG_KEY)).toBe('"etag-2"');
       expect(fetchParticipatingNotifications).toHaveBeenCalledWith("ghp_abc", null);
+      expect(fetchPullRequestReviews).not.toHaveBeenCalled();
     });
 
     it("alerts on the first new thread after an empty poll despite a fast phone clock", async () => {
@@ -248,6 +283,166 @@ describe("pollNotifications", () => {
     expect(result.overflow).toBe(1);
     expect(store.get(MARKER_KEY)).toBe("2026-10-15T10:04:00Z");
     expect(store.get(ETAG_KEY)).toBe('"etag-4"');
+  });
+
+  describe("alert enrichment", () => {
+    beforeEach(() => store.set(MARKER_KEY, MARKER));
+
+    function pollWith(notifications: GitHubNotification[]) {
+      fetchParticipatingNotifications.mockResolvedValue({
+        modified: true,
+        notifications,
+        etag: '"etag-x"',
+      });
+      return pollNotifications();
+    }
+
+    it("names the commenter and snippet for a mention", async () => {
+      const commentUrl = "https://api.github.com/repos/o/r/issues/comments/99";
+      fetchNotificationComment.mockResolvedValue({
+        user: { login: "gaurang-at-GitHub" },
+        body: "@atharvdange618 hi **there**",
+      });
+
+      const result = await pollWith([
+        thread("9", "2026-10-15T10:05:00Z", true, {
+          reason: "mention",
+          subject: {
+            title: "Thread 9",
+            url: "https://api.github.com/repos/o/r/issues/78",
+            latest_comment_url: commentUrl,
+            type: "Issue",
+          },
+        }),
+      ]);
+
+      expect(result.kind).toBe("checked");
+      if (result.kind !== "checked") return;
+      expect(fetchNotificationComment).toHaveBeenCalledWith("ghp_abc", commentUrl);
+      expect(result.alerts[0]).toMatchObject({
+        headline: "@gaurang-at-GitHub mentioned you in this issue",
+        snippet: "@atharvdange618 hi there",
+      });
+    });
+
+    it("names the latest approval inside the poll window", async () => {
+      fetchPullRequestReviews.mockResolvedValue({
+        reviews: [
+          {
+            user: { login: "gaurang-at-GitHub" },
+            state: "APPROVED",
+            submitted_at: "2026-10-15T10:04:00Z",
+            body: "LGTM",
+          },
+        ],
+        pagination: {},
+      });
+
+      const result = await pollWith([
+        thread("93", "2026-10-15T10:05:00Z", true, { reason: "author" }),
+      ]);
+
+      expect(result.kind).toBe("checked");
+      if (result.kind !== "checked") return;
+      expect(fetchPullRequestReviews).toHaveBeenCalledWith("o", "r", 93, 1, "ghp_abc");
+      expect(result.alerts[0]).toMatchObject({
+        headline: "@gaurang-at-GitHub approved your pull request",
+        snippet: "LGTM",
+      });
+    });
+
+    it("ignores a review from before the marker instead of crediting it", async () => {
+      fetchPullRequestReviews.mockResolvedValue({
+        reviews: [
+          {
+            user: { login: "gaurang-at-GitHub" },
+            state: "APPROVED",
+            submitted_at: "2026-10-15T09:00:00Z",
+            body: "old approval",
+          },
+        ],
+        pagination: {},
+      });
+
+      const result = await pollWith([
+        thread("93", "2026-10-15T10:05:00Z", true, { reason: "author" }),
+      ]);
+
+      expect(result.kind).toBe("checked");
+      if (result.kind !== "checked") return;
+      expect(result.alerts[0].headline).toBe(null);
+      expect(result.alerts[0].snippet).toBe(null);
+    });
+
+    it("posts the plain alert when the enrichment fetch fails", async () => {
+      fetchNotificationComment.mockRejectedValue(new Error("offline"));
+      const commentUrl = "https://api.github.com/repos/o/r/issues/comments/99";
+
+      const result = await pollWith([
+        thread("9", "2026-10-15T10:05:00Z", true, {
+          reason: "mention",
+          subject: {
+            title: "Thread 9",
+            url: "https://api.github.com/repos/o/r/issues/78",
+            latest_comment_url: commentUrl,
+            type: "Issue",
+          },
+        }),
+      ]);
+
+      expect(result.kind).toBe("checked");
+      if (result.kind !== "checked") return;
+      expect(result.alerts).toHaveLength(1);
+      expect(result.alerts[0].headline).toBe(null);
+    });
+
+    it("skips enrichment while rate limited", async () => {
+      isRateLimited.mockReturnValue(true);
+      const commentUrl = "https://api.github.com/repos/o/r/issues/comments/99";
+
+      const result = await pollWith([
+        thread("9", "2026-10-15T10:05:00Z", true, {
+          subject: {
+            title: "Thread 9",
+            url: "https://api.github.com/repos/o/r/issues/78",
+            latest_comment_url: commentUrl,
+            type: "Issue",
+          },
+          reason: "mention",
+        }),
+      ]);
+
+      expect(result.kind).toBe("checked");
+      if (result.kind !== "checked") return;
+      expect(fetchNotificationComment).not.toHaveBeenCalled();
+      expect(result.alerts[0].headline).toBe(null);
+    });
+
+    it("names the outcome for a failed check run", async () => {
+      fetchNotificationCheckRun.mockResolvedValue({
+        name: "build-and-test",
+        status: "completed",
+        conclusion: "failure",
+      });
+      const runUrl = "https://api.github.com/repos/o/r/check-runs/7";
+
+      const result = await pollWith([
+        thread("7", "2026-10-15T10:05:00Z", true, {
+          reason: "ci_activity",
+          subject: {
+            title: "build-and-test",
+            url: runUrl,
+            latest_comment_url: null,
+            type: "CheckRun",
+          },
+        }),
+      ]);
+
+      expect(result.kind).toBe("checked");
+      if (result.kind !== "checked") return;
+      expect(fetchNotificationCheckRun).toHaveBeenCalledWith("ghp_abc", runUrl);
+      expect(result.alerts[0].headline).toBe("Checks failed: build-and-test");
+    });
   });
 
   it("reports a 401 without touching the marker", async () => {

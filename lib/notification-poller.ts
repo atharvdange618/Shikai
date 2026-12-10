@@ -1,8 +1,20 @@
-import { GitHubApiError } from "@/lib/axios";
-import { fetchParticipatingNotifications } from "@/lib/github-rest";
+import { GitHubApiError, isRateLimited } from "@/lib/axios";
+import {
+  fetchNotificationCheckRun,
+  fetchNotificationComment,
+  fetchParticipatingNotifications,
+  fetchPullRequestReviews,
+} from "@/lib/github-rest";
 import { mmkv } from "@/lib/mmkv";
+import {
+  checkRunHeadline,
+  plainTextSnippet,
+  reviewActionPhrase,
+  subjectNumberFromUrl,
+  subjectTypeLabel,
+} from "@/lib/notification-text";
 import { getStoredPAT } from "@/lib/secure-storage";
-import type { GitHubNotification } from "@/types/github.types";
+import type { GitHubNotification, GitHubReview } from "@/types/github.types";
 
 /** Alerts posted per poll; anything past this becomes an "and N more" count. */
 export const MAX_ALERTS = 3;
@@ -21,6 +33,14 @@ export interface NotificationAlert {
   subjectType: GitHubNotification["subject"]["type"];
   /** API URL of the issue/PR/etc.; null for some types (e.g. CheckRun). */
   subjectUrl: string | null;
+  reason: string;
+  subjectNumber: number | null;
+  updatedAt: string;
+  latestCommentUrl: string | null;
+  /** Actor or check-run headline from enrichment; null when unfetched or failed. */
+  headline: string | null;
+  /** Plain-text snippet of the latest comment or review body, when fetched. */
+  snippet: string | null;
 }
 
 export type PollResult =
@@ -72,7 +92,91 @@ function toAlert(n: GitHubNotification): NotificationAlert {
     repoFullName: n.repository.full_name,
     subjectType: n.subject.type,
     subjectUrl: n.subject.url,
+    reason: n.reason,
+    subjectNumber: subjectNumberFromUrl(n.subject.url, n.subject.type),
+    updatedAt: n.updated_at,
+    latestCommentUrl: n.subject.latest_comment_url,
+    headline: null,
+    snippet: null,
   };
+}
+
+/** Headline phrase for a fetched comment, keyed by why the thread notified. */
+function commentHeadline(alert: NotificationAlert, login: string): string {
+  const label = subjectTypeLabel(alert.subjectType);
+  if (alert.reason === "your_activity") return `You commented on this ${label}`;
+  if (alert.reason === "mention") return `@${login} mentioned you in this ${label}`;
+  if (alert.reason === "team_mention") return `@${login} mentioned your team in this ${label}`;
+  const poss = alert.reason === "author" ? "your" : "this";
+  return `@${login} commented on ${poss} ${label}`;
+}
+
+/**
+ * Fills in headline and snippet for one alert with a single extra fetch.
+ * Every failure returns the alert unchanged, so a flaky enrichment call
+ * costs the detail, never the alert itself.
+ */
+async function enrichAlert(
+  alert: NotificationAlert,
+  pat: string,
+  since: string,
+): Promise<NotificationAlert> {
+  try {
+    if (alert.subjectType === "CheckRun" && alert.subjectUrl) {
+      const run = await fetchNotificationCheckRun(pat, alert.subjectUrl);
+      if (!run) return alert;
+      return { ...alert, headline: checkRunHeadline(run) };
+    }
+
+    if (alert.latestCommentUrl && /\/comments\/\d+$/.test(alert.latestCommentUrl)) {
+      const comment = await fetchNotificationComment(pat, alert.latestCommentUrl);
+      if (!comment?.user?.login) return alert;
+      return {
+        ...alert,
+        headline: commentHeadline(alert, comment.user.login),
+        snippet: plainTextSnippet(comment.body),
+      };
+    }
+
+    if (alert.subjectType === "PullRequest" && alert.subjectNumber !== null) {
+      const [owner, repo] = alert.repoFullName.split("/");
+      if (!owner || !repo) return alert;
+      const { reviews } = await fetchPullRequestReviews(owner, repo, alert.subjectNumber, 1, pat);
+      const sinceTime = Date.parse(since);
+      const updatedTime = Date.parse(alert.updatedAt);
+      const latest = reviews.reduce<GitHubReview | null>((best, review) => {
+        if (!review.submitted_at || !reviewActionPhrase(review.state)) return best;
+        const at = Date.parse(review.submitted_at);
+        if (at <= sinceTime || at > updatedTime) return best;
+        return !best || at > Date.parse(best.submitted_at ?? "") ? review : best;
+      }, null);
+      const phrase = latest ? reviewActionPhrase(latest.state) : null;
+      if (!latest || !phrase) return alert;
+      return {
+        ...alert,
+        headline: `@${latest.user.login} ${phrase}`,
+        snippet: plainTextSnippet(latest.body),
+      };
+    }
+
+    return alert;
+  } catch {
+    return alert;
+  }
+}
+
+/**
+ * Enriches alerts in parallel, capped by the plan at MAX_ALERTS. Skipped
+ * entirely while GitHub reports the rate limit exhausted: the alerts still
+ * post with reason headlines.
+ */
+async function enrichAlerts(
+  alerts: NotificationAlert[],
+  pat: string,
+  since: string,
+): Promise<NotificationAlert[]> {
+  if (alerts.length === 0 || isRateLimited()) return alerts;
+  return Promise.all(alerts.map((alert) => enrichAlert(alert, pat, since)));
 }
 
 /**
@@ -103,9 +207,10 @@ export async function pollNotifications(): Promise<PollResult> {
 
   const baseline = marker && !LEGACY_DEVICE_TIME.test(marker) ? marker : EPOCH;
   const { alerts, overflow, nextMarker } = planAlerts(result.notifications, baseline);
+  const enriched = marker ? await enrichAlerts(alerts, pat, baseline) : alerts;
   mmkv.set(MARKER_KEY, nextMarker.replace(LEGACY_DEVICE_TIME, "$1+00:00"));
   if (!marker) return { kind: "seeded" };
-  return { kind: "checked", alerts, overflow };
+  return { kind: "checked", alerts: enriched, overflow };
 }
 
 export interface LastPoll {

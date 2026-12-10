@@ -3,6 +3,7 @@ import * as Notifications from "expo-notifications";
 import * as TaskManager from "expo-task-manager";
 
 import { mmkv } from "@/lib/mmkv";
+import { alertCopy } from "@/lib/notification-text";
 import {
   type NotificationAlert,
   pollNotifications,
@@ -66,10 +67,11 @@ useAuthStore.subscribe((next, prev) => {
 
 async function postAlerts(alerts: NotificationAlert[], overflow: number): Promise<void> {
   for (const alert of alerts) {
+    const copy = alertCopy(alert);
     await Notifications.scheduleNotificationAsync({
       content: {
-        title: alert.title,
-        body: alert.repoFullName,
+        title: copy.title,
+        body: copy.body,
         data: { ...alert },
       },
       trigger: { channelId: CHANNEL_ID },
@@ -95,10 +97,17 @@ export async function postTestAlert(): Promise<void> {
     [
       {
         threadId: "dev-test",
-        title: "Test alert: PR #16",
-        repoFullName: "atharvdange618/Shikai",
+        title: "feat(inbox): reply reminders and consent gate",
+        repoFullName: "atharvdange618/AudienceSignal",
         subjectType: "PullRequest",
-        subjectUrl: "https://api.github.com/repos/atharvdange618/Shikai/pulls/16",
+        subjectUrl: "https://api.github.com/repos/atharvdange618/AudienceSignal/pulls/93",
+        reason: "author",
+        subjectNumber: 93,
+        updatedAt: "2026-12-08T21:15:36Z",
+        latestCommentUrl: null,
+        headline: "@gaurang-at-GitHub approved your pull request",
+        snippet:
+          "Re-reviewed 3318190 and the merge. Removed ids now drop in the comments route, so the browser never holds one, and the route test covers it.",
       },
     ],
     0,
