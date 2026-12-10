@@ -545,3 +545,15 @@ The comment rule uses Oxlint's own JavaScript and TypeScript comment tokens. It 
 **Rejected.** Enriching every in-app row: that is one fetch per row for a list that reloads. Fetching the PR or its timeline to name who requested a review: `requested_reviewers` is empty once the request is consumed, and timeline events cost a paginated call to answer one headline. Hunting the last reviews page on PRs with over 100 reviews: page 1 at 100 per page is the cap, and the reason headline covers the miss.
 
 **Consequences.** A poll that fires alerts spends at most 3 extra requests, only in that case. PRs with more than 100 reviews can lose the actor headline. Enrichment failures are silent by design; the alert still arrives, just plainer. The dev test alert in Settings now posts a realistic approval so the format can be checked on a device without waiting for a real notification.
+
+## D-052: Run strict lint in CI and delete the dead GitHub Pages site
+
+**Date.** 2026-12-10. **Status.** Accepted.
+
+**Context.** CI ran `npm run lint`, which allows warnings, while the local gate people actually trust is `lint:strict` (`--deny-warnings`). The gap existed because `main` carried 243 warnings in November (issue #44); later cleanup passes cleared them, and `lint:strict` passes on `main` today (verified 2026-12-10). Separately, every push triggered a failing `pages build and deployment` run: the Pages site pointed at `main:/docs`, a folder this repo does not have, so Jekyll errored on every push from 2026-12-03 on. The live website is the Vercel `shikai` project over `site/`, and the Expo web export deploys to Cloudflare Workers. Nothing serves from GitHub Pages.
+
+**Decision.** `.github/workflows/ci.yml` now runs `npm run lint:strict`, the same gate as local strict runs (`2525df3`). The Pages site was deleted through the API and verified gone (404 on `GET /repos/atharvdange618/Shikai/pages`); `pages-build-deployment` is GitHub's built-in pipeline tied to the site, not a workflow file in this repo, so deleting the site is the whole fix. Pushed builds no longer produce a pages run.
+
+**Rejected.** Splitting CI into parallel lint, typecheck, and test jobs: the full run takes about 50 seconds, and each extra job pays its own install, so the saving is small against the added config. Keeping Pages as a mirror of the site: it pointed at a missing folder and had been errored for a week; two live web targets for one site is the problem, not the cure.
+
+**Consequences.** New lint warnings now fail CI instead of sliding past it; fix them or baseline them through the comment-rule process where they belong. Any future GitHub Pages use needs the site recreated on purpose, with a source folder that exists. Deferred follow-up, deliberately not in this change: pinning actions by SHA and adding dependabot with a cooldown, since every action in both workflows floats on a major tag and `millionco/react-doctor@v2` runs with write permissions.

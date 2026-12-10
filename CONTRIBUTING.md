@@ -32,7 +32,7 @@ Leave `.env` blank. On the sign-in screen, tap **Sign in with a token** and past
 
 Add `notifications` to the token's scopes if you're working on notifications or alerts.
 
-Expo embeds every `EXPO_PUBLIC_*` value in the app bundle. Use the GitHub App settings for the OAuth client ID and app slug. The Sentry project's Client Keys page supplies the optional DSN. Keep the source-map upload token in the gitignored `.env.local` as `SENTRY_AUTH_TOKEN`.
+Expo embeds every `EXPO_PUBLIC_*` value in the app bundle. Use the GitHub App settings for the OAuth client ID and app slug. The Sentry project's Client Keys page supplies the optional DSN. The maintainer's Sentry upload token lives in the EAS production environment, not in this repo; `notes/MAINTENANCE.md` has the upload step.
 
 ### Things that behave differently in a debug build
 
@@ -61,7 +61,7 @@ A few rules that trip people up:
 Run the same checks CI runs:
 
 ```bash
-npm run lint
+npm run lint:strict
 npm run typecheck
 npm run format:check
 npx vitest run
