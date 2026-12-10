@@ -1,0 +1,22 @@
+version: 2
+updates:
+  # Both workflows pin actions by SHA; dependabot bumps the SHA and the
+  # version comment together, after a 7-day cooldown.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 7
+  # Root npm stays out on purpose: Expo packages follow the SDK's supported
+  # versions (see notes/MAINTENANCE.md), and react-native is pinned by an
+  # override. The site is a plain Next.js app, so it gets updates here.
+  - package-ecosystem: "npm"
+    directory: "/site"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
