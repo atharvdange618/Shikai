@@ -21,7 +21,7 @@ jobs:
       - run: npm ci
       - run: npm ci --prefix site
       - run: npx expo customize tsconfig.json
-      - run: npm run lint
+      - run: npm run lint:strict
       - run: npm run typecheck
       - run: npm run format:check
       - run: npx vitest run
