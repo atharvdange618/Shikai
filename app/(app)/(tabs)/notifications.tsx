@@ -18,6 +18,7 @@ import {
   markNotificationAsRead,
 } from "@/lib/github-rest";
 import { parseGitHubApiUrl } from "@/lib/github-url";
+import { reasonLabel, subjectNumberFromUrl } from "@/lib/notification-text";
 import { queryKeys } from "@/lib/query-client";
 import { useAuthStore } from "@/stores/auth.store";
 
@@ -40,18 +41,6 @@ const ATTENTION_REASONS = new Set([
   "your_activity",
   "team_mention",
 ]);
-
-const REASON_ICONS: Record<string, keyof typeof Octicons.glyphMap> = {
-  review_requested: "code-review",
-  mention: "mention",
-  assign: "person",
-  ci_activity: "check",
-  subscribed: "eye",
-  your_activity: "pulse",
-  team_mention: "people",
-  invite: "organization",
-  manual: "bell",
-};
 
 const TYPE_ICONS: Record<string, keyof typeof Octicons.glyphMap> = {
   Issue: "issue-opened",
@@ -80,7 +69,7 @@ function NotificationItem({
 }) {
   const isAttention = ATTENTION_REASONS.has(notification.reason);
   const typeIcon = TYPE_ICONS[notification.subject.type] ?? "dot-fill";
-  const reasonIcon = REASON_ICONS[notification.reason] ?? "bell";
+  const subjectNumber = subjectNumberFromUrl(notification.subject.url, notification.subject.type);
 
   const s = useMemo(() => itemStyles(colors), [colors]);
   const swipeableRef = useRef<SwipeableMethods>(null);
@@ -110,9 +99,13 @@ function NotificationItem({
           {notification.subject.title}
         </Text>
         <View style={s.meta}>
-          <Octicons name={reasonIcon} size={10} color={colors.textMuted} style={s.reasonIcon} />
+          <Text style={s.repoName} numberOfLines={1}>
+            {reasonLabel(notification.reason)}
+          </Text>
+          <Text style={s.dot}>{dots}</Text>
           <Text style={s.repoName} numberOfLines={1}>
             {extractRepoName(notification.repository.full_name)}
+            {subjectNumber === null ? "" : ` #${subjectNumber}`}
           </Text>
           <Text style={s.dot}>{dots}</Text>
           <Text style={s.time}> {compactTimeAgo(notification.updated_at)}</Text>
@@ -198,9 +191,6 @@ function itemStyles(colors: ColorTokens) {
       flexDirection: "row",
       alignItems: "center",
       gap: Spacing.xs,
-    },
-    reasonIcon: {
-      marginTop: 1,
     },
     repoName: {
       fontFamily: FontFamily.regular,
