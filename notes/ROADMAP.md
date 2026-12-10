@@ -11,7 +11,7 @@ This document tracks the feature backlog and development progress for Shikai.
 - **Production OTA:** OTA update 3 for runtime 1.10.0 went out on December 10 (group `fe5e6ed3-a529-4dd2-9208-ca4701b9c3e0`, source `2525df3`) with the enriched background alerts (D-051). See [Changelog](../CHANGES.md#v1100-ota-update-3-december-10-2026).
 - **On GitHub main:** alert enrichment, strict lint in CI, and the dead Pages site removed (D-052); changelog and runbook records in `32522be` and `2b61c03`.
 - **Validation:** all 479 Vitest tests passed. The emulator covered the enriched alert in the notification shade (posted from Settings, tapped through to the pull request) and the new in-app notification rows on 2026-12-10. WorkManager's scheduled wakeup and release-build behavior still need verification.
-- **Native build:** predictive back shipped in the 1.10.0 binary. On-device verification is still open; see [Maintenance](MAINTENANCE.md).
+- **Native build:** predictive back shipped in the 1.10.0 binary but shows no preview, verified on the emulator 2026-12-10 (callback path, no window animation; see [Maintenance](MAINTENANCE.md)).
 - **Deferred:** the Sentry bump remains tied to Expo's supported version; see [Maintenance](MAINTENANCE.md).
 
 ---
