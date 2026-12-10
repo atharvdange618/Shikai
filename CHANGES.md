@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.10.0 OTA update 3 (December 10, 2026)
+
+Android update for runtime `1.10.0` on the `production` channel. Update group `fe5e6ed3-a529-4dd2-9208-ca4701b9c3e0`. [Update source](https://github.com/atharvdange618/Shikai/commit/2525df3df1992a1249d3113c083403e7efbed507)
+
+- **Notification alerts** lead with who acted, such as approval or a change request on your pull request, then the repository, number and title, then a plain-text snippet of the latest comment or review. Failed checks name the check and its outcome. When the extra fetch fails, the alert still posts with the reason as its headline. [D-051](notes/DECISIONS.md#d-051-enrich-background-alerts-with-the-latest-comment-review-or-check-run)
+- **Notifications tab** rows show the reason and the issue or pull request number next to the repository name.
+
 ## v1.10.0 OTA update 2 (December 3, 2026)
 
 Android update for runtime `1.10.0` on the `production` channel. Update group `8d40c8a4-e3f8-4fd7-b1c2-b227c08fddc1`. [Update source](https://github.com/atharvdange618/Shikai/commit/3a8352972e48cc8c79e2416bde90c0541445e318)
