@@ -44,6 +44,13 @@ Add an entry whenever a bug traces back to GitHub, in the same change as the fix
 - **Check:** in `gh api /notifications?all=true`, `last_read_at` lands 1 to 5 seconds after `updated_at`.
 - **Handled:** `planAlerts` treats a read within 2 minutes of the update as unread. D-022.
 
+## Notification threads carry no actor or body
+
+- **Symptom:** a background alert can only repeat the PR or issue title and repo, while the official GitHub app's alert names who acted and quotes what they wrote.
+- **Cause:** `GET /notifications` puts only `reason`, subject title, type, URL and `latest_comment_url` on a thread. For comments, `latest_comment_url` is the comment object with author and body; for `review_requested` threads it is the pull request's own URL. An approval's text lives only on the PR reviews list. Verified 2026-12-10 with `gh api` on the participating list.
+- **Check:** `gh api '/notifications?participating=true&per_page=5' --jq '.[] | [.reason, .subject.type, .subject.latest_comment_url]'`. A `review_requested` row repeats the PR URL there.
+- **Handled:** the poller fetches the latest comment, the latest in-window review, or the check run per alert and falls back to a reason headline. D-051.
+
 ## Paged lists stop at page 400
 
 - **Symptom:** an error at the bottom of a long stargazers, forks or followers list.
