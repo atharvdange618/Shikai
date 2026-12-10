@@ -66,13 +66,14 @@ Google Play requires updates to target a recent Android API level and usually ra
 
 - **JS-only change:** an OTA update is fine. Run `npm run sentry:sourcemaps` afterwards so stack traces stay readable.
 - **Changelog:** after publishing an OTA, record its date, runtime, channel, source commit and update group in `CHANGES.md`. Leave source changes that the group does not contain under Unreleased.
-- **`sentry:sourcemaps` fails on Windows** with `spawnSync ... @sentry\cli\bin\sentry-cli ENOENT`: the script starts `sentry-cli`, a Node script with a shebang, through `spawnSync`, which Windows can't run. Upload the bundle `eas update` left in `dist/` through npx instead. `SENTRY_AUTH_TOKEN` lives in `.env.local`, so load both env files first:
+- **`sentry:sourcemaps` fails on Windows** with `spawnSync ... @sentry\cli\bin\sentry-cli ENOENT`: the script starts `sentry-cli`, a Node script with a shebang, through `spawnSync`, which Windows can't run. Upload the bundle `eas update` left in `dist/` through npx instead. `SENTRY_AUTH_TOKEN` lives in the EAS production environment, not in a local env file, so pull it into the shell without printing it (the `export` matters: a plain assignment never reaches the child process):
 
   ```bash
-  set -a; . ./.env.local; . ./.env; set +a
+  export SENTRY_AUTH_TOKEN=$(eas env:list --environment production --include-sensitive 2>/dev/null | grep '^SENTRY_AUTH_TOKEN=' | cut -d= -f2-)
   f=$(ls dist/_expo/static/js/android/*.hbc)
   SENTRY_ORG=merc-with-a-mouth SENTRY_PROJECT=shikai SENTRY_URL=https://de.sentry.io/ \
     npx sentry-cli sourcemaps upload --debug-id-reference "$f" "$f.map"
+  unset SENTRY_AUTH_TOKEN
   ```
 
   The report should list the `.hbc` and its `.map` under the same debug ID.
