@@ -4,11 +4,11 @@
 
 Read-only GitHub companion for Android. React Native + Expo SDK 58, expo-router, TypeScript strict mode.
 
-## Current progress (November 21, 2026)
+## Current progress (December 10, 2026)
 
-- v1.9.0 (versionCode 12) is live on Play and is GitHub Latest, tag `v1.9.0` at `e91e7ba`. It is the first Play release since 1.7.0, so it carries the SDK 58 upgrade from 1.8.0, the PR overview screens (D-039) and the auth fix below.
+- v1.10.0 (versionCode 13) is live on Play and is GitHub Latest, tag `v1.10.0`. OTA update 3 (2026-12-10, group `fe5e6ed3-a529-4dd2-9208-ca4701b9c3e0`) carries the enriched background alerts (D-051). See `CHANGES.md`.
 - The critical black-screen report traced to SDK 58's `shikai://?__expo_url=…` pushing the blank index over Overview. `isDevClientUrl()` now rejects both launcher URL formats for native routing and initial-link replay. Phone replay, app restart and a fresh GitHub OAuth sign-in (debug build on the emulator, release build on the phone, 2026-11-07) all land on Overview. See D-038 and `notes/ROADMAP.md`.
-- GitHub `main` includes the fixes for #51–#59 through `5353cf4`. See `CHANGES.md` for the release breakdown and `notes/ROADMAP.md` for emulator coverage. Predictive back is enabled in source and needs a new Android binary.
+- GitHub `main` includes the fixes for #51–#59 through `5353cf4` and the alert enrichment (D-051). See `CHANGES.md` for the release breakdown and `notes/ROADMAP.md` for emulator coverage. Predictive back shipped in the 1.10.0 binary; on-device verification is still open (see `notes/MAINTENANCE.md`).
 - Use Git Bash for commands on this machine. Exported build variables live there, not in Command Prompt or PowerShell.
 
 ## Commands
@@ -16,6 +16,9 @@ Read-only GitHub companion for Android. React Native + Expo SDK 58, expo-router,
 ```bash
 # Lint (oxlint, type-aware; config in .oxlintrc.json)
 npm run lint
+
+# Lint strict (CI runs this one; denies warnings)
+npm run lint:strict
 
 # Typecheck (TypeScript 7)
 npm run typecheck
@@ -35,6 +38,9 @@ npm run android:assemble
 # Build release AAB (Play Store builds go through EAS, not local Gradle)
 eas build --platform android --profile production
 
+# Publish an OTA update (full runbook in notes/MAINTENANCE.md)
+eas update --channel production --environment production --platform android --message "..."
+
 # Web deploy (static export → Cloudflare Workers)
 npx expo export -p web && wrangler deploy
 
@@ -47,7 +53,7 @@ npx expo export -p web && wrangler dev
 npx vitest run
 ```
 
-Tests live in `lib/__tests__/`. Run `npm run lint`, `npm run typecheck` and `npx vitest run` before considering a change done. Lint includes the source comment rule. The pre-commit hook runs lint-staged with Oxlint, the comment rule and Prettier, then typecheck and tests. Commitlint checks the message. See D-041 and D-047.
+Tests live in `lib/__tests__/`. Run `npm run lint`, `npm run typecheck` and `npx vitest run` before considering a change done. Lint includes the source comment rule. The pre-commit hook runs lint-staged with Oxlint, the comment rule and Prettier, then typecheck and tests. Commitlint checks the message (body lines stay under 100 characters). CI runs `lint:strict`, typecheck, format check and the full suite on push and pull request (D-052). See D-041 and D-047.
 
 ## Architecture
 
@@ -71,7 +77,7 @@ Deeper docs: `notes/ARCHITECTURE.md` (data flow, token rules, background work) a
 
 **OTA updates**: `expo-updates`, handled in `lib/use-ota-updates.ts`.
 
-**Notification alerts**: opt-in from Settings, needs a PAT. `lib/background-notifications.ts` defines an `expo-background-task` (WorkManager) task, imported from `index.ts` so it exists when Android wakes the app with no UI. Every 15 minutes or later, it runs `pollNotifications()` from `lib/notification-poller.ts`: participating threads only, `If-None-Match` with the stored ETag so a quiet poll is a free 304, and a marker in MMKV so only threads updated since the last poll alert. It posts up to 3 local notifications plus an "N more" summary; there is no push service. A subscription to the auth store turns alerts off whenever the token or the PAT goes away. `hooks/useNotificationTaps.ts` routes a tapped alert through `parseGitHubApiUrl()` in `lib/github-url.ts`, from both warm and cold starts.
+**Notification alerts**: opt-in from Settings, needs a PAT. `lib/background-notifications.ts` defines an `expo-background-task` (WorkManager) task, imported from `index.ts` so it exists when Android wakes the app with no UI. Every 15 minutes or later, it runs `pollNotifications()` from `lib/notification-poller.ts`: participating threads only, `If-None-Match` with the stored ETag so a quiet poll is a free 304, and a marker in MMKV so only threads updated since the last poll alert. Before posting, each alert is enriched (D-051): at most 3 extra PAT-scoped fetches pull the latest comment, the latest in-window review, or the check run, and `lib/notification-text.ts` composes an actor headline plus a repo, number and title line and a plain-text snippet; any failure falls back to a reason headline, and enrichment skips while GitHub reports the rate limit exhausted. The marker is saved after enrichment, so a poll killed mid-way re-alerts instead of losing alerts. It posts up to 3 local notifications plus an "N more" summary; there is no push service. The in-app Notifications rows show the reason label and subject number from data already on the row, with no extra fetches. A subscription to the auth store turns alerts off whenever the token or the PAT goes away. `hooks/useNotificationTaps.ts` routes a tapped alert through `parseGitHubApiUrl()` in `lib/github-url.ts`, from both warm and cold starts.
 
 ## Key Files
 
@@ -98,7 +104,8 @@ Deeper docs: `notes/ARCHITECTURE.md` (data flow, token rules, background work) a
 | `components/shared/PullToRefresh.tsx`                        | The app's only `RefreshControl`; takes its arc and tray colors from the theme.                                                                                                                                                                                                                                                                         |
 | `lib/use-ota-updates.ts`                                     | `expo-updates` OTA check/apply hook.                                                                                                                                                                                                                                                                                                                   |
 | `lib/background-notifications.ts`                            | Background alerts task, `enableAlerts()`/`disableAlerts()`, and the auth store subscription that stops alerts on sign-out.                                                                                                                                                                                                                             |
-| `lib/notification-poller.ts`                                 | One background poll: ETag request, marker, and which threads to alert on. No React or native imports, so Vitest covers it.                                                                                                                                                                                                                             |
+| `lib/notification-poller.ts`                                 | One background poll: ETag request, marker, which threads to alert on, and the per-alert enrichment fetches (D-051). Vitest covers it with mocked storage and REST.                                                                                                                                                                                     |
+| `lib/notification-text.ts`                                   | Pure alert copy: reason labels and headlines, subject numbers, check-run and review phrases, markdown stripping for snippets, and the shipped title/body composition. Covered by Vitest.                                                                                                                                                               |
 | `hooks/useNotificationTaps.ts`                               | Opens the thread behind a tapped alert, warm or cold start.                                                                                                                                                                                                                                                                                            |
 | `lib/widget-data.ts`                                         | Fetches GitHub contribution data for the home screen widget.                                                                                                                                                                                                                                                                                           |
 | `lib/widget-refresh.tsx`                                     | Widget theme/color sync; reads the persisted theme from MMKV directly.                                                                                                                                                                                                                                                                                 |

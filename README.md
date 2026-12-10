@@ -85,7 +85,7 @@ GitHub only shows a repo's stargazers to people who can push to it, and the sign
 
 With a token set, Notifications becomes a top-level tab with an unread count badge. Swipe a notification left to mark it read; review requests, mentions, and assignments sort to the top.
 
-Turn on **Notification alerts** in Settings and Shikai checks GitHub about every 15 minutes in the background, then alerts you to review requests, mentions, and assignments. Tapping an alert opens the PR, issue, or commit. Android sets the exact timing, so alerts can arrive late when the phone saves battery. The alerts row shows when Shikai last checked.
+Turn on **Notification alerts** in Settings and Shikai checks GitHub about every 15 minutes in the background, then alerts you to review requests, mentions, and assignments. Each alert names who acted and shows the repository, number and title, with a short quote of the latest comment or review when Shikai could fetch one. Tapping an alert opens the PR, issue, or commit. Android sets the exact timing, so alerts can arrive late when the phone saves battery. The alerts row shows when Shikai last checked.
 
 Tokens are validated, stored securely in `expo-secure-store`, and used only for direct GitHub API calls.
 

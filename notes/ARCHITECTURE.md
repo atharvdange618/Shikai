@@ -106,10 +106,12 @@ read PAT from SecureStore (none → stop)
        └─ 200  → first run: save the newest GitHub timestamp, or the epoch if empty
                   → post nothing on this first run
                   later runs: find unseen threads updated since the marker
+                  → enrich each alert (max 3 fetches with the PAT: latest comment,
+                    latest in-window review, or check run; skipped while rate limited)
                   → store the marker and available ETag, then post up to 3 alerts and an "N more" summary
 ```
 
-A tap on an alert goes through `hooks/useNotificationTaps.ts` and `parseGitHubApiUrl()`, on both warm and cold starts.
+Posted copy leads with the action (`@x approved your pull request`, or a reason headline when no actor was fetched), then a line with repo, subject number and title, then a plain-text snippet of the latest comment or review body. `lib/notification-text.ts` owns the wording and the markdown stripping; `lib/notification-poller.ts` owns the fetches and the fallback rule that a failed fetch costs the detail, never the alert (D-051). The marker is saved after enrichment, so a poll killed mid-way re-alerts on the next run instead of losing alerts. A tap on an alert goes through `hooks/useNotificationTaps.ts` and `parseGitHubApiUrl()`, on both warm and cold starts.
 
 Two traps here:
 
