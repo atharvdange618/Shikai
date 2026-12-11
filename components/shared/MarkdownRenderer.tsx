@@ -7,7 +7,14 @@ import { buildMarkdownPreview } from "@/lib/markdown-mermaid";
 import * as Clipboard from "expo-clipboard";
 import { useRouter, type Href } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Animated, Linking, StyleSheet, type StyleProp, type ViewStyle } from "react-native";
+import {
+  Animated,
+  Linking,
+  PixelRatio,
+  StyleSheet,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native";
 import { WebView, type WebViewMessageEvent } from "react-native-webview";
 
 interface MarkdownRendererProps {
@@ -98,11 +105,12 @@ export function MarkdownRenderer({
     fetchedHtml ?? markdownHtmlCache.get(markdownCacheKey(markdown, context, filePath));
   /** The preview escapes raw HTML, so it stays invisible until GitHub HTML settles or the request fails. */
   const settled = githubHtml !== undefined || failedMarkdown === markdown;
+  const fontScale = PixelRatio.getFontScale();
   const html = useMemo(() => {
     const body =
       githubHtml === undefined ? preview.html : resolveImageUrls(githubHtml, context, gitRef);
-    return buildHtml(body, isDark, bodyPadding, preview.mermaidSvgs);
-  }, [githubHtml, context, gitRef, isDark, bodyPadding, preview]);
+    return buildHtml(body, isDark, bodyPadding, preview.mermaidSvgs, fontScale);
+  }, [githubHtml, context, gitRef, isDark, bodyPadding, preview, fontScale]);
 
   const reveal = useCallback(() => {
     Animated.timing(opacity, {

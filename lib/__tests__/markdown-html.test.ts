@@ -51,6 +51,23 @@ describe("buildHtml raw code block language", () => {
   });
 });
 
+describe("buildHtml font scale", () => {
+  it("uses a 16px body at the default scale", () => {
+    expect(buildHtml("", false, 16)).toContain("font-size: 16px");
+  });
+
+  it("scales body and heading sizes with a dampened system font scale", () => {
+    const page = buildHtml("", false, 16, {}, 1.3);
+    expect(page).toContain("font-size: 17.4px");
+    expect(page).toContain("h1 { font-size: 28.3px");
+  });
+
+  it("clamps extreme scales before dampening", () => {
+    expect(buildHtml("", false, 16, {}, 3)).toContain("font-size: 18.4px");
+    expect(buildHtml("", false, 16, {}, 0.5)).toContain("font-size: 15.3px");
+  });
+});
+
 describe("buildHtml mermaid data", () => {
   it("embeds the rendered SVG record for the page script", () => {
     const page = buildHtml("", false, 16, {

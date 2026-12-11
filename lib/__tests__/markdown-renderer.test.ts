@@ -46,6 +46,7 @@ vi.mock("expo-router", () => ({ useRouter: () => ({}) }));
 vi.mock("react-native", () => ({
   Animated: { View: "AnimatedView" },
   Linking: {},
+  PixelRatio: { getFontScale: () => 1 },
   StyleSheet: { create: <T>(styles: T) => styles },
 }));
 vi.mock("react-native-webview", () => ({ WebView: "WebView" }));

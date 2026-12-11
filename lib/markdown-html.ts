@@ -10,7 +10,15 @@ export function buildHtml(
   isDark: boolean,
   bodyPadding: number,
   mermaidSvgs: MermaidSvgs = {},
+  fontScale = 1,
 ): string {
+  /**
+   * System font scale, clamped and dampened so markdown tracks native text
+   * instead of exceeding it: at system 1.3 the webview grows by 1.09.
+   */
+  const rawScale = Math.min(1.5, Math.max(0.85, fontScale));
+  const scale = 1 + (rawScale - 1) * 0.3;
+  const px = (n: number) => Math.round(n * scale * 10) / 10;
   const text = isDark ? "#E6EDF3" : "#1A2332";
   const textSecondary = isDark ? "#8B949E" : "#5A6B7B";
   const border = isDark ? "#30363D" : "#D9D3C7";
@@ -44,7 +52,7 @@ export function buildHtml(
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
-    font-size: 15px;
+    font-size: ${px(16)}px;
     line-height: 1.6;
     color: ${text};
     background: transparent;
@@ -54,7 +62,7 @@ export function buildHtml(
   }
   .markdown-body {
     font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
-    font-size: 15px;
+    font-size: ${px(16)}px;
     line-height: 1.6;
     color: ${text};
     word-wrap: break-word;
@@ -64,11 +72,11 @@ export function buildHtml(
     margin-top: 24px; margin-bottom: 16px;
     font-weight: 600; line-height: 1.25; color: ${text};
   }
-  .markdown-body h1 { font-size: 26px; padding-bottom: 0.3em; border-bottom: 1px solid ${border}; }
-  .markdown-body h2 { font-size: 21px; padding-bottom: 0.3em; border-bottom: 1px solid ${border}; }
-  .markdown-body h3 { font-size: 17px; }
-  .markdown-body h4 { font-size: 15px; }
-  .markdown-body h5, .markdown-body h6 { font-size: 13px; color: ${textSecondary}; }
+  .markdown-body h1 { font-size: ${px(26)}px; padding-bottom: 0.3em; border-bottom: 1px solid ${border}; }
+  .markdown-body h2 { font-size: ${px(21)}px; padding-bottom: 0.3em; border-bottom: 1px solid ${border}; }
+  .markdown-body h3 { font-size: ${px(17)}px; }
+  .markdown-body h4 { font-size: ${px(15)}px; }
+  .markdown-body h5, .markdown-body h6 { font-size: ${px(13)}px; color: ${textSecondary}; }
   .markdown-body p { margin-top: 0; margin-bottom: 14px; }
   .markdown-body a { color: ${accent}; text-decoration: none; }
   .markdown-body strong { font-weight: 600; }
@@ -86,7 +94,7 @@ export function buildHtml(
 
   .markdown-body :not(pre) > code {
     font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
-    font-size: 12.5px;
+    font-size: ${px(12.5)}px;
     background: ${codeBg};
     color: ${plKw};
     padding: 2px 6px;
@@ -112,7 +120,7 @@ export function buildHtml(
   }
   .code-block-lang {
     font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
-    font-size: 10.5px;
+    font-size: ${px(10.5)}px;
     font-weight: 600;
     color: ${textSecondary};
     text-transform: uppercase;
@@ -122,7 +130,7 @@ export function buildHtml(
     display: flex; align-items: center; gap: 4px;
     background: none; border: 1px solid ${border}; border-radius: 5px;
     padding: 3px 9px; cursor: pointer;
-    font-size: 11px; font-family: -apple-system, sans-serif;
+    font-size: ${px(11)}px; font-family: -apple-system, sans-serif;
     color: ${copyBtnColor};
     transition: color 0.15s, border-color 0.15s;
     outline: none; -webkit-tap-highlight-color: transparent;
@@ -160,7 +168,7 @@ export function buildHtml(
     padding: 14px 16px;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    font-size: 13px; line-height: 1.65;
+    font-size: ${px(13)}px; line-height: 1.65;
     background: ${codeBg};
     font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
   }
@@ -174,7 +182,7 @@ export function buildHtml(
   .markdown-body pre code,
   .markdown-body .highlight code {
     background: transparent; padding: 0; border: none;
-    border-radius: 0; font-size: 13px; color: ${text};
+    border-radius: 0; font-size: ${px(13)}px; color: ${text};
     font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
   }
 
@@ -206,7 +214,7 @@ export function buildHtml(
     border-radius: 6px; border: 1px solid ${border};
   }
   .markdown-body table th, .markdown-body table td {
-    padding: 8px 14px; border: 1px solid ${border}; font-size: 13px;
+    padding: 8px 14px; border: 1px solid ${border}; font-size: ${px(13)}px;
   }
   .markdown-body table th { font-weight: 600; background: ${surfaceSecondary}; }
   .markdown-body table tr:nth-child(2n) { background: ${surfaceSecondary}; }
@@ -374,9 +382,10 @@ export function buildHtml(
 
   function postHeight() {
     if (window.ReactNativeWebView) {
+      var height = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
       window.ReactNativeWebView.postMessage(JSON.stringify({
         type: 'height',
-        height: document.body.scrollHeight
+        height: height
       }));
     }
   }
@@ -405,8 +414,11 @@ export function buildHtml(
     init();
     postHeight();
     setTimeout(postHeight, 80);
+    setTimeout(postHeight, 300);
   });
   window.addEventListener('load', postHeight);
+  document.addEventListener('load', postHeight, true);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(postHeight);
 </script>
 </body>
 </html>`;
