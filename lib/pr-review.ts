@@ -1,6 +1,33 @@
 import type { CheckSummaryItem } from "@/hooks/usePullRequestDetail";
 import type { GitHubReview, GitHubReviewComment } from "@/types/github.types";
 
+/**
+ * First readable line of a bot comment or review, for the collapsed
+ * Show/Hide label. Skips blank lines, HTML comments and link reference
+ * definitions (Vercel opens with `[vc]: #...`), then strips heading
+ * markers, markdown link syntax and inline HTML so the label reads as
+ * plain text.
+ */
+export function firstLineTitle(body: string): string {
+  const line = body.split("\n").find((candidate) => {
+    const trimmed = candidate.trim();
+    if (!trimmed || trimmed.startsWith("<!--")) return false;
+    return !/^\[[^\]]+\]:\s*\S+/.test(trimmed);
+  });
+  if (!line) return "Bot report";
+  const title = line
+    .trim()
+    .replace(/^#+\s*/, "")
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/\[([^\]]+)\]\[[^\]]*\]/g, "$1")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 160);
+  return title || "Bot report";
+}
+
 export function buildThreads(comments: GitHubReviewComment[]) {
   const replies = new Map<number, GitHubReviewComment[]>();
   for (const comment of comments) {

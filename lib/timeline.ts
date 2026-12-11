@@ -4,9 +4,15 @@ import type {
   GitHubTimelineEvent,
   GitHubTimelineForcePushEvent,
   GitHubTimelineLabelEvent,
+  GitHubTimelineReviewRequestedEvent,
+  GitHubTimelineReviewedEvent,
   GitHubTimelineStateEvent,
 } from "@/types/github.types";
 
+/**
+ * `commented` stays out: issue comments come from the comments endpoint, so
+ * rendering timeline comments too would show each one twice.
+ */
 const RENDERABLE_EVENTS = new Set([
   "labeled",
   "unlabeled",
@@ -16,13 +22,23 @@ const RENDERABLE_EVENTS = new Set([
   "head_ref_force_pushed",
   "base_ref_force_pushed",
   "cross-referenced",
+  "review_requested",
+  "review_request_removed",
+  "reviewed",
 ]);
 
 export type RenderableTimelineEvent =
   | GitHubTimelineLabelEvent
   | GitHubTimelineStateEvent
   | GitHubTimelineForcePushEvent
-  | GitHubTimelineCrossReferencedEvent;
+  | GitHubTimelineCrossReferencedEvent
+  | GitHubTimelineReviewRequestedEvent
+  | GitHubTimelineReviewedEvent;
+
+/** Reviewed events carry `submitted_at` instead of `created_at`. */
+export function timelineEventTime(event: RenderableTimelineEvent): string {
+  return event.event === "reviewed" ? (event.submitted_at ?? "") : event.created_at;
+}
 
 function isRenderableTimelineEvent(event: GitHubTimelineEvent): event is RenderableTimelineEvent {
   return RENDERABLE_EVENTS.has(event.event);
@@ -54,7 +70,7 @@ export function mergeCommentsWithTimeline(
     })),
     ...events.filter(isRenderableTimelineEvent).map((event): EventItem => ({
       kind: "event",
-      created_at: event.created_at,
+      created_at: timelineEventTime(event),
       event,
     })),
   ];

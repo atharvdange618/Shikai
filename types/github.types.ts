@@ -452,6 +452,25 @@ export interface GitHubTimelineCrossReferencedEvent {
   };
 }
 
+export interface GitHubTimelineReviewRequestedEvent {
+  event: "review_requested" | "review_request_removed";
+  id: number;
+  created_at: string;
+  actor: GitHubTimelineActor | null;
+  requested_reviewer?: GitHubUserSummary | null;
+  requested_team?: { name: string } | null;
+}
+
+/** A submitted PR review. `body` is the text the reviewer typed on submit. */
+export interface GitHubTimelineReviewedEvent {
+  event: "reviewed";
+  id: number;
+  user: GitHubUserSummary;
+  body: string;
+  state: "commented" | "approved" | "changes_requested" | "dismissed";
+  submitted_at: string | null;
+}
+
 export interface GitHubTimelineUnknownEvent {
   event: string;
 }
@@ -461,6 +480,8 @@ export type GitHubTimelineEvent =
   | GitHubTimelineStateEvent
   | GitHubTimelineForcePushEvent
   | GitHubTimelineCrossReferencedEvent
+  | GitHubTimelineReviewRequestedEvent
+  | GitHubTimelineReviewedEvent
   | GitHubTimelineUnknownEvent;
 
 export interface GitHubReviewComment {

@@ -557,3 +557,15 @@ The comment rule uses Oxlint's own JavaScript and TypeScript comment tokens. It 
 **Rejected.** Splitting CI into parallel lint, typecheck, and test jobs: the full run takes about 50 seconds, and each extra job pays its own install, so the saving is small against the added config. Keeping Pages as a mirror of the site: it pointed at a missing folder and had been errored for a week; two live web targets for one site is the problem, not the cure.
 
 **Consequences.** New lint warnings now fail CI instead of sliding past it; fix them or baseline them through the comment-rule process where they belong. Any future GitHub Pages use needs the site recreated on purpose, with a source folder that exists. Follow-up landed the same day: both workflows pin actions by full commit SHA with the version in a trailing comment, and dependabot watches `github-actions` plus the site's npm dependencies on a weekly schedule with a 7-day cooldown. Root npm stays out on purpose, because Expo packages follow the SDK's supported versions and `react-native` is pinned by an override (see `notes/MAINTENANCE.md`).
+
+## D-053: Submitted reviews and review requests belong in the conversation
+
+**Date.** 2026-12-11. **Status.** Accepted.
+
+**Context.** The timeline merge dropped every event type outside a fixed set, on the reasoning that reviews already showed elsewhere. They did not: the reviews screen lists inline code comments only, the overview card showed only counts, and a reviewer's submitted text (`Read through this again...` on AudienceSignal #116) appeared nowhere. Review requests (`atharvdange618 requested a review from gaurang-at-GitHub`) were dropped the same way, so the conversation stopped at the last issue comment.
+
+**Decision.** `lib/timeline.ts` now keeps `reviewed`, `review_requested` and `review_request_removed`. Reviews with a body render as a card in the PR overview conversation, with the decision (approved, requested changes, dismissed) in the header, bot reviews collapsed like bot comments, and body-less reviews as the compact timeline row. Timeline `commented` events stay dropped because the comments endpoint already supplies issue comments.
+
+**Rejected.** Building the conversation from the reviews endpoint instead: it returns no review requests and no ordering against issue comments, and the timeline already carries the review body and state. Rendering reviews as compact rows only: the body is the content a reader opens a conversation for.
+
+**Consequences.** The issue screen shares the merge but never receives these events. A review far down a long timeline sits behind the same Load more paging as other activity.

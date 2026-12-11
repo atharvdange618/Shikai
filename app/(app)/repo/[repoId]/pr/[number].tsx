@@ -14,10 +14,16 @@ import {
   usePullRequestReviews,
   useRequestedReviewers,
 } from "@/hooks/usePullRequestDetail";
-import { buildThreads, checksSummary, checksIcon, latestReviews } from "@/lib/pr-review";
+import {
+  buildThreads,
+  checksSummary,
+  checksIcon,
+  firstLineTitle,
+  latestReviews,
+} from "@/lib/pr-review";
 import { mergeCommentsWithTimeline } from "@/lib/timeline";
 import { decodeRepoId, relativeTime } from "@/lib/utils";
-import type { GitHubComment } from "@/types/github.types";
+import type { GitHubComment, GitHubTimelineReviewedEvent } from "@/types/github.types";
 import { Octicons } from "@expo/vector-icons";
 import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
@@ -272,22 +278,33 @@ function Overview() {
               </Text>
             </Pressable>
           )}
-          {timeline.map((item, index) =>
-            item.kind === "comment" ? (
-              <ConversationComment
-                key={`comment-${item.comment.id}`}
-                comment={item.comment}
-                context={`${owner}/${repo}`}
-              />
-            ) : (
+          {timeline.map((item, index) => {
+            if (item.kind === "comment")
+              return (
+                <ConversationComment
+                  key={`comment-${item.comment.id}`}
+                  comment={item.comment}
+                  context={`${owner}/${repo}`}
+                />
+              );
+            const event = item.event;
+            if (event.event === "reviewed" && event.body.trim())
+              return (
+                <ConversationReview
+                  key={`review-${event.id}`}
+                  review={event}
+                  context={`${owner}/${repo}`}
+                />
+              );
+            return (
               <TimelineEventRow
                 key={`event-${item.created_at}-${index}`}
-                event={item.event}
+                event={event}
                 colors={colors}
                 currentRepoFullName={`${owner}/${repo}`}
               />
-            ),
-          )}
+            );
+          })}
           {(comments.hasNextPage || activity.hasNextPage) && (
             <Pressable
               accessibilityRole="button"
@@ -362,12 +379,7 @@ function ConversationComment({ comment, context }: { comment: GitHubComment; con
   const { colors } = useTheme();
   const bot = comment.user.type === "Bot" || comment.user.login.endsWith("[bot]");
   const [expanded, setExpanded] = useState(!bot);
-  const title =
-    comment.body
-      .split("\n")
-      .find((line) => line.trim() && !line.startsWith("<!--"))
-      ?.replace(/^#+\s*/, "")
-      .slice(0, 160) ?? "Bot report";
+  const title = firstLineTitle(comment.body);
   return (
     <View style={[s.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
       <Text style={[s.text, { color: colors.textPrimary }]}>
@@ -387,6 +399,49 @@ function ConversationComment({ comment, context }: { comment: GitHubComment; con
       )}
       {expanded && <MarkdownRenderer markdown={comment.body} context={context} />}
       <ReactionsRow reactions={comment.reactions} colors={colors} />
+    </View>
+  );
+}
+
+const REVIEW_STATE_LABEL: Partial<
+  Record<GitHubTimelineReviewedEvent["state"], { text: string; color: "success" | "danger" }>
+> = {
+  approved: { text: "Approved", color: "success" },
+  changes_requested: { text: "Requested changes", color: "danger" },
+  dismissed: { text: "Dismissed review", color: "danger" },
+};
+
+function ConversationReview({
+  review,
+  context,
+}: {
+  review: GitHubTimelineReviewedEvent;
+  context: string;
+}) {
+  const { colors } = useTheme();
+  const bot = review.user.type === "Bot" || review.user.login.endsWith("[bot]");
+  const [expanded, setExpanded] = useState(!bot);
+  const label = REVIEW_STATE_LABEL[review.state];
+  return (
+    <View style={[s.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+      <Text style={[s.text, { color: colors.textPrimary }]}>
+        {review.user.login} · {relativeTime(review.submitted_at ?? "")}
+        {label ? " · " : ""}
+        {label && <Text style={{ color: colors[label.color] }}>{label.text}</Text>}
+      </Text>
+      {bot && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ expanded }}
+          style={s.button}
+          onPress={() => setExpanded(!expanded)}
+        >
+          <Text style={[s.text, { color: colors.accent }]}>
+            {expanded ? "Hide" : "Show"} review · {firstLineTitle(review.body)}
+          </Text>
+        </Pressable>
+      )}
+      {expanded && <MarkdownRenderer markdown={review.body} context={context} />}
     </View>
   );
 }

@@ -4,6 +4,7 @@ import {
   checkGroup,
   checksSummary,
   checksIcon,
+  firstLineTitle,
   latestReviews,
 } from "@/lib/pr-review";
 import type { CheckSummaryItem } from "@/hooks/usePullRequestDetail";
@@ -93,6 +94,29 @@ describe("checks", () => {
     expect(checksSummary([check("success"), check("skipped")], false, false, false)).toContain(
       "1 passed · 2 total",
     );
+  });
+});
+
+describe("firstLineTitle", () => {
+  it("skips the Vercel link reference definition and strips link syntax", () => {
+    const body = [
+      "[vc]: #r9CS3oKe4ZWSfnvOjEWS0e8+TiArt/ITmExdgwyD4LI=:eyJpc01vbm9yZXBvIjp0cnVl",
+      "The latest updates on your projects. Learn more about [Vercel for GitHub](https://vercel.link/github-learn-more).",
+    ].join("\n");
+    expect(firstLineTitle(body)).toBe(
+      "The latest updates on your projects. Learn more about Vercel for GitHub.",
+    );
+  });
+
+  it("skips HTML comments and strips heading markers and inline HTML", () => {
+    expect(firstLineTitle("<!-- bot -->\n## Deploy <b>ready</b> ![ok](https://x/y.svg)")).toBe(
+      "Deploy ready ok",
+    );
+  });
+
+  it("falls back when no readable line remains", () => {
+    expect(firstLineTitle("")).toBe("Bot report");
+    expect(firstLineTitle("[ref]: /somewhere")).toBe("Bot report");
   });
 });
 

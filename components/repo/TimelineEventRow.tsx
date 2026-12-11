@@ -1,5 +1,5 @@
 import { type ColorTokens, FontFamily, FontSize, Radius, Spacing } from "@/constants/theme";
-import type { EventItem } from "@/lib/timeline";
+import { timelineEventTime, type EventItem } from "@/lib/timeline";
 import { encodeRepoId, relativeTime } from "@/lib/utils";
 import { Octicons } from "@expo/vector-icons";
 import { router } from "expo-router";
@@ -11,7 +11,7 @@ function describeEvent(
   event: EventItem["event"],
   colors: ColorTokens,
 ): { icon: React.ComponentProps<typeof Octicons>["name"]; color: string; text: string } {
-  const actor = event.actor?.login ?? "someone";
+  const actor = event.event === "reviewed" ? event.user.login : (event.actor?.login ?? "someone");
 
   switch (event.event) {
     case "labeled":
@@ -45,6 +45,44 @@ function describeEvent(
         icon: "cross-reference",
         color: colors.textMuted,
         text: `${actor} linked ${src.repository.full_name}#${src.number}`,
+      };
+    }
+    case "review_requested":
+    case "review_request_removed": {
+      const reviewer = event.requested_reviewer?.login ?? event.requested_team?.name ?? "someone";
+      return {
+        icon: "eye",
+        color: colors.textMuted,
+        text:
+          event.event === "review_requested"
+            ? `${actor} requested a review from ${reviewer}`
+            : `${actor} removed the review request from ${reviewer}`,
+      };
+    }
+    case "reviewed": {
+      const reviewer = event.user.login;
+      if (event.state === "approved")
+        return {
+          icon: "eye",
+          color: colors.success,
+          text: `${reviewer} approved these changes`,
+        };
+      if (event.state === "changes_requested")
+        return {
+          icon: "eye",
+          color: colors.danger,
+          text: `${reviewer} requested changes`,
+        };
+      if (event.state === "dismissed")
+        return {
+          icon: "eye",
+          color: colors.textMuted,
+          text: `${reviewer} dismissed their review`,
+        };
+      return {
+        icon: "eye",
+        color: colors.textMuted,
+        text: `${reviewer} reviewed these changes`,
       };
     }
   }
@@ -97,7 +135,9 @@ export function TimelineEventRow({
       <Text style={[s.text, { color: colors.textSecondary }]} numberOfLines={2}>
         {display.text}
       </Text>
-      <Text style={[s.time, { color: colors.textMuted }]}>{relativeTime(event.created_at)}</Text>
+      <Text style={[s.time, { color: colors.textMuted }]}>
+        {relativeTime(timelineEventTime(event))}
+      </Text>
     </Pressable>
   );
 }
