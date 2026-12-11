@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.10.0 OTA update 4 (December 11, 2026)
+
+Android update for runtime `1.10.0` on the `production` channel. Update group `2956e1bf-250a-44a7-8530-5587ebd7fe66`. [Update source](https://github.com/atharvdange618/Shikai/commit/a839d781c1d029f5959e2356fd4e486b6f8d43a3)
+
+- **Comment bodies** in issue threads and review threads now run the full card width under the author row instead of sitting beside the avatar, and markdown lists indent by 1.5em instead of 2em. Numbered points no longer push text far into the card.
+- **Markdown height** is re-measured when the layout settles, instead of once at load. Scrolling no longer crosses long blank gaps after a PR description or comment ends.
+- **Checks screens** load check runs again. The Shikai GitHub App gained the Checks read-only permission and existing installations accept it from the permission-update prompt. Until an install accepts, its Checks screens still show legacy status rows only.
+
 ## v1.10.0 OTA update 3 (December 10, 2026)
 
 Android update for runtime `1.10.0` on the `production` channel. Update group `fe5e6ed3-a529-4dd2-9208-ca4701b9c3e0`. [Update source](https://github.com/atharvdange618/Shikai/commit/2525df3df1992a1249d3113c083403e7efbed507)
