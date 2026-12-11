@@ -99,3 +99,10 @@ Add an entry whenever a bug traces back to GitHub, in the same change as the fix
 - **Cause:** `/commits/{ref}/check-runs` limits results to the 1,000 most recent check suites ([docs](https://docs.github.com/en/rest/checks/runs#list-check-runs-for-a-git-reference), checked 2026-11-04). This is a suite limit, not a 1,000-run limit.
 - **Check:** compare the ref's paged check runs with runs fetched by individual check-suite ID.
 - **Handled:** the PR Checks screen pages available runs, explains the limit and links to GitHub. D-039.
+
+## Check runs need the Checks read permission
+
+- **Symptom:** Checks screens show "Checks partly unavailable" and only legacy commit-status rows (like Vercel) load. Retry keeps failing with "Couldn't load all results".
+- **Cause:** `/commits/{ref}/check-runs` requires the Checks read repository permission ([docs](https://docs.github.com/en/rest/checks/runs#list-check-runs-for-a-git-reference), checked 2026-12-11). The Shikai GitHub App had no Checks permission, so its token got 403 there while combined status worked (`statuses: read` was granted). Adding the permission to the app is not enough on its own: each installation must accept the update from the "Permission updates requested. Review request." banner at `settings/installations`, and sign-in alone does not prompt for it.
+- **Check:** `gh api apps/shikai-app --jq .permissions` shows no `checks` entry, while the same check-runs call succeeds with a user token.
+- **Handled:** Checks read-only added to the Shikai app on 2026-12-11 with a developer note for users, and the owner's installation accepted the same day. PR #129's Checks screen then loaded 4 of 4 on device, including check-run detail.
