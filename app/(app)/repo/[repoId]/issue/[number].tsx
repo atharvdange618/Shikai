@@ -151,24 +151,22 @@ function IssueDetailScreenContent() {
               },
             ]}
           >
-            <Image
-              source={{ uri: item.comment.user.avatar_url }}
-              style={s.commentAvatar}
-              contentFit="cover"
-              transition={100}
-            />
-            <View style={s.commentBody}>
-              <View style={s.commentHeader}>
-                <Text style={[s.commentAuthor, { color: colors.textPrimary }]}>
-                  {item.comment.user.login}
-                </Text>
-                <Text style={[s.commentTime, { color: colors.textMuted }]}>
-                  {relativeTime(item.comment.created_at)}
-                </Text>
-              </View>
-              <MarkdownRenderer markdown={item.comment.body} bodyPadding={0} />
-              <ReactionsRow reactions={item.comment.reactions} colors={colors} />
+            <View style={s.commentHeader}>
+              <Image
+                source={{ uri: item.comment.user.avatar_url }}
+                style={s.commentAvatar}
+                contentFit="cover"
+                transition={100}
+              />
+              <Text style={[s.commentAuthor, { color: colors.textPrimary }]}>
+                {item.comment.user.login}
+              </Text>
+              <Text style={[s.commentTime, { color: colors.textMuted }]}>
+                {relativeTime(item.comment.created_at)}
+              </Text>
             </View>
+            <MarkdownRenderer markdown={item.comment.body} bodyPadding={0} />
+            <ReactionsRow reactions={item.comment.reactions} colors={colors} />
           </View>
         ) : (
           <TimelineEventRow
@@ -267,15 +265,10 @@ const s = StyleSheet.create({
   },
 
   commentCard: {
-    flexDirection: "row",
     borderWidth: StyleSheet.hairlineWidth,
     borderRadius: Radius.lg,
     padding: Spacing.md,
     gap: Spacing.sm,
-  },
-  commentBody: {
-    flex: 1,
-    gap: 2,
   },
   commentHeader: {
     flexDirection: "row",
@@ -286,7 +279,6 @@ const s = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    marginTop: 2,
   },
   commentAuthor: {
     fontFamily: FontFamily.medium,

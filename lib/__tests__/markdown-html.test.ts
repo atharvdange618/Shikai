@@ -68,6 +68,15 @@ describe("buildHtml font scale", () => {
   });
 });
 
+describe("buildHtml list indent", () => {
+  it("keeps list markers inside a narrow mobile indent", () => {
+    const page = buildHtml("", false, 16);
+
+    expect(page).toContain(".markdown-body ul, .markdown-body ol { padding-left: 1.5em;");
+    expect(page).toContain(".task-list-item { list-style: none; margin-left: -1em; }");
+  });
+});
+
 describe("buildHtml mermaid data", () => {
   it("embeds the rendered SVG record for the page script", () => {
     const page = buildHtml("", false, 16, {

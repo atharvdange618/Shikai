@@ -88,7 +88,7 @@ export function buildHtml(
     background: ${blockquoteBg}; border-radius: 0 6px 6px 0;
   }
   .markdown-body blockquote p:last-child { margin-bottom: 0; }
-  .markdown-body ul, .markdown-body ol { padding-left: 2em; margin: 0 0 14px 0; }
+  .markdown-body ul, .markdown-body ol { padding-left: 1.5em; margin: 0 0 14px 0; }
   .markdown-body li { margin-top: 4px; }
   .markdown-body li + li { margin-top: 4px; }
 
@@ -222,7 +222,7 @@ export function buildHtml(
   .markdown-body img { max-width: 100%; height: auto; border-radius: 6px; }
   .markdown-body details { margin-bottom: 14px; }
   .markdown-body details summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
-  .markdown-body .task-list-item { list-style: none; margin-left: -1.5em; }
+  .markdown-body .task-list-item { list-style: none; margin-left: -1em; }
   .markdown-body .task-list-item input[type="checkbox"] { margin-right: 8px; }
   .markdown-body .anchor { float: left; padding-right: 4px; margin-left: -20px; line-height: 1; color: ${textSecondary}; text-decoration: none; }
   .markdown-body .octicon { display: inline-block; vertical-align: middle; }

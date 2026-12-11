@@ -63,22 +63,20 @@ function ThreadComment({
   s: ReturnType<typeof buildStyles>;
 }) {
   return (
-    <View style={s.commentRow}>
-      <Image
-        source={{ uri: comment.user.avatar_url }}
-        style={s.commentAvatar}
-        contentFit="cover"
-        transition={100}
-      />
-      <View style={{ flex: 1, gap: 2 }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-          <Text style={[s.commentAuthor, { color: colors.textPrimary }]}>{comment.user.login}</Text>
-          <Text style={[s.commentTime, { color: colors.textMuted }]}>
-            {relativeTime(comment.created_at)}
-          </Text>
-        </View>
-        <Text style={[s.commentBody, { color: colors.textSecondary }]}>{comment.body}</Text>
+    <View style={s.commentBlock}>
+      <View style={s.commentHeader}>
+        <Image
+          source={{ uri: comment.user.avatar_url }}
+          style={s.commentAvatar}
+          contentFit="cover"
+          transition={100}
+        />
+        <Text style={[s.commentAuthor, { color: colors.textPrimary }]}>{comment.user.login}</Text>
+        <Text style={[s.commentTime, { color: colors.textMuted }]}>
+          {relativeTime(comment.created_at)}
+        </Text>
       </View>
+      <Text style={[s.commentBody, { color: colors.textSecondary }]}>{comment.body}</Text>
     </View>
   );
 }
@@ -114,15 +112,18 @@ function buildStyles(colors: ColorTokens) {
       borderRadius: Radius.md,
       overflow: "hidden",
     },
-    commentRow: {
+    commentBlock: {
+      gap: 2,
+    },
+    commentHeader: {
       flexDirection: "row",
+      alignItems: "center",
       gap: Spacing.sm,
     },
     commentAvatar: {
       width: 20,
       height: 20,
       borderRadius: 10,
-      marginTop: 2,
     },
     commentAuthor: {
       fontFamily: FontFamily.medium,
