@@ -3,6 +3,8 @@ import {
   fetchNotificationCheckRun,
   fetchNotificationComment,
   fetchParticipatingNotifications,
+  fetchPATOwner,
+  fetchPullRequestCommits,
   fetchPullRequestReviews,
 } from "@/lib/github-rest";
 import { mmkv } from "@/lib/mmkv";
@@ -114,13 +116,16 @@ function commentHeadline(alert: NotificationAlert, login: string): string {
 /**
  * Fills in headline and snippet for one alert with a single extra fetch.
  * Every failure returns the alert unchanged, so a flaky enrichment call
- * costs the detail, never the alert itself.
+ * costs the detail, never the alert itself. Returns null when the fetched
+ * activity is the account owner's own, so the user is never alerted about
+ * their own comment, review or push as if it were news.
  */
 async function enrichAlert(
   alert: NotificationAlert,
   pat: string,
   since: string,
-): Promise<NotificationAlert> {
+  me: string | null,
+): Promise<NotificationAlert | null> {
   try {
     if (alert.subjectType === "CheckRun" && alert.subjectUrl) {
       const run = await fetchNotificationCheckRun(pat, alert.subjectUrl);
@@ -131,6 +136,7 @@ async function enrichAlert(
     if (alert.latestCommentUrl && /\/comments\/\d+$/.test(alert.latestCommentUrl)) {
       const comment = await fetchNotificationComment(pat, alert.latestCommentUrl);
       if (!comment?.user?.login) return alert;
+      if (me && comment.user.login === me) return null;
       return {
         ...alert,
         headline: commentHeadline(alert, comment.user.login),
@@ -151,11 +157,25 @@ async function enrichAlert(
         return !best || at > Date.parse(best.submitted_at ?? "") ? review : best;
       }, null);
       const phrase = latest ? reviewActionPhrase(latest.state) : null;
-      if (!latest || !phrase) return alert;
+      if (latest && phrase) {
+        if (me && latest.user.login === me) return null;
+        return {
+          ...alert,
+          headline: `@${latest.user.login} ${phrase}`,
+          snippet: plainTextSnippet(latest.body),
+        };
+      }
+
+      const { commits } = await fetchPullRequestCommits(owner, repo, alert.subjectNumber, 1, pat);
+      const latestCommit = commits[commits.length - 1];
+      if (!latestCommit) return alert;
+      if (Date.parse(latestCommit.commit.author.date) <= sinceTime) return alert;
+      const login = latestCommit.author?.login ?? null;
+      if (login && me && login === me) return null;
       return {
         ...alert,
-        headline: `@${latest.user.login} ${phrase}`,
-        snippet: plainTextSnippet(latest.body),
+        headline: `@${login ?? latestCommit.commit.author.name} pushed to this pull request`,
+        snippet: plainTextSnippet(latestCommit.commit.message),
       };
     }
 
@@ -176,7 +196,9 @@ async function enrichAlerts(
   since: string,
 ): Promise<NotificationAlert[]> {
   if (alerts.length === 0 || isRateLimited()) return alerts;
-  return Promise.all(alerts.map((alert) => enrichAlert(alert, pat, since)));
+  const me = await fetchPATOwner(pat).catch(() => null);
+  const enriched = await Promise.all(alerts.map((alert) => enrichAlert(alert, pat, since, me)));
+  return enriched.filter((alert): alert is NotificationAlert => alert !== null);
 }
 
 /**

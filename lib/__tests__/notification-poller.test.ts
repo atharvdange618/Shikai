@@ -7,6 +7,8 @@ const {
   fetchNotificationComment,
   fetchNotificationCheckRun,
   fetchPullRequestReviews,
+  fetchPATOwner,
+  fetchPullRequestCommits,
   isRateLimited,
   GitHubApiError,
 } = vi.hoisted(() => ({
@@ -16,6 +18,8 @@ const {
   fetchNotificationComment: vi.fn(),
   fetchNotificationCheckRun: vi.fn(),
   fetchPullRequestReviews: vi.fn(),
+  fetchPATOwner: vi.fn(),
+  fetchPullRequestCommits: vi.fn(),
   isRateLimited: vi.fn(() => false),
   GitHubApiError: class GitHubApiError extends Error {
     constructor(
@@ -34,6 +38,8 @@ vi.mock("@/lib/github-rest", () => ({
   fetchNotificationComment,
   fetchNotificationCheckRun,
   fetchPullRequestReviews,
+  fetchPATOwner,
+  fetchPullRequestCommits,
 }));
 vi.mock("@/lib/mmkv", () => ({
   mmkv: {
@@ -169,6 +175,8 @@ describe("pollNotifications", () => {
     fetchNotificationComment.mockReset().mockResolvedValue(null);
     fetchNotificationCheckRun.mockReset().mockResolvedValue(null);
     fetchPullRequestReviews.mockReset().mockResolvedValue({ reviews: [], pagination: {} });
+    fetchPATOwner.mockReset().mockResolvedValue("atharvdange618");
+    fetchPullRequestCommits.mockReset().mockResolvedValue({ commits: [], pagination: {} });
     isRateLimited.mockReset().mockReturnValue(false);
   });
 
@@ -372,6 +380,125 @@ describe("pollNotifications", () => {
       if (result.kind !== "checked") return;
       expect(result.alerts[0].headline).toBe(null);
       expect(result.alerts[0].snippet).toBe(null);
+    });
+
+    it("suppresses the alert when the latest comment is the owner's own", async () => {
+      fetchNotificationComment.mockResolvedValue({
+        user: { login: "atharvdange618" },
+        body: "Live pass done locally.",
+      });
+
+      const result = await pollWith([
+        thread("129", "2026-10-15T10:05:00Z", true, {
+          reason: "author",
+          subject: {
+            title: "Thread 129",
+            url: "https://api.github.com/repos/o/r/pulls/129",
+            latest_comment_url: "https://api.github.com/repos/o/r/issues/comments/100",
+            type: "PullRequest",
+          },
+        }),
+      ]);
+
+      expect(result.kind).toBe("checked");
+      if (result.kind !== "checked") return;
+      expect(result.alerts).toEqual([]);
+    });
+
+    it("suppresses the alert when the latest review is the owner's own", async () => {
+      fetchPullRequestReviews.mockResolvedValue({
+        reviews: [
+          {
+            user: { login: "atharvdange618" },
+            state: "COMMENTED",
+            submitted_at: "2026-10-15T10:04:00Z",
+            body: "my own review",
+          },
+        ],
+        pagination: {},
+      });
+
+      const result = await pollWith([
+        thread("93", "2026-10-15T10:05:00Z", true, { reason: "author" }),
+      ]);
+
+      expect(result.kind).toBe("checked");
+      if (result.kind !== "checked") return;
+      expect(result.alerts).toEqual([]);
+    });
+
+    it("names the pusher when the thread last moved by a push", async () => {
+      fetchPullRequestCommits.mockResolvedValue({
+        commits: [
+          {
+            author: { login: "gaurang-at-GitHub" },
+            commit: {
+              author: { name: "Gaurang", date: "2026-10-15T10:04:00Z" },
+              message: "fix(the thing)\n\nDetails here",
+            },
+          },
+        ],
+        pagination: {},
+      });
+
+      const result = await pollWith([
+        thread("93", "2026-10-15T10:05:00Z", true, { reason: "author" }),
+      ]);
+
+      expect(result.kind).toBe("checked");
+      if (result.kind !== "checked") return;
+      expect(fetchPullRequestCommits).toHaveBeenCalledWith("o", "r", 93, 1, "ghp_abc");
+      expect(result.alerts[0]).toMatchObject({
+        headline: "@gaurang-at-GitHub pushed to this pull request",
+        snippet: "fix(the thing)\n\nDetails here",
+      });
+    });
+
+    it("suppresses the alert when the latest push is the owner's own", async () => {
+      fetchPullRequestCommits.mockResolvedValue({
+        commits: [
+          {
+            author: { login: "atharvdange618" },
+            commit: {
+              author: { name: "Atharv", date: "2026-10-15T10:04:00Z" },
+              message: "my own push",
+            },
+          },
+        ],
+        pagination: {},
+      });
+
+      const result = await pollWith([
+        thread("93", "2026-10-15T10:05:00Z", true, { reason: "author" }),
+      ]);
+
+      expect(result.kind).toBe("checked");
+      if (result.kind !== "checked") return;
+      expect(result.alerts).toEqual([]);
+    });
+
+    it("keeps the plain alert when the latest push predates the marker", async () => {
+      fetchPullRequestCommits.mockResolvedValue({
+        commits: [
+          {
+            author: { login: "gaurang-at-GitHub" },
+            commit: {
+              author: { name: "Gaurang", date: "2026-10-15T09:00:00Z" },
+              message: "old push",
+            },
+          },
+        ],
+        pagination: {},
+      });
+
+      const result = await pollWith([
+        thread("93", "2026-10-15T10:05:00Z", true, { reason: "author" }),
+      ]);
+
+      expect(result.kind).toBe("checked");
+      if (result.kind !== "checked") return;
+      expect(result.alerts).toHaveLength(1);
+      expect(result.alerts[0].headline).toBe(null);
     });
 
     it("posts the plain alert when the enrichment fetch fails", async () => {

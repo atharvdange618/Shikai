@@ -886,10 +886,11 @@ export async function fetchPullRequestCommits(
   repo: string,
   prNumber: number,
   page: number = 1,
+  pat?: string | null,
 ): Promise<{ commits: GitHubCommit[]; pagination: GitHubPagination }> {
   const { data, headers } = await githubAxios.get<GitHubCommit[]>(
     `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/pulls/${prNumber}/commits`,
-    { params: { page, per_page: 100 } },
+    { params: { page, per_page: 100 }, headers: patHeaders(pat) },
   );
   const pagination = parseLinkHeader(headers["link"]);
   if (page >= 3) delete pagination.next;
