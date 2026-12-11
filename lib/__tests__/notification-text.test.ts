@@ -158,6 +158,30 @@ describe("plainTextSnippet", () => {
     );
   });
 
+  it("drops the Vercel link reference line and flattens its table", () => {
+    const body = [
+      "[vc]: #Flz+HgulPToFukDXeacqZY4P1yD46j6fhB6cTHTb4vl=:eyJpc01vbm9yZXBvIjp0cnVl",
+      "The latest updates on your projects. Learn more about [Vercel for GitHub](https://vercel.link/github-learn-more).",
+      "",
+      "| Project | Deployment | Actions | Updated |",
+      "| :--- | :----- | :------ | :------ |",
+      '|<a href="https://vercel.com/x"><sup><img src="https://vercel.com/avatar?s=32" /></sup></a> [audience-signal](https://vercel.com/x) | ![Ready](https://vercel.com/ready.svg) [Ready](https://vercel.com/y) | [Preview](https://preview.example.com) | <relative-time datetime="2026-12-10T11:48:56.012Z">Dec 10, 2026 11:48am UTC</relative-time>|',
+    ].join("\n");
+
+    const snippet = plainTextSnippet(body);
+    expect(snippet).not.toBe(null);
+    expect(snippet!.startsWith("The latest updates on your projects.")).toBe(true);
+    expect(snippet).not.toContain("[vc]");
+    expect(snippet).not.toContain("eyJpc01v");
+    expect(snippet).not.toContain("|");
+    expect(snippet).toContain("audience-signal Ready Ready Preview");
+    expect(snippet).toContain("Dec 10, 2026 11:48am UTC");
+  });
+
+  it("returns null when only a link reference definition remains", () => {
+    expect(plainTextSnippet("[vc]: #r9CS3oKe4ZWSfnvOjEWS0e8")).toBe(null);
+  });
+
   it("returns null for empty or markup-only bodies", () => {
     expect(plainTextSnippet(null)).toBe(null);
     expect(plainTextSnippet("")).toBe(null);

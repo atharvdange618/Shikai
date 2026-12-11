@@ -3,7 +3,7 @@ import * as Notifications from "expo-notifications";
 import * as TaskManager from "expo-task-manager";
 
 import { mmkv } from "@/lib/mmkv";
-import { alertCopy } from "@/lib/notification-text";
+import { alertCopy, plainTextSnippet } from "@/lib/notification-text";
 import {
   type NotificationAlert,
   pollNotifications,
@@ -88,26 +88,35 @@ async function postAlerts(alerts: NotificationAlert[], overflow: number): Promis
   }
 }
 
+/** Dev fixture shaped like a real Vercel bot comment, hash line and table included. */
+const VERCEL_TEST_BODY = `[vc]: #Flz+HgulPToFukDXeacqZY4P1yD46j6fhB6cTHTb4vl=:eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIn0=
+
+The latest updates on your projects. Learn more about [Vercel for GitHub](https://vercel.link/github-learn-more).
+
+| Project | Deployment | Actions | Updated |
+| :--- | :----- | :------ | :------ |
+| <a href="https://vercel.com/atharvdange618s-projects/audience-signal"><sup><img src="https://vercel.com/api/www/avatar?projectId=prj_test&teamId=team_test&s=32" width="16" height="16" align="middle" alt="" /></sup></a> [audience-signal](https://vercel.com/atharvdange618s-projects/audience-signal) | ![Ready](https://vercel.com/static/status/ready.svg) [Ready](https://vercel.com/atharvdange618s-projects/audience-signal/x) | [Preview](https://preview.example.com) | <relative-time datetime="2026-12-11T06:30:00.000Z">Dec 11, 2026 6:30am UTC</relative-time> |`;
+
 /**
- * Dev-only: posts one alert for a real PR so taps can be tested without
- * waiting for someone to mention you. Goes through postAlerts unchanged.
+ * Dev-only: posts one alert shaped like a Vercel bot comment so snippet
+ * cleaning can be checked on a device without waiting for a real
+ * notification. Goes through postAlerts unchanged.
  */
 export async function postTestAlert(): Promise<void> {
   await postAlerts(
     [
       {
         threadId: "dev-test",
-        title: "feat(inbox): reply reminders and consent gate",
+        title: "style(evidence): give the side panel close button a 44px target",
         repoFullName: "atharvdange618/AudienceSignal",
         subjectType: "PullRequest",
-        subjectUrl: "https://api.github.com/repos/atharvdange618/AudienceSignal/pulls/93",
+        subjectUrl: "https://api.github.com/repos/atharvdange618/AudienceSignal/pulls/119",
         reason: "author",
-        subjectNumber: 93,
-        updatedAt: "2026-12-08T21:15:36Z",
+        subjectNumber: 119,
+        updatedAt: "2026-12-11T06:30:00Z",
         latestCommentUrl: null,
-        headline: "@gaurang-at-GitHub approved your pull request",
-        snippet:
-          "Re-reviewed 3318190 and the merge. Removed ids now drop in the comments route, so the browser never holds one, and the route test covers it.",
+        headline: "@vercel[bot] commented on your pull request",
+        snippet: plainTextSnippet(VERCEL_TEST_BODY),
       },
     ],
     0,

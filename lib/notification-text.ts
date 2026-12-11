@@ -147,12 +147,15 @@ export function checkRunHeadline(check: {
 /**
  * Plain text version of a comment or review body for a notification, or null
  * when nothing readable remains. Markdown links keep their text, code fences
- * keep their code, and the result is cut at a word boundary.
+ * keep their code, link reference definitions (such as the Vercel `[vc]:`
+ * hash line) and table separator rows drop out, table cells join with
+ * spaces, and the result is cut at a word boundary.
  */
 export function plainTextSnippet(body: string | null | undefined): string | null {
   if (!body) return null;
 
   const text = body
+    .replace(/^[ \t]{0,3}\[[^\]]+\]:[ \t]*\S+.*$/gm, "")
     .replace(/^```.*$/gm, "")
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
@@ -167,6 +170,10 @@ export function plainTextSnippet(body: string | null | undefined): string | null
     .replace(/^[ \t]{0,3}>[ \t]?/gm, "")
     .replace(/^\s*[-*+]\s+/gm, "")
     .replace(/^\s*\d+\.\s+/gm, "")
+    .replace(/^[ \t]*\|[\s:|-]*\|[ \t]*$/gm, "")
+    .replace(/^[ \t]*\|/gm, "")
+    .replace(/\|[ \t]*$/gm, "")
+    .replace(/\|/g, " ")
     .replace(/[ \t]+/g, " ")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
