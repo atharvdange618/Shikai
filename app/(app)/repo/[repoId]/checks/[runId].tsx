@@ -120,7 +120,11 @@ function CheckRunScreenContent() {
           <View
             style={[s.bodySection, { backgroundColor: colors.surface, borderColor: colors.border }]}
           >
-            <MarkdownRenderer markdown={summaryText} context={`${owner}/${repoName}`} />
+            <MarkdownRenderer
+              markdown={summaryText}
+              context={`${owner}/${repoName}`}
+              bodyPadding={0}
+            />
           </View>
         )}
 

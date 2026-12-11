@@ -132,7 +132,7 @@ function IssueDetailScreenContent() {
 
       {issue.body && (
         <View>
-          <MarkdownRenderer markdown={issue.body} />
+          <MarkdownRenderer markdown={issue.body} bodyPadding={0} />
           <ReactionsRow reactions={issue.reactions} colors={colors} />
         </View>
       )}
@@ -248,9 +248,9 @@ const s = StyleSheet.create({
     paddingVertical: Spacing.xs,
   },
   authorAvatar: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
   },
   authorName: {
     fontFamily: FontFamily.medium,
@@ -283,9 +283,9 @@ const s = StyleSheet.create({
     gap: Spacing.sm,
   },
   commentAvatar: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     marginTop: 2,
   },
   commentAuthor: {

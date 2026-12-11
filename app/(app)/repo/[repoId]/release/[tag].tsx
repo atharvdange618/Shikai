@@ -177,7 +177,11 @@ function ReleaseDetailScreenContent() {
         <View
           style={[s.bodySection, { backgroundColor: colors.surface, borderColor: colors.border }]}
         >
-          <MarkdownRenderer markdown={release.body} context={`${owner}/${repoName}`} />
+          <MarkdownRenderer
+            markdown={release.body}
+            context={`${owner}/${repoName}`}
+            bodyPadding={0}
+          />
         </View>
       ) : (
         <Text style={[s.metaText, { color: colors.textMuted }]}>No release notes.</Text>

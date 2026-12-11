@@ -147,7 +147,7 @@ function DiscussionDetailScreenContent() {
             },
           ]}
         >
-          <MarkdownRenderer markdown={discussion.body} context={markdownContext} />
+          <MarkdownRenderer markdown={discussion.body} context={markdownContext} bodyPadding={0} />
         </View>
       )}
 
@@ -186,7 +186,7 @@ function DiscussionDetailScreenContent() {
                 </View>
               )}
             </View>
-            <MarkdownRenderer markdown={comment.body} context={markdownContext} />
+            <MarkdownRenderer markdown={comment.body} context={markdownContext} bodyPadding={0} />
           </View>
 
           {comment.replies.nodes.map((reply) => (
@@ -216,7 +216,7 @@ function DiscussionDetailScreenContent() {
                   {relativeTime(reply.createdAt)}
                 </Text>
               </View>
-              <MarkdownRenderer markdown={reply.body} context={markdownContext} />
+              <MarkdownRenderer markdown={reply.body} context={markdownContext} bodyPadding={0} />
             </View>
           ))}
 
@@ -322,9 +322,9 @@ const s = StyleSheet.create({
     paddingVertical: Spacing.xs,
   },
   authorAvatar: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
   },
   authorName: {
     fontFamily: FontFamily.medium,
@@ -377,9 +377,9 @@ const s = StyleSheet.create({
     gap: Spacing.sm,
   },
   commentAvatar: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
   },
   commentAuthor: {
     fontFamily: FontFamily.medium,

@@ -122,7 +122,7 @@ function Overview() {
           >
             <Image
               source={{ uri: pr.user.avatar_url }}
-              style={{ width: 24, height: 24, borderRadius: 12 }}
+              style={{ width: 32, height: 32, borderRadius: 16 }}
             />
             <Text style={[s.meta, { color: colors.textSecondary }]}>
               {pr.user.login} opened {relativeTime(pr.created_at)}
@@ -256,7 +256,7 @@ function Overview() {
           )}
           <Text style={[s.title, { color: colors.textPrimary }]}>Description</Text>
           {pr.body ? (
-            <MarkdownRenderer markdown={pr.body} context={`${owner}/${repo}`} />
+            <MarkdownRenderer markdown={pr.body} context={`${owner}/${repo}`} bodyPadding={0} />
           ) : (
             <Text style={[s.text, { color: colors.textSecondary }]}>No description provided.</Text>
           )}
@@ -382,9 +382,17 @@ function ConversationComment({ comment, context }: { comment: GitHubComment; con
   const title = firstLineTitle(comment.body);
   return (
     <View style={[s.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <Text style={[s.text, { color: colors.textPrimary }]}>
-        {comment.user.login} · {relativeTime(comment.created_at)}
-      </Text>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: Spacing.sm }}>
+        <Image
+          source={{ uri: comment.user.avatar_url }}
+          style={{ width: 32, height: 32, borderRadius: 16 }}
+          contentFit="cover"
+          transition={100}
+        />
+        <Text style={[s.text, { color: colors.textPrimary }]}>
+          {comment.user.login} · {relativeTime(comment.created_at)}
+        </Text>
+      </View>
       {bot && (
         <Pressable
           accessibilityRole="button"
@@ -397,7 +405,7 @@ function ConversationComment({ comment, context }: { comment: GitHubComment; con
           </Text>
         </Pressable>
       )}
-      {expanded && <MarkdownRenderer markdown={comment.body} context={context} />}
+      {expanded && <MarkdownRenderer markdown={comment.body} context={context} bodyPadding={0} />}
       <ReactionsRow reactions={comment.reactions} colors={colors} />
     </View>
   );
@@ -424,11 +432,19 @@ function ConversationReview({
   const label = REVIEW_STATE_LABEL[review.state];
   return (
     <View style={[s.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <Text style={[s.text, { color: colors.textPrimary }]}>
-        {review.user.login} · {relativeTime(review.submitted_at ?? "")}
-        {label ? " · " : ""}
-        {label && <Text style={{ color: colors[label.color] }}>{label.text}</Text>}
-      </Text>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: Spacing.sm }}>
+        <Image
+          source={{ uri: review.user.avatar_url }}
+          style={{ width: 32, height: 32, borderRadius: 16 }}
+          contentFit="cover"
+          transition={100}
+        />
+        <Text style={[s.text, { color: colors.textPrimary }]}>
+          {review.user.login} · {relativeTime(review.submitted_at ?? "")}
+          {label ? " · " : ""}
+          {label && <Text style={{ color: colors[label.color] }}>{label.text}</Text>}
+        </Text>
+      </View>
       {bot && (
         <Pressable
           accessibilityRole="button"
@@ -441,7 +457,7 @@ function ConversationReview({
           </Text>
         </Pressable>
       )}
-      {expanded && <MarkdownRenderer markdown={review.body} context={context} />}
+      {expanded && <MarkdownRenderer markdown={review.body} context={context} bodyPadding={0} />}
     </View>
   );
 }

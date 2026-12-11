@@ -477,6 +477,7 @@ export default function RepoDetailsScreen() {
               context={`${owner}/${repoName}`}
               filePath="README.md"
               onAnchorOffset={handleReadmeAnchor}
+              bodyPadding={0}
             />
           </Animated.View>
         )}
