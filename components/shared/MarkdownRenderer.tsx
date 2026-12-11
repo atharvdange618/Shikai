@@ -39,6 +39,24 @@ interface GitHubMarkdown {
   html: string;
 }
 
+/** GitHub HTML by markdown and context, so hiding and reopening a comment renders at once instead of flashing the local preview again. */
+const markdownHtmlCache = new Map<string, string>();
+const MARKDOWN_CACHE_LIMIT = 50;
+
+function markdownCacheKey(markdown: string, context?: string, filePath?: string): string {
+  return `${context ?? ""}\u0000${filePath ?? ""}\u0000${markdown}`;
+}
+
+function cacheMarkdownHtml(key: string, html: string) {
+  markdownHtmlCache.delete(key);
+  markdownHtmlCache.set(key, html);
+  while (markdownHtmlCache.size > MARKDOWN_CACHE_LIMIT) {
+    const oldest = markdownHtmlCache.keys().next().value;
+    if (oldest === undefined) break;
+    markdownHtmlCache.delete(oldest);
+  }
+}
+
 function resolveImageUrls(html: string, context?: string, gitRef = "HEAD"): string {
   if (!context) return html;
   const [owner, repo] = context.split("/");
@@ -66,20 +84,33 @@ export function MarkdownRenderer({
   const { isDark } = useTheme();
   const router = useRouter();
   const [githubMarkdown, setGitHubMarkdown] = useState<GitHubMarkdown>();
+  const [failedMarkdown, setFailedMarkdown] = useState<string | undefined>(undefined);
   const [height, setHeight] = useState(300);
   const [opacity] = useState(() => new Animated.Value(0));
   const preview = useMemo(() => buildMarkdownPreview(markdown), [markdown]);
-  const githubHtml =
+  const fetchedHtml =
     githubMarkdown?.markdown === markdown &&
     githubMarkdown.context === context &&
     githubMarkdown.filePath === filePath
       ? githubMarkdown.html
       : undefined;
+  const githubHtml =
+    fetchedHtml ?? markdownHtmlCache.get(markdownCacheKey(markdown, context, filePath));
+  /** The preview escapes raw HTML, so it stays invisible until GitHub HTML settles or the request fails. */
+  const settled = githubHtml !== undefined || failedMarkdown === markdown;
   const html = useMemo(() => {
     const body =
       githubHtml === undefined ? preview.html : resolveImageUrls(githubHtml, context, gitRef);
     return buildHtml(body, isDark, bodyPadding, preview.mermaidSvgs);
   }, [githubHtml, context, gitRef, isDark, bodyPadding, preview]);
+
+  const reveal = useCallback(() => {
+    Animated.timing(opacity, {
+      toValue: 1,
+      duration: 120,
+      useNativeDriver: true,
+    }).start();
+  }, [opacity]);
 
   useEffect(() => {
     let cancelled = false;
@@ -100,27 +131,27 @@ export function MarkdownRenderer({
           },
         );
 
-        if (!cancelled) setGitHubMarkdown({ markdown, context, filePath, html: data });
-      } catch {}
+        if (!cancelled) {
+          cacheMarkdownHtml(markdownCacheKey(markdown, context, filePath), data);
+          setGitHubMarkdown({ markdown, context, filePath, html: data });
+        }
+      } catch {
+        if (!cancelled) {
+          setFailedMarkdown(markdown);
+          reveal();
+        }
+      }
     }
 
     void loadGitHubMarkdown();
     return () => {
       cancelled = true;
     };
-  }, [markdown, context, filePath]);
+  }, [markdown, context, filePath, reveal]);
 
   useEffect(() => {
     opacity.setValue(0);
   }, [html, opacity]);
-
-  const reveal = useCallback(() => {
-    Animated.timing(opacity, {
-      toValue: 1,
-      duration: 120,
-      useNativeDriver: true,
-    }).start();
-  }, [opacity]);
 
   const onShouldStartLoad = useCallback((request: { url: string }) => {
     const { url } = request;
@@ -145,7 +176,7 @@ export function MarkdownRenderer({
         ) {
           setHeight(data.height);
           onHeightChange?.(data.height);
-          reveal();
+          if (settled) reveal();
         } else if (data.type === "anchor" && "y" in data && typeof data.y === "number") {
           onAnchorOffset?.(data.y);
         } else if (data.type === "link" && "href" in data && typeof data.href === "string") {
@@ -159,7 +190,7 @@ export function MarkdownRenderer({
         }
       } catch {}
     },
-    [reveal, onHeightChange, onAnchorOffset, context, filePath, gitRef, router],
+    [reveal, onHeightChange, onAnchorOffset, context, filePath, gitRef, router, settled],
   );
 
   return (
@@ -171,7 +202,9 @@ export function MarkdownRenderer({
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
         onMessage={onMessage}
-        onLoadEnd={reveal}
+        onLoadEnd={() => {
+          if (settled) reveal();
+        }}
         onShouldStartLoadWithRequest={onShouldStartLoad}
         originWhitelist={["about:*", "data:*"]}
         javaScriptEnabled
