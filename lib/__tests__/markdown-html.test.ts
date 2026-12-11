@@ -77,6 +77,16 @@ describe("buildHtml list indent", () => {
   });
 });
 
+describe("buildHtml height reporting", () => {
+  it("re-measures on resize instead of trusting load-time posts", () => {
+    const page = buildHtml("", false, 0);
+
+    expect(page).toContain("new ResizeObserver(scheduleHeight)");
+    expect(page).toContain("el.offsetHeight + 0");
+    expect(page).toContain("window.addEventListener('resize', scheduleHeight)");
+  });
+});
+
 describe("buildHtml mermaid data", () => {
   it("embeds the rendered SVG record for the page script", () => {
     const page = buildHtml("", false, 16, {

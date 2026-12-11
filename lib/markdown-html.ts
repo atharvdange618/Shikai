@@ -381,14 +381,34 @@ export function buildHtml(
   }
 
   function postHeight() {
-    if (window.ReactNativeWebView) {
-      var height = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-      window.ReactNativeWebView.postMessage(JSON.stringify({
-        type: 'height',
-        height: height
-      }));
-    }
+    if (!window.ReactNativeWebView) return;
+    var el = document.querySelector('.markdown-body');
+    var height = el
+      ? el.offsetHeight + ${bodyPadding * 2}
+      : Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    window.ReactNativeWebView.postMessage(JSON.stringify({
+      type: 'height',
+      height: height
+    }));
   }
+
+  var heightQueued = false;
+  function scheduleHeight() {
+    if (heightQueued) return;
+    heightQueued = true;
+    requestAnimationFrame(function() {
+      heightQueued = false;
+      postHeight();
+    });
+  }
+
+  if (window.ResizeObserver) {
+    var observer = new ResizeObserver(scheduleHeight);
+    observer.observe(document.body);
+    var markdownBody = document.querySelector('.markdown-body');
+    if (markdownBody) observer.observe(markdownBody);
+  }
+  window.addEventListener('resize', scheduleHeight);
 
   document.addEventListener('click', function(e) {
     var a = e.target.closest && e.target.closest('a[href]');
