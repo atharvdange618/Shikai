@@ -569,3 +569,15 @@ The comment rule uses Oxlint's own JavaScript and TypeScript comment tokens. It 
 **Rejected.** Building the conversation from the reviews endpoint instead: it returns no review requests and no ordering against issue comments, and the timeline already carries the review body and state. Rendering reviews as compact rows only: the body is the content a reader opens a conversation for.
 
 **Consequences.** The issue screen shares the merge but never receives these events. A review far down a long timeline sits behind the same Load more paging as other activity.
+
+## D-054: Issue and pull request lists search by filtering loaded pages, then sweeping more pages in the background
+
+**Date.** 2026-12-13. **Status.** Accepted.
+
+**Context.** The repo Issues screen (Open and Closed tabs) and Pull Requests screen (Open, Closed, Merged) page at 15 rows and load more only on scroll, so a list with hundreds of closed rows had no way to find one row. Filtering only the loaded rows would look done while silently missing every row past the first page. GitHub's `/search/issues` reaches every row but returns nothing on the app token and only works with a saved PAT (GITHUB-QUIRKS, D-027), and its PR items lack branch names and draft state.
+
+**Decision.** Both screens pin the existing `SearchBar` above the state tabs, outside the list. The pure matcher in `lib/list-search.ts` matches every word against title, author, labels, the exact number (`98` or `#98`), and for pull requests the head and base branch names. Loaded rows filter per keystroke. While a debounced (300ms) query is active, `hooks/useSearchSweep.ts` keeps fetching the next page until pages run out, the query clears, the tab query errors, or 450 loaded rows is reached. The query stays when the tab changes and re-sweeps the new tab (the Merged tab sweeps closed pages, matching how that tab already derives its rows). States stay honest: a spinner line while sweeping, a no-match state only after the sweep exhausts or caps, and a cap footer naming how many loaded rows were actually searched. The footer search line hides when the filtered list is empty because the empty state already says it.
+
+**Rejected.** GitHub server search through `searchIssues()`: correct reach, but unusable without a PAT the user may not have, and PR search results come back in the issue shape, which the pull request row cannot render. Loaded-rows-only filtering: simple, but on the emulator it missed a closed issue past page 1, which is the exact case that prompted the feature.
+
+**Consequences.** On a repo with tens of thousands of closed rows the sweep stops at 450 loaded rows and says so in the footer instead of claiming full coverage; refining the words is the way through. Searching spends sequential page requests (at most 30) per query, only while a query is active. JS-only change; it can ship as an OTA on the 1.10.0 runtime.

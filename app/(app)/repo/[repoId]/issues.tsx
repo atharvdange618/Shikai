@@ -1,5 +1,6 @@
 import { ListItemSeparator } from "@/components/shared/ListItemSeparator";
 import { PullToRefresh } from "@/components/shared/PullToRefresh";
+import { SearchBar } from "@/components/shared/SearchBar";
 import { Octicons } from "@expo/vector-icons";
 import { FlashList } from "@shopify/flash-list";
 import { useQueryClient } from "@tanstack/react-query";
@@ -10,6 +11,8 @@ import { memo, useCallback, useLayoutEffect, useMemo, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { useIssues } from "@/hooks/useIssues";
+import { useSearchSweep } from "@/hooks/useSearchSweep";
+import { matchesIssueSearch, tokenizeSearchQuery } from "@/lib/list-search";
 import { queryKeys } from "@/lib/query-client";
 import type { GitHubIssue, GitHubLabel } from "@/types/github.types";
 
@@ -37,10 +40,27 @@ export default function IssuesScreen() {
 
   const [owner, repoName] = decodeRepoId(repoId ?? "");
   const [state, setState] = useState<IssueState>("open");
+  const [search, setSearch] = useState("");
   const [refreshing, setRefreshing] = useState(false);
 
   const { issues, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading, isError, refetch } =
     useIssues(owner, repoName, state);
+
+  const tokens = useMemo(() => tokenizeSearchQuery(search), [search]);
+  const searching = tokens.length > 0;
+  const filteredIssues = useMemo(
+    () => (searching ? issues.filter((issue) => matchesIssueSearch(issue, tokens)) : issues),
+    [issues, searching, tokens],
+  );
+
+  const { isCapped } = useSearchSweep({
+    query: search,
+    loadedCount: issues.length,
+    hasNextPage,
+    isFetchingNextPage,
+    stopped: isError,
+    fetchNextPage,
+  });
 
   useLayoutEffect(() => {
     navigation.setOptions({
@@ -80,28 +100,15 @@ export default function IssuesScreen() {
 
   const s = useMemo(() => buildStyles(colors), [colors]);
 
-  const ListHeader = (
-    <View style={s.filterRow}>
-      <StateTab
-        label="Open"
-        active={state === "open"}
-        onPress={() => handleStateChange("open")}
-        colors={colors}
-      />
-      <StateTab
-        label="Closed"
-        active={state === "closed"}
-        onPress={() => handleStateChange("closed")}
-        colors={colors}
-      />
-    </View>
-  );
+  const noMatchesSubtitle = isCapped
+    ? `Only the first ${issues.length} ${state} issues loaded were searched. Refine the search to narrow it.`
+    : `Every ${state} issue was searched. Try a shorter word, an author name, or a label.`;
 
   const ListEmpty = isLoading ? (
     <View style={s.centered}>
       <ActivityIndicator size="large" color={colors.accent} />
     </View>
-  ) : isError ? (
+  ) : isError && (issues.length === 0 || searching) ? (
     <View style={s.centered}>
       <Octicons name="alert" size={24} color={colors.danger} />
       <Text style={s.emptyTitle}>Failed to load issues</Text>
@@ -109,6 +116,22 @@ export default function IssuesScreen() {
         <Text style={s.retryText}>Try again</Text>
       </Pressable>
     </View>
+  ) : searching ? (
+    hasNextPage && !isCapped ? (
+      <View style={s.centered}>
+        <ActivityIndicator size="large" color={colors.accent} />
+        <Text style={s.emptySubtitle}>Searching more {state} issues…</Text>
+      </View>
+    ) : (
+      <View style={s.centered}>
+        <Octicons name="search" size={32} color={colors.textMuted} />
+        <Text style={s.emptyTitle}>No matches for “{search.trim()}”</Text>
+        <Text style={s.emptySubtitle}>{noMatchesSubtitle}</Text>
+        <Pressable style={s.retryButton} onPress={() => setSearch("")}>
+          <Text style={s.retryText}>Clear search</Text>
+        </Pressable>
+      </View>
+    )
   ) : (
     <View style={s.centered}>
       <Octicons
@@ -120,7 +143,21 @@ export default function IssuesScreen() {
     </View>
   );
 
-  const ListFooter = isFetchingNextPage ? (
+  const ListFooter = searching ? (
+    isError || filteredIssues.length === 0 ? null : hasNextPage && !isCapped ? (
+      <View style={s.searchingRow}>
+        <ActivityIndicator size="small" color={colors.accent} />
+        <Text style={s.footerText}>Searching more {state} issues…</Text>
+      </View>
+    ) : isCapped ? (
+      <View style={s.footerLoader}>
+        <Text style={s.footerText}>
+          {filteredIssues.length} {filteredIssues.length === 1 ? "match" : "matches"} in the first{" "}
+          {issues.length} {state} issues loaded. Refine the search to narrow it.
+        </Text>
+      </View>
+    ) : null
+  ) : isFetchingNextPage ? (
     <View style={s.footerLoader}>
       <ActivityIndicator size="small" color={colors.accent} />
     </View>
@@ -128,15 +165,32 @@ export default function IssuesScreen() {
 
   return (
     <View style={s.container}>
+      <View style={s.searchBlock}>
+        <SearchBar value={search} onChangeText={setSearch} placeholder="Search issues…" />
+        <View style={s.filterRow}>
+          <StateTab
+            label="Open"
+            active={state === "open"}
+            onPress={() => handleStateChange("open")}
+            colors={colors}
+          />
+          <StateTab
+            label="Closed"
+            active={state === "closed"}
+            onPress={() => handleStateChange("closed")}
+            colors={colors}
+          />
+        </View>
+      </View>
       <FlashList
-        data={issues}
+        data={filteredIssues}
         renderItem={renderItem}
         keyExtractor={keyExtractor}
         contentContainerStyle={s.listContent}
         ItemSeparatorComponent={ListItemSeparator}
-        ListHeaderComponent={ListHeader}
         ListEmptyComponent={ListEmpty}
         ListFooterComponent={ListFooter}
+        keyboardShouldPersistTaps="handled"
         onEndReached={() => {
           if (hasNextPage) void fetchNextPage();
         }}
@@ -295,12 +349,15 @@ function buildStyles(colors: ColorTokens) {
       paddingHorizontal: Layout.screenPadding,
       paddingBottom: Spacing.xxl,
     },
+    searchBlock: {
+      paddingHorizontal: Layout.screenPadding,
+      paddingTop: Spacing.md,
+    },
     filterRow: {
       flexDirection: "row",
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
-      marginBottom: Spacing.sm,
-      marginTop: Spacing.xs,
+      marginTop: Spacing.sm,
     },
     item: {
       flexDirection: "row",
@@ -373,6 +430,28 @@ function buildStyles(colors: ColorTokens) {
       fontFamily: FontFamily.semiBold,
       fontSize: FontSize.body,
       color: colors.textSecondary,
+      textAlign: "center",
+      paddingHorizontal: Spacing.xl,
+    },
+    emptySubtitle: {
+      fontFamily: FontFamily.regular,
+      fontSize: FontSize.label,
+      color: colors.textMuted,
+      textAlign: "center",
+      paddingHorizontal: Spacing.xl,
+    },
+    searchingRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: Spacing.sm,
+      paddingVertical: Spacing.lg,
+    },
+    footerText: {
+      fontFamily: FontFamily.regular,
+      fontSize: FontSize.caption,
+      color: colors.textMuted,
+      textAlign: "center",
     },
     retryButton: {
       backgroundColor: colors.accent,
