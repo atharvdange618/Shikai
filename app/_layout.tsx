@@ -219,7 +219,17 @@ export default Sentry.wrap(function RootLayout() {
               <ThemeEffects />
               <OTAUpdateEffects />
               {showSplash && (
-                <AnimatedSplashScreen isReady={allReady} onComplete={() => setShowSplash(false)} />
+                <AnimatedSplashScreen
+                  isReady={allReady}
+                  statusText={
+                    state.phase === "checkingSecurity"
+                      ? "checking security…"
+                      : state.phase === "restoringAuth"
+                        ? "restoring session…"
+                        : ""
+                  }
+                  onComplete={() => setShowSplash(false)}
+                />
               )}
               {!showSplash && state.phase === "blocked" && (
                 <BlockingScreen
