@@ -243,7 +243,7 @@ const Dracula: Theme = {
     background: "#181818",
     backgroundSubtle: "#21222C",
 
-    surface: "#343746",
+    surface: "#2B2E3B",
     surfaceSecondary: "#44475A",
     surfaceInset: "#4D5066",
 
@@ -283,7 +283,7 @@ const Dracula: Theme = {
     contributeL3: "#BD93F9",
     contributeL4: "#FF79C6",
 
-    tabBarBackground: "#343746",
+    tabBarBackground: "#2B2E3B",
     tabBarBorder: "#6272A4",
     tabBarActive: "#BD93F9",
     tabBarInactive: "#6272A4",

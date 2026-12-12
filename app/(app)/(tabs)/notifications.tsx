@@ -560,7 +560,7 @@ function buildStyles(colors: ColorTokens, isDark: boolean) {
       alignItems: "center",
       justifyContent: "center",
       paddingHorizontal: 5,
-      backgroundColor: colors.border,
+      backgroundColor: colors.surfaceInset,
     },
     filterBadgeActive: {
       backgroundColor: isDark ? "rgba(255,255,255,0.25)" : "rgba(0,0,0,0.15)",
@@ -568,7 +568,7 @@ function buildStyles(colors: ColorTokens, isDark: boolean) {
     filterBadgeText: {
       fontFamily: FontFamily.semiBold,
       fontSize: 10,
-      color: colors.textMuted,
+      color: colors.textPrimary,
     },
     filterBadgeTextActive: {
       color: isDark ? colors.background : "#fff",
