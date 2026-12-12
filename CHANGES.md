@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.10.0 OTA update 5 (December 13, 2026)
+
+Android update for runtime `1.10.0` on the `production` channel. Update group `9bb14934-e7b8-4f35-aa2c-4d30a1d44514`. [Update source](https://github.com/atharvdange618/Shikai/commit/96ed96b2b11a9a8900c398cb9f500fd10f2e89f0)
+
+- **Search** on the repo Issues and Pull Requests screens. Loaded rows filter as you type, then more pages load in the background so matches past the first page surface without scrolling. Words match title, author, labels, exact number, and PR branch names. On very large lists the search stops after 450 loaded rows and says so. [D-054](notes/DECISIONS.md#d-054-issue-and-pull-request-lists-search-by-filtering-loaded-pages-then-sweeping-more-pages-in-the-background)
+- **Splash screen** follows your picked theme and is rebuilt around the logo: broken ink strokes rotate into alignment around the disc, vertical kanji and katakana sit on the right edge, SHIKAI letters settle with a FIRST RELEASE tagline and the site line under them, and a vermillion hanko stamp lands as the ready signal. The status line names the real boot phase, and the version sits in the bottom right corner.
+- **Overview greeting** stays current when the hour changes while the app is open.
+- **Custom licenses** now show as custom instead of a missing license warning.
+- **Dracula theme** surface darkens, and the notification badge contrast is fixed.
+
 ## v1.10.0 OTA update 4 (December 11, 2026)
 
 Android update for runtime `1.10.0` on the `production` channel. Update group `2956e1bf-250a-44a7-8530-5587ebd7fe66`. [Update source](https://github.com/atharvdange618/Shikai/commit/a839d781c1d029f5959e2356fd4e486b6f8d43a3)
