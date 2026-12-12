@@ -15,7 +15,7 @@ import {
 import { isSafeExternalUrl } from "@/lib/markdown-links";
 import type { GitHubRepo } from "@/types/github.types";
 
-import { getHealthBadges } from "./repo-detail-helpers";
+import { getHealthBadges, licenseDisplayName } from "./repo-detail-helpers";
 
 interface RepoHeaderProps {
   repo: GitHubRepo | undefined;
@@ -140,10 +140,10 @@ export function RepoHeader({
         </View>
       )}
 
-      {repo?.license?.spdx_id && repo.license.spdx_id !== "NOASSERTION" && (
+      {repo?.license && (
         <View style={s.licenseRow}>
           <Octicons name="law" size={IconSize.xs} color={colors.textMuted} />
-          <Text style={s.licenseText}>{repo.license.spdx_id}</Text>
+          <Text style={s.licenseText}>{licenseDisplayName(repo.license)}</Text>
         </View>
       )}
     </View>

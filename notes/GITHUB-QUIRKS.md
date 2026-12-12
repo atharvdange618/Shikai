@@ -106,3 +106,10 @@ Add an entry whenever a bug traces back to GitHub, in the same change as the fix
 - **Cause:** `/commits/{ref}/check-runs` requires the Checks read repository permission ([docs](https://docs.github.com/en/rest/checks/runs#list-check-runs-for-a-git-reference), checked 2026-12-11). The Shikai GitHub App had no Checks permission, so its token got 403 there while combined status worked (`statuses: read` was granted). Adding the permission to the app is not enough on its own: each installation must accept the update from the "Permission updates requested. Review request." banner at `settings/installations`, and sign-in alone does not prompt for it.
 - **Check:** `gh api apps/shikai-app --jq .permissions` shows no `checks` entry, while the same check-runs call succeeds with a user token.
 - **Handled:** Checks read-only added to the Shikai app on 2026-12-11 with a developer note for users, and the owner's installation accepted the same day. PR #129's Checks screen then loaded 4 of 4 on device, including check-run detail.
+
+## Custom licenses read as NOASSERTION, not missing
+
+- **Symptom:** a repo with a LICENSE file shows a "No license" warning badge in Shikai.
+- **Cause:** when a license file exists but matches no known open source license (for example proprietary all-rights-reserved text), GitHub returns `license` with `key: "other"` and `spdx_id: "NOASSERTION"` instead of `null`. Verified 2026-12-12 with `gh api`: a proprietary LICENSE returns NOASSERTION while an MIT repo returns `MIT`.
+- **Check:** `gh api repos/<owner>/<repo> --jq .license`. `null` means no license file was detected; NOASSERTION means one exists but GitHub cannot name it.
+- **Handled:** `getHealthBadges` flags only a `null` license, and `licenseDisplayName` in `components/repo/repo-detail/repo-detail-helpers.ts` shows "Custom license" for NOASSERTION in the repo header and repo cards.

@@ -4,6 +4,12 @@ export function formatBytes(bytes: number): string {
   return `${(bytes / 1048576).toFixed(1)} MB`;
 }
 
+/** Display name for a repo license. GitHub reports `NOASSERTION` when a license file exists but matches no known open source license. */
+export function licenseDisplayName(license: { spdx_id: string } | null): string | null {
+  if (!license) return null;
+  return license.spdx_id === "NOASSERTION" ? "Custom license" : license.spdx_id;
+}
+
 export type HealthBadge = {
   label: string;
   icon: string;
@@ -25,7 +31,7 @@ export function getHealthBadges(
   if (isLoading || !repo) return [];
   const badges: HealthBadge[] = [];
 
-  if (!repo.license || repo.license.spdx_id === "NOASSERTION") {
+  if (!repo.license) {
     badges.push({
       label: "No license",
       icon: "law",

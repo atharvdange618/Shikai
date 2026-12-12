@@ -13,6 +13,7 @@ import {
   Spacing,
 } from "@/constants/theme";
 import { encodeRepoId, formatCount, relativeTime } from "@/lib/utils";
+import { licenseDisplayName } from "@/components/repo/repo-detail/repo-detail-helpers";
 import { useWatchlistStore } from "@/stores/watchlist.store";
 import type { GitHubRepo, RepoListParams } from "@/types/github.types";
 
@@ -137,7 +138,7 @@ export const RepoCard = memo(function RepoCard({
         {repo.license && (
           <View style={s.metaItem}>
             <Octicons name="law" size={11} color={colors.textMuted} />
-            <Text style={s.metaText}>{repo.license.spdx_id}</Text>
+            <Text style={s.metaText}>{licenseDisplayName(repo.license)}</Text>
           </View>
         )}
 
