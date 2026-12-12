@@ -2,9 +2,17 @@ import { Octicons } from "@expo/vector-icons";
 import { useQueryClient } from "@tanstack/react-query";
 import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";
-import { useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  AppState,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import Animated, { useSharedValue, withTiming } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -14,6 +22,7 @@ import { usePinnedRepos } from "@/hooks/usePinnedRepos";
 import { useReceivedEvents } from "@/hooks/useReceivedEvents";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useUser } from "@/hooks/useUser";
+import { getGreeting, msUntilNextGreetingChange } from "@/lib/greeting";
 import { prefetchProfile, prefetchRoute } from "@/lib/prefetch";
 import { queryKeys } from "@/lib/query-client";
 import { compactTimeAgo } from "@/lib/utils";
@@ -34,14 +43,6 @@ import {
   Spacing,
   useTheme,
 } from "@/constants/theme";
-
-function getGreeting() {
-  const hour = new Date().getHours();
-  if (hour < 4) return "Good night";
-  if (hour < 12) return "Good morning";
-  if (hour < 18) return "Good afternoon";
-  return "Good evening";
-}
 
 function FadeInView({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const reducedMotion = useReducedMotion();
@@ -238,6 +239,42 @@ export default function OverviewScreen() {
 
   const queryClient = useQueryClient();
   const [refreshing, setRefreshing] = useState(false);
+  const [greeting, setGreeting] = useState(() => getGreeting());
+
+  const refreshGreeting = useCallback(() => {
+    setGreeting(getGreeting());
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      refreshGreeting();
+    }, [refreshGreeting]),
+  );
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const schedule = () => {
+      timer = setTimeout(
+        () => {
+          refreshGreeting();
+          schedule();
+        },
+        Math.min(msUntilNextGreetingChange(), 60_000),
+      );
+    };
+    schedule();
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state === "active") {
+        refreshGreeting();
+        clearTimeout(timer);
+        schedule();
+      }
+    });
+    return () => {
+      clearTimeout(timer);
+      subscription.remove();
+    };
+  }, [refreshGreeting]);
 
   const handleAvatarPressIn = useCallback(() => {
     prefetchRoute("/(app)/(tabs)/profile");
@@ -294,7 +331,7 @@ export default function OverviewScreen() {
       <View style={s.header}>
         <View style={s.headerContent}>
           <View>
-            <Text style={s.greeting}>{getGreeting()}</Text>
+            <Text style={s.greeting}>{greeting}</Text>
             <Text style={s.userName}>
               {user?.name || storeUser?.name || user?.login || storeUser?.login || "..."}
             </Text>
