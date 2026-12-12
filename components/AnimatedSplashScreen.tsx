@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef } from "react";
-import { Image, StyleSheet, useColorScheme } from "react-native";
+import { Image, StyleSheet } from "react-native";
 import * as SplashScreen from "expo-splash-screen";
+
+import { useTheme } from "@/contexts/ThemeContext";
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -17,8 +19,8 @@ interface AnimatedSplashScreenProps {
 }
 
 export function AnimatedSplashScreen({ onComplete, isReady }: AnimatedSplashScreenProps) {
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === "dark";
+  const theme = useTheme();
+  const isDark = theme.isDark;
 
   const logoOpacity = useSharedValue(0);
   const logoScale = useSharedValue(0.3);
@@ -79,7 +81,7 @@ export function AnimatedSplashScreen({ onComplete, isReady }: AnimatedSplashScre
       onLayout={hideNativeSplash}
       style={[
         styles.container,
-        { backgroundColor: isDark ? "#0D1117" : "#FAF9F6" },
+        { backgroundColor: theme.colors.background },
         containerAnimatedStyle,
       ]}
     >
