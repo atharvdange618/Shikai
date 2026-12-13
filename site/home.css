@@ -605,6 +605,83 @@ section {
   font-size: 1.125rem;
   max-width: 560px;
 }
+/* testimonials */
+.quotes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 3;
+  column-gap: 16px;
+}
+.quotes li {
+  margin-bottom: 16px;
+  break-inside: avoid;
+}
+.quote {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg2);
+  padding: 20px;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    background 0.5s;
+}
+.quote:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--acc);
+}
+.quote blockquote {
+  margin: 0;
+}
+.quote blockquote p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.quote-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.quote-who img {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  object-fit: cover;
+}
+.quote-meta {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.quote-meta strong {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.quote-meta > span {
+  font:
+    400 0.8125rem "JetBrains Mono",
+    monospace;
+  color: var(--mute);
+  overflow-wrap: anywhere;
+}
+.quote-x {
+  margin-left: auto;
+  color: var(--mute);
+  transition: color 0.2s;
+}
+.quote:hover .quote-x {
+  color: var(--acc);
+}
 .play {
   display: inline-block;
   transition: transform 0.2s;
@@ -822,6 +899,10 @@ section {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .quotes {
+    columns: 2;
+  }
+
   .th {
     border-bottom: 1px solid var(--line);
   }
@@ -856,6 +937,10 @@ section {
 
   .sec-h {
     margin-bottom: 34px;
+  }
+
+  .quotes {
+    columns: 1;
   }
 }
 

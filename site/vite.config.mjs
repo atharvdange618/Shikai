@@ -27,7 +27,7 @@ const policies = new Map([
 const header = (isStory) => `<a class="btn skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Main navigation"><div class="w">
   <a class="logo" href="/"><img class="mark" src="/assets/icon.png" width="28" height="28" alt="" /><span>Shikai</span><small lang="ja">始解</small></a>
-  <div class="links"><a href="/#tour">Product tour</a><a href="/#themes">Themes</a><a href="/story.html"${isStory ? ' aria-current="page"' : ""}>Story</a><a href="/changelog/">Changelog</a><a href="https://github.com/atharvdange618/Shikai">GitHub</a></div>
+  <div class="links"><a href="/#tour">Product tour</a><a href="/#themes">Themes</a><a href="/#testimonials">Testimonials</a><a href="/story.html"${isStory ? ' aria-current="page"' : ""}>Story</a><a href="/changelog/">Changelog</a><a href="https://github.com/atharvdange618/Shikai">GitHub</a></div>
   <a class="btn sm" href="https://play.google.com/store/apps/details?id=com.atharvdange618.Shikai">Get the app</a>
 </div></nav>`;
 
