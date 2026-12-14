@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.10.1 (December 14, 2026)
+
+**v1.10.1** (Android version code **14**) is available on [Google Play](https://play.google.com/store/apps/details?id=com.atharvdange618.Shikai).
+
+### Fixes
+
+- **Play review prompt** no longer crashes the app when Play's review task finishes after you leave the app. The prompt now closes quietly in that case. [Fix](https://github.com/atharvdange618/Shikai/commit/f212447)
+
 ## v1.10.0 OTA update 5 (December 13, 2026)
 
 Android update for runtime `1.10.0` on the `production` channel. Update group `9bb14934-e7b8-4f35-aa2c-4d30a1d44514`. [Update source](https://github.com/atharvdange618/Shikai/commit/96ed96b2b11a9a8900c398cb9f500fd10f2e89f0)

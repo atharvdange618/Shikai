@@ -24,7 +24,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: "Shikai",
   slug: "shikai",
-  version: "1.10.0",
+  version: "1.10.1",
   orientation: "portrait",
   icon: "./assets/images/icon.png",
   scheme: "shikai",
@@ -40,7 +40,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     },
     predictiveBackGestureEnabled: true,
     package: "com.atharvdange618.Shikai",
-    versionCode: 13,
+    versionCode: 14,
     intentFilters: [
       {
         action: "VIEW",
