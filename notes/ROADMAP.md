@@ -1,16 +1,16 @@
 # Shikai Roadmap
 
-> **Latest tagged release:** 1.10.0 · **Last updated:** December 10, 2026 · **Status:** Active development
+> **Latest release:** 1.10.1 live on Play, 1.10.2 in publishing · **Last updated:** December 16, 2026 · **Status:** Active development
 
 This document tracks the feature backlog and development progress for Shikai.
 
-## Current progress (December 10, 2026)
+## Current progress (December 16, 2026)
 
-- **Released:** v1.10.0 (versionCode 13) is live on Play and is GitHub Latest (2026-11-29). It carries the fixes for #51–#59, predictive back in the binary, and everything from 1.9.0 (the PR overview screens, D-039, and the black-screen fix, D-038). See [Changelog](../CHANGES.md#v1100-november-29-2026).
+- **Released:** v1.10.1 (versionCode 14) is live on Play (2026-12-14, the Play review prompt crash fix). v1.10.2 (versionCode 15) was submitted on 2026-12-16 and sits in publishing; it carries the Santa hat launcher icon and the whats-new dialog. See [Changelog](../CHANGES.md#v1102-december-16-2026).
 - **Black-screen fix:** a dev-launch link carrying `__expo_url` pushed the blank root index over Overview. The shared dev-client link filter now handles both launcher URL formats. A fresh browser sign-in reached Overview on the emulator debug build and a release build on the phone (2026-11-07).
-- **Production OTA:** OTA update 3 for runtime 1.10.0 went out on December 10 (group `fe5e6ed3-a529-4dd2-9208-ca4701b9c3e0`, source `2525df3`) with the enriched background alerts (D-051). See [Changelog](../CHANGES.md#v1100-ota-update-3-december-10-2026).
-- **On GitHub main:** alert enrichment, strict lint in CI, and the dead Pages site removed (D-052); changelog and runbook records in `32522be` and `2b61c03`.
-- **Validation:** all 479 Vitest tests passed. The emulator covered the enriched alert in the notification shade (posted from Settings, tapped through to the pull request) and the new in-app notification rows on 2026-12-10. WorkManager's scheduled wakeup and release-build behavior still need verification.
+- **Production OTA:** OTA updates 1 (`b745144e`, 2026-12-15) and 2 (`9d723ac0`, 2026-12-16) for runtime 1.10.1 carried the Christmas snowfall, avatar hats, themed snow colours, and the whats-new dialog code. Earlier OTAs on 1.10.0 remain listed in the changelog. See [Changelog](../CHANGES.md#v1101-ota-update-1-december-15-2026).
+- **On GitHub main:** the Christmas special, the whats-new dialog, and the 1.10.2 release prep through `9dd9a4d`; strict lint in CI (D-052).
+- **Validation:** all 536 Vitest tests passed. The Christmas special was checked on the emulator and Atharv's phone (2026-12-15 and 2026-12-16): snowfall with the tab pile and Settings toggle, red snow in the light theme, avatar hats, the whats-new show/dismiss/reopen cycle, and the refreshed launcher icon after prebuild. WorkManager's scheduled wakeup and release-build behavior still need verification.
 - **Native build:** predictive back shipped in the 1.10.0 binary but shows no preview, verified on the emulator 2026-12-10 (callback path, no window animation; see [Maintenance](MAINTENANCE.md)).
 - **Deferred:** the Sentry bump remains tied to Expo's supported version; see [Maintenance](MAINTENANCE.md).
 

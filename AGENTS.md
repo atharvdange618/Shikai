@@ -4,11 +4,11 @@
 
 Read-only GitHub companion for Android. React Native + Expo SDK 58, expo-router, TypeScript strict mode.
 
-## Current progress (December 10, 2026)
+## Current progress (December 16, 2026)
 
-- v1.10.0 (versionCode 13) is live on Play and is GitHub Latest, tag `v1.10.0`. OTA update 3 (2026-12-10, group `fe5e6ed3-a529-4dd2-9208-ca4701b9c3e0`) carries the enriched background alerts (D-051). See `CHANGES.md`.
+- v1.10.2 (versionCode 15) is submitted to Play and in publishing (2026-12-16); v1.10.1 (versionCode 14) is live on Play. The 1.10.2 build carries the Santa hat launcher icon and the what's-new dialog (`75799cd`, `0ff781d`). Snowfall shipped earlier to 1.10.1 by OTA updates 1 (`b745144e`, 2026-12-15) and 2 (`9d723ac0`, 2026-12-16). See `CHANGES.md`.
 - The critical black-screen report traced to SDK 58's `shikai://?__expo_url=…` pushing the blank index over Overview. `isDevClientUrl()` now rejects both launcher URL formats for native routing and initial-link replay. Phone replay, app restart and a fresh GitHub OAuth sign-in (debug build on the emulator, release build on the phone, 2026-11-07) all land on Overview. See D-038 and `notes/ROADMAP.md`.
-- GitHub `main` includes the fixes for #51–#59 through `5353cf4` and the alert enrichment (D-051). See `CHANGES.md` for the release breakdown and `notes/ROADMAP.md` for emulator coverage. Predictive back shipped in the 1.10.0 binary but does not preview: verified on the emulator 2026-12-10, the gesture takes the callback path with no window animation (see `notes/MAINTENANCE.md`).
+- GitHub `main` includes the Christmas special (snowfall, avatar hats, redrawn hat artwork) and the whats-new dialog through `0ff781d`, plus the 1.10.2 release prep (`9dd9a4d`). Predictive back shipped in the 1.10.0 binary but does not preview: verified on the emulator 2026-12-10, the gesture takes the callback path with no window animation (see `notes/MAINTENANCE.md`).
 - Use Git Bash for commands on this machine. Exported build variables live there, not in Command Prompt or PowerShell.
 
 ## Commands
