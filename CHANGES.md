@@ -14,6 +14,14 @@ Android update for runtime `1.10.1` on the `production` channel. Update group `b
 
 - **Christmas snowfall** falls over the Overview screen until December 31. Snow piles up along the top edge of the tab bar, holds, then clears and starts collecting again. Turn it off under Settings, Appearance, Festive snowfall. It stays off on devices with reduced motion turned on. The Santa hat app icon ships separately in the next Play Store build.
 
+## v1.10.1 OTA update 2 (December 16, 2026)
+
+Android update for runtime `1.10.1` on the `production` channel. Update group `9d723ac0-350f-45d0-a156-290c22865552`. [Update source](https://github.com/atharvdange618/Shikai/commit/0ff781d3ccff24ff07812e31596577539d1ff150)
+
+- **Whats-new dialog** is ready for the next Play Store build. It shows once after an update worth announcing, and Settings, Data and About, can reopen it.
+- **Santa hat avatars**: your profile picture wears a Santa hat on Overview, Profile, and Settings until December 31.
+- **Light theme snow** is red now, falling snow and the snow piled on the tab bar, so both stay visible against a light background.
+
 ## v1.10.0 OTA update 5 (December 13, 2026)
 
 Android update for runtime `1.10.0` on the `production` channel. Update group `9bb14934-e7b8-4f35-aa2c-4d30a1d44514`. [Update source](https://github.com/atharvdange618/Shikai/commit/96ed96b2b11a9a8900c398cb9f500fd10f2e89f0)
