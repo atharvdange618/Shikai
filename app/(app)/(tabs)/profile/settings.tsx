@@ -11,8 +11,8 @@ import {
   Switch,
   Text,
   TextInput,
-  View,
   useWindowDimensions,
+  View,
 } from "react-native";
 
 import { useAlert } from "@/components/shared/Alert";
@@ -23,12 +23,13 @@ import {
   areAlertsEnabled,
   disableAlerts,
   enableAlerts,
-  type EnableAlertsResult,
   postTestAlert,
   wasPatRejected,
+  type EnableAlertsResult,
 } from "@/lib/background-notifications";
+import { isFestiveWindow } from "@/lib/festive";
 import { MANAGE_REPO_ACCESS_URL, validatePAT } from "@/lib/github-rest";
-import { clearAllMMKV } from "@/lib/mmkv";
+import { clearAllMMKV, mmkv, SNOWFALL_KEY } from "@/lib/mmkv";
 import { getLastPoll, type LastPoll } from "@/lib/notification-poller";
 import { CredentialStorageError, deletePAT, savePAT } from "@/lib/secure-storage";
 import { signOut } from "@/lib/session";
@@ -64,6 +65,12 @@ export default function SettingsScreen() {
   const [credentialBusy, setCredentialBusy] = useState(false);
   const credentialChangeInProgress = useRef(false);
   const [patError, setPatError] = useState<string | null>(null);
+  const [snowfallOn, setSnowfallOn] = useState(() => mmkv.getBoolean(SNOWFALL_KEY) ?? true);
+
+  const handleToggleSnowfall = useCallback((value: boolean) => {
+    mmkv.set(SNOWFALL_KEY, value);
+    setSnowfallOn(value);
+  }, []);
 
   const runCredentialChange = useCallback(async (change: () => Promise<void>) => {
     if (credentialChangeInProgress.current) return;
@@ -84,6 +91,7 @@ export default function SettingsScreen() {
   useFocusEffect(
     useCallback(() => {
       setRateLimitSnapshot({ ...rateLimit });
+      setSnowfallOn(mmkv.getBoolean(SNOWFALL_KEY) ?? true);
     }, []),
   );
 
@@ -336,6 +344,27 @@ export default function SettingsScreen() {
               );
             })}
           </ScrollView>
+
+          {isFestiveWindow() && (
+            <View style={s.card}>
+              <View style={s.row}>
+                <Octicons name="sparkle" size={IconSize.md} color={colors.textSecondary} />
+                <View style={s.rowBody}>
+                  <Text style={s.rowLabel}>Festive snowfall</Text>
+                  <Text style={s.rowDetail}>
+                    Snowfall on the Overview screen through December 31.
+                  </Text>
+                </View>
+                <Switch
+                  value={snowfallOn}
+                  onValueChange={handleToggleSnowfall}
+                  trackColor={{ false: colors.border, true: colors.accent }}
+                  thumbColor={colors.surface}
+                  accessibilityLabel="Festive snowfall"
+                />
+              </View>
+            </View>
+          )}
         </View>
 
         {pat && (
@@ -555,6 +584,7 @@ function buildStyles(colors: ColorTokens) {
       borderWidth: 1,
       borderColor: colors.border,
       overflow: "hidden",
+      marginTop: Spacing.xs,
     },
 
     accountHeader: {

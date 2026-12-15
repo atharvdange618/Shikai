@@ -33,6 +33,7 @@ import { ActivityFeed } from "@/components/overview/ActivityFeed";
 import { ContributionGraph } from "@/components/overview/ContributionGraph";
 import { PinnedRepoCard } from "@/components/overview/PinnedRepoCard";
 import { PullToRefresh } from "@/components/shared/PullToRefresh";
+import { Snowfall } from "@/components/shared/Snowfall";
 
 import {
   BorderWidth,
@@ -485,6 +486,7 @@ export default function OverviewScreen() {
           </View>
         </FadeInView>
       </ScrollView>
+      <Snowfall />
     </SafeAreaView>
   );
 }

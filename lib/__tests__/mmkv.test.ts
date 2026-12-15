@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const m = vi.hoisted(() => {
-  const store = new Map<string, string>();
+  const store = new Map<string, unknown>();
   return {
     store,
     resetWatchlist: vi.fn(),
@@ -11,8 +11,9 @@ const m = vi.hoisted(() => {
 
 vi.mock("react-native-mmkv", () => ({
   createMMKV: () => ({
-    getString: (key: string) => m.store.get(key),
-    set: (key: string, value: string) => m.store.set(key, value),
+    getString: (key: string) => m.store.get(key) as string | undefined,
+    getBoolean: (key: string) => m.store.get(key) as boolean | undefined,
+    set: (key: string, value: unknown) => m.store.set(key, value),
     remove: (key: string) => m.store.delete(key),
     clearAll: () => m.store.clear(),
   }),
@@ -26,7 +27,7 @@ vi.mock("@/stores/recent-searches.store", () => ({
   },
 }));
 
-import { clearAllMMKV, mmkv, mmkvStorage, THEME_KEY } from "@/lib/mmkv";
+import { clearAllMMKV, mmkv, mmkvStorage, SNOWFALL_KEY, THEME_KEY } from "@/lib/mmkv";
 
 beforeEach(() => {
   m.store.clear();
@@ -48,6 +49,14 @@ describe("clearAllMMKV", () => {
     clearAllMMKV();
 
     expect(mmkv.getString(THEME_KEY)).toBe("tokyoNight");
+  });
+
+  it("keeps the saved snowfall preference", () => {
+    mmkv.set(SNOWFALL_KEY, false);
+
+    clearAllMMKV();
+
+    expect(mmkv.getBoolean(SNOWFALL_KEY)).toBe(false);
   });
 
   it("removes cached data and resets the account stores", () => {

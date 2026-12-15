@@ -119,6 +119,10 @@ since 5.1), checks, reviewers, and a commits list; `markNotificationAsRead` /
 `lib/github-url.ts`;
 add route cases there as new screens land.)
 
+#### What's new modal after updates · planned after the Christmas special
+
+Show what changed once, after an OTA update applies or a Play Store build lands, instead of the user seeing the new version with no explanation. Keep the last seen app version and OTA update id in MMKV, key the modal content in code by version (OTA entries keyed by update group id), and present it after boot reaches ready. Dismissing writes the marker, and About in Settings gets a way to reopen the latest entry. Content lives in the app, not fetched, so it works offline and needs no backend. Added 2026-12-15 at Atharv's request; build it after the Christmas special lands.
+
 ### Phase 2 - Code reading
 
 #### 2.1 File history · shipped
