@@ -8,6 +8,12 @@
 
 - **Play review prompt** no longer crashes the app when Play's review task finishes after you leave the app. The prompt now closes quietly in that case. [Fix](https://github.com/atharvdange618/Shikai/commit/f212447)
 
+## v1.10.1 OTA update 1 (December 15, 2026)
+
+Android update for runtime `1.10.1` on the `production` channel. Update group `b745144e-d15d-4907-8877-0a8f1ac7311b`. [Update source](https://github.com/atharvdange618/Shikai/commit/ed3a9b2511792fd0177a6c001ee6e092c22ff6f5)
+
+- **Christmas snowfall** falls over the Overview screen until December 31. Snow piles up along the top edge of the tab bar, holds, then clears and starts collecting again. Turn it off under Settings, Appearance, Festive snowfall. It stays off on devices with reduced motion turned on. The Santa hat app icon ships separately in the next Play Store build.
+
 ## v1.10.0 OTA update 5 (December 13, 2026)
 
 Android update for runtime `1.10.0` on the `production` channel. Update group `9bb14934-e7b8-4f35-aa2c-4d30a1d44514`. [Update source](https://github.com/atharvdange618/Shikai/commit/96ed96b2b11a9a8900c398cb9f500fd10f2e89f0)
