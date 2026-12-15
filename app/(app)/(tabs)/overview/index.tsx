@@ -33,6 +33,7 @@ import { ActivityFeed } from "@/components/overview/ActivityFeed";
 import { ContributionGraph } from "@/components/overview/ContributionGraph";
 import { PinnedRepoCard } from "@/components/overview/PinnedRepoCard";
 import { PullToRefresh } from "@/components/shared/PullToRefresh";
+import { SantaHatOverlay } from "@/components/shared/SantaHat";
 import { Snowfall } from "@/components/shared/Snowfall";
 
 import {
@@ -343,18 +344,21 @@ export default function OverviewScreen() {
               onPressIn={handleAvatarPressIn}
               hitSlop={8}
             >
-              {user?.avatar_url || storeUser?.avatar_url ? (
-                <Image
-                  source={{ uri: user?.avatar_url || storeUser?.avatar_url }}
-                  style={s.avatar}
-                  contentFit="cover"
-                  transition={200}
-                />
-              ) : (
-                <View style={[s.avatar, s.avatarFallback]}>
-                  <Octicons name="person" size={20} color={colors.textMuted} />
-                </View>
-              )}
+              <View style={s.avatarWrap}>
+                {user?.avatar_url || storeUser?.avatar_url ? (
+                  <Image
+                    source={{ uri: user?.avatar_url || storeUser?.avatar_url }}
+                    style={s.avatar}
+                    contentFit="cover"
+                    transition={200}
+                  />
+                ) : (
+                  <View style={[s.avatar, s.avatarFallback]}>
+                    <Octicons name="person" size={20} color={colors.textMuted} />
+                  </View>
+                )}
+                <SantaHatOverlay size={44} />
+              </View>
             </Pressable>
           </View>
         </View>
@@ -535,6 +539,10 @@ function buildStyles(colors: ColorTokens) {
       height: 44,
       borderRadius: 22,
       backgroundColor: colors.surfaceSecondary,
+    },
+
+    avatarWrap: {
+      position: "relative",
     },
 
     avatarFallback: {

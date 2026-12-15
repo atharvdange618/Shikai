@@ -147,6 +147,7 @@ export default function ProfileScreen() {
       <ProfileHeader
         user={user}
         isLoading={isLoading}
+        festiveHat
         repoCount={repoCount ?? user?.public_repos ?? 0}
         links={links}
         onReposPress={() => router.navigate("/(app)/(tabs)/repos")}

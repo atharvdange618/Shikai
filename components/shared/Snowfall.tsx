@@ -13,7 +13,7 @@ import Animated, {
 
 import { useTheme } from "@/constants/theme";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { isFestiveWindow } from "@/lib/festive";
+import { isFestiveWindow, snowColorForTheme } from "@/lib/festive";
 import { mmkv, SNOWFALL_KEY } from "@/lib/mmkv";
 
 const FLAKE_COUNT = 48;
@@ -96,7 +96,7 @@ function buildBumps(width: number): BumpSpec[] {
 }
 
 /** Snow piled along the bottom edge of the screen, on top of the tab bar border. Collects over twelve seconds, holds, then clears and starts over. */
-function SnowPile({ width }: { width: number }) {
+function SnowPile({ width, color }: { width: number; color: string }) {
   const grow = useSharedValue(0);
 
   useEffect(() => {
@@ -132,7 +132,7 @@ function SnowPile({ width }: { width: number }) {
             width: bump.diameter,
             height: bump.diameter,
             borderRadius: bump.diameter / 2,
-            backgroundColor: "#FFFFFF",
+            backgroundColor: color,
             opacity: bump.opacity,
           }}
         />
@@ -143,7 +143,8 @@ function SnowPile({ width }: { width: number }) {
 
 /** Festive snowfall overlay for Overview. Shows only inside the festive window, when the saved preference allows it and the device has not asked for reduced motion. */
 export function Snowfall(): React.ReactNode {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
+  const snowColor = snowColorForTheme(isDark, colors);
   const reducedMotion = useReducedMotion();
   const { width, height } = useWindowDimensions();
   const [enabled, setEnabled] = useState(() => mmkv.getBoolean(SNOWFALL_KEY) ?? true);
@@ -161,9 +162,9 @@ export function Snowfall(): React.ReactNode {
   return (
     <View pointerEvents="none" style={styles.layer}>
       {flakes.map((spec, i) => (
-        <Flake key={i} spec={spec} height={height} color={colors.textPrimary} />
+        <Flake key={i} spec={spec} height={height} color={snowColor} />
       ))}
-      <SnowPile width={width} />
+      <SnowPile width={width} color={snowColor} />
     </View>
   );
 }

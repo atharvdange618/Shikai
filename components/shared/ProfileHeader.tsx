@@ -5,6 +5,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { useMemo } from "react";
 import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
 
+import { SantaHatOverlay } from "@/components/shared/SantaHat";
 import { StatBlock } from "@/components/shared/StatBlock";
 import {
   AvatarSize,
@@ -41,6 +42,8 @@ interface ProfileHeaderProps {
   onFollowingPress?: () => void;
   /** Shown in place of the bio when the user has none. */
   emptyBio?: ReactNode;
+  /** Perches a Santa hat on the avatar. Set only for the signed-in user's own profile. */
+  festiveHat?: boolean;
 }
 
 export function ProfileHeader({
@@ -52,6 +55,7 @@ export function ProfileHeader({
   onFollowersPress,
   onFollowingPress,
   emptyBio,
+  festiveHat,
 }: ProfileHeaderProps) {
   const { colors, isDark } = useTheme();
   const shadows = useMemo(() => (isDark ? {} : Shadows.light.sm), [isDark]);
@@ -60,20 +64,23 @@ export function ProfileHeader({
   return (
     <>
       <View style={s.hero}>
-        {isLoading ? (
-          <View style={[s.avatar, s.skeleton]} />
-        ) : user?.avatar_url ? (
-          <Image
-            source={{ uri: user.avatar_url }}
-            style={s.avatar}
-            contentFit="cover"
-            transition={300}
-          />
-        ) : (
-          <View style={[s.avatar, s.avatarFallback]}>
-            <Octicons name="person" size={IconSize.xxl} color={colors.textMuted} />
-          </View>
-        )}
+        <View style={s.avatarWrap}>
+          {isLoading ? (
+            <View style={[s.avatar, s.skeleton]} />
+          ) : user?.avatar_url ? (
+            <Image
+              source={{ uri: user.avatar_url }}
+              style={s.avatar}
+              contentFit="cover"
+              transition={300}
+            />
+          ) : (
+            <View style={[s.avatar, s.avatarFallback]}>
+              <Octicons name="person" size={IconSize.xxl} color={colors.textMuted} />
+            </View>
+          )}
+          {festiveHat && !isLoading && <SantaHatOverlay size={AvatarSize.xl} />}
+        </View>
 
         {isLoading ? (
           <View style={s.nameBlock}>
@@ -194,6 +201,10 @@ function buildStyles(colors: ColorTokens, shadows: object) {
       borderRadius: AvatarSize.xl / 2,
       borderWidth: 3,
       borderColor: colors.border,
+    },
+
+    avatarWrap: {
+      position: "relative",
     },
 
     avatarFallback: {
