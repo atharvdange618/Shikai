@@ -1,12 +1,12 @@
 # Shikai Roadmap
 
-> **Latest release:** 1.10.1 live on Play, 1.10.2 in publishing · **Last updated:** December 16, 2026 · **Status:** Active development
+> **Latest release:** 1.10.2 live on Play and GitHub · **Last updated:** December 16, 2026 · **Status:** Active development
 
 This document tracks the feature backlog and development progress for Shikai.
 
 ## Current progress (December 16, 2026)
 
-- **Released:** v1.10.1 (versionCode 14) is live on Play (2026-12-14, the Play review prompt crash fix). v1.10.2 (versionCode 15) was submitted on 2026-12-16 and sits in publishing; it carries the Santa hat launcher icon and the whats-new dialog. See [Changelog](../CHANGES.md#v1102-december-16-2026).
+- **Released:** v1.10.1 (versionCode 14) is live on Play (2026-12-14, the Play review prompt crash fix). v1.10.2 (versionCode 15) is live on Play and GitHub (2026-12-16); it carries the Santa hat launcher icon and the whats-new dialog. See [Changelog](../CHANGES.md#v1102-december-16-2026).
 - **Black-screen fix:** a dev-launch link carrying `__expo_url` pushed the blank root index over Overview. The shared dev-client link filter now handles both launcher URL formats. A fresh browser sign-in reached Overview on the emulator debug build and a release build on the phone (2026-11-07).
 - **Production OTA:** OTA updates 1 (`b745144e`, 2026-12-15) and 2 (`9d723ac0`, 2026-12-16) for runtime 1.10.1 carried the Christmas snowfall, avatar hats, themed snow colours, and the whats-new dialog code. Earlier OTAs on 1.10.0 remain listed in the changelog. See [Changelog](../CHANGES.md#v1101-ota-update-1-december-15-2026).
 - **On GitHub main:** the Christmas special, the whats-new dialog, and the 1.10.2 release prep through `9dd9a4d`; strict lint in CI (D-052).

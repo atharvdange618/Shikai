@@ -6,7 +6,7 @@ Read-only GitHub companion for Android. React Native + Expo SDK 58, expo-router,
 
 ## Current progress (December 16, 2026)
 
-- v1.10.2 (versionCode 15) is submitted to Play and in publishing (2026-12-16); v1.10.1 (versionCode 14) is live on Play. The 1.10.2 build carries the Santa hat launcher icon and the what's-new dialog (`75799cd`, `0ff781d`). Snowfall shipped earlier to 1.10.1 by OTA updates 1 (`b745144e`, 2026-12-15) and 2 (`9d723ac0`, 2026-12-16). See `CHANGES.md`.
+- v1.10.2 (versionCode 15) is live on Play and GitHub, tag `v1.10.2` (2026-12-16); v1.10.1 (versionCode 14) shipped before it. The 1.10.2 build carries the Santa hat launcher icon and the what's-new dialog (`75799cd`, `0ff781d`). Snowfall shipped earlier to 1.10.1 by OTA updates 1 (`b745144e`, 2026-12-15) and 2 (`9d723ac0`, 2026-12-16). See `CHANGES.md`.
 - The critical black-screen report traced to SDK 58's `shikai://?__expo_url=…` pushing the blank index over Overview. `isDevClientUrl()` now rejects both launcher URL formats for native routing and initial-link replay. Phone replay, app restart and a fresh GitHub OAuth sign-in (debug build on the emulator, release build on the phone, 2026-11-07) all land on Overview. See D-038 and `notes/ROADMAP.md`.
 - GitHub `main` includes the Christmas special (snowfall, avatar hats, redrawn hat artwork) and the whats-new dialog through `0ff781d`, plus the 1.10.2 release prep (`9dd9a4d`). Predictive back shipped in the 1.10.0 binary but does not preview: verified on the emulator 2026-12-10, the gesture takes the callback path with no window animation (see `notes/MAINTENANCE.md`).
 - Use Git Bash for commands on this machine. Exported build variables live there, not in Command Prompt or PowerShell.
