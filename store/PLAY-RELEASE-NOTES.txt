@@ -1,1 +1,1 @@
-Fixed a crash that could happen at the moment the app asked for a Play Store review, if you left the app right then. The review request now ends safely instead of closing the app.
+Christmas special: the app icon wears a Santa hat, your profile picture does too, and snow falls on Overview until December 31. A new What's new dialog shows what changed after updates. Light theme snow is red now so it stays visible.
