@@ -33,13 +33,6 @@ TaskManager.defineTask(ALERTS_TASK, async () => {
   try {
     const result = await pollNotifications();
     recordPoll(result.kind);
-    if (__DEV__) {
-      console.log(
-        "[alerts] poll",
-        result.kind,
-        result.kind === "checked" ? `${result.alerts.length}+${result.overflow}` : "",
-      );
-    }
     if (result.kind === "checked") {
       await postAlerts(result.alerts, result.overflow);
     } else if (result.kind === "unauthorized") {
@@ -47,9 +40,8 @@ TaskManager.defineTask(ALERTS_TASK, async () => {
       mmkv.set(PAT_REJECTED_KEY, true);
     }
     return BackgroundTask.BackgroundTaskResult.Success;
-  } catch (error) {
+  } catch {
     recordPoll("failed");
-    if (__DEV__) console.log("[alerts] poll failed", String(error));
     return BackgroundTask.BackgroundTaskResult.Failed;
   }
 });

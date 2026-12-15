@@ -204,8 +204,7 @@ export default function SettingsScreen() {
             });
           }
         }
-      } catch (error) {
-        console.error("[alerts] toggle failed", error);
+      } catch {
         alert.show({
           variant: "danger",
           title: "Something went wrong",
