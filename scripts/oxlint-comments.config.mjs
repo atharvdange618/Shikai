@@ -20,7 +20,7 @@ const baseline = {
     "// Clears every MMKV-backed store, not just the React Query cache instance.",
     "// Must stay exhaustive: watchlist/recent-searches are account-specific data",
     "// that would otherwise leak into the next account signed in on this device.",
-    "// The theme and the snowfall preference are device settings, not account data, so they survive the wipe.",
+    "// The theme, snowfall preference, and whats-new marker are device settings, not account data, so they survive the wipe.",
   ],
   "lib/run-display.ts": [
     "// oxlint-disable-next-line eslint/no-control-regex -- ANSI color codes start with ESC.",

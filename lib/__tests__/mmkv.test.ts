@@ -27,7 +27,14 @@ vi.mock("@/stores/recent-searches.store", () => ({
   },
 }));
 
-import { clearAllMMKV, mmkv, mmkvStorage, SNOWFALL_KEY, THEME_KEY } from "@/lib/mmkv";
+import {
+  clearAllMMKV,
+  mmkv,
+  mmkvStorage,
+  SNOWFALL_KEY,
+  THEME_KEY,
+  WHATS_NEW_SEEN_KEY,
+} from "@/lib/mmkv";
 
 beforeEach(() => {
   m.store.clear();
@@ -57,6 +64,14 @@ describe("clearAllMMKV", () => {
     clearAllMMKV();
 
     expect(mmkv.getBoolean(SNOWFALL_KEY)).toBe(false);
+  });
+
+  it("keeps the whats-new seen marker", () => {
+    mmkv.set(WHATS_NEW_SEEN_KEY, "1.10.2");
+
+    clearAllMMKV();
+
+    expect(mmkv.getString(WHATS_NEW_SEEN_KEY)).toBe("1.10.2");
   });
 
   it("removes cached data and resets the account stores", () => {

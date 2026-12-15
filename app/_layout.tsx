@@ -28,6 +28,7 @@ import { ThemeProvider, useTheme } from "@/contexts/ThemeContext";
 import { useDeepLinks } from "@/hooks/useDeepLinks";
 import { useNotificationTaps } from "@/hooks/useNotificationTaps";
 import { useReviewPrompt } from "@/hooks/useReviewPrompt";
+import { useWhatsNewPrompt } from "@/hooks/useWhatsNewPrompt";
 import { useInAppUpdates } from "@/hooks/useInAppUpdates";
 import { setAuthReady } from "@/lib/axios";
 import { bootReducer, initialBootState, type BootAction } from "@/lib/boot-flow";
@@ -268,6 +269,7 @@ function AppStack({
   const router = useRouter();
 
   useReviewPrompt(Boolean(token));
+  useWhatsNewPrompt(Boolean(token));
 
   useEffect(() => {
     dispatch({ type: "TOKEN_CHANGED", token });

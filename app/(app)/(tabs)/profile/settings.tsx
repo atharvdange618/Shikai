@@ -1,4 +1,5 @@
 import { Octicons } from "@expo/vector-icons";
+import Constants from "expo-constants";
 import { Image } from "expo-image";
 import * as Linking from "expo-linking";
 import { useFocusEffect, useRouter } from "expo-router";
@@ -17,6 +18,7 @@ import {
 
 import { useAlert } from "@/components/shared/Alert";
 import { KeyboardAvoid } from "@/components/shared/KeyboardAvoid";
+import { SantaHatOverlay } from "@/components/shared/SantaHat";
 import { useUser } from "@/hooks/useUser";
 import { rateLimit } from "@/lib/axios";
 import {
@@ -34,6 +36,7 @@ import { getLastPoll, type LastPoll } from "@/lib/notification-poller";
 import { CredentialStorageError, deletePAT, savePAT } from "@/lib/secure-storage";
 import { signOut } from "@/lib/session";
 import { format24HourTime, relativeTime } from "@/lib/utils";
+import { whatsNewFor } from "@/lib/whats-new";
 
 import { AvatarSize, FontFamily, FontSize, IconSize, Radius, Spacing } from "@/constants/theme";
 import { themeList, type ColorTokens } from "@/constants/themes";
@@ -58,6 +61,18 @@ export default function SettingsScreen() {
 
   const { width: windowWidth } = useWindowDimensions();
   const themeCardWidth = (windowWidth - Spacing.lg - Spacing.md * 3) / 3.5;
+
+  const whatsNewEntry = whatsNewFor(Constants.expoConfig?.version ?? "1.0.0", null);
+
+  const handleShowWhatsNew = useCallback(() => {
+    if (!whatsNewEntry) return;
+    alert.show({
+      variant: "info",
+      title: whatsNewEntry.title,
+      message: whatsNewEntry.lines.join("\n\n"),
+      actions: [{ text: "Got it" }],
+    });
+  }, [alert, whatsNewEntry]);
 
   const pat = useAuthStore((s) => s.pat);
   const setPat = useAuthStore((s) => s.setPat);
@@ -268,7 +283,10 @@ export default function SettingsScreen() {
       >
         {user && (
           <View style={[s.card, s.accountHeader]}>
-            <Image source={{ uri: user.avatar_url }} style={s.avatar} contentFit="cover" />
+            <View style={s.avatarWrap}>
+              <Image source={{ uri: user.avatar_url }} style={s.avatar} contentFit="cover" />
+              <SantaHatOverlay size={AvatarSize.md} />
+            </View>
             <View style={s.rowBody}>
               <Text style={s.accountName} numberOfLines={1}>
                 {user.name || user.login}
@@ -536,6 +554,17 @@ export default function SettingsScreen() {
               <Text style={s.rowLabel}>Clear cache</Text>
             </Pressable>
 
+            {whatsNewEntry && (
+              <Pressable
+                style={({ pressed }) => [s.row, s.rowDivider, pressed && s.pressed]}
+                onPress={handleShowWhatsNew}
+              >
+                <Octicons name="megaphone" size={IconSize.md} color={colors.textSecondary} />
+                <Text style={s.rowLabel}>What's new in this version</Text>
+                <Octicons name="chevron-right" size={13} color={colors.textMuted} />
+              </Pressable>
+            )}
+
             <Pressable
               style={({ pressed }) => [s.row, s.rowDivider, pressed && s.pressed]}
               onPress={() => router.push("/(app)/(tabs)/profile/about")}
@@ -592,6 +621,10 @@ function buildStyles(colors: ColorTokens) {
       alignItems: "center",
       gap: Spacing.md,
       padding: Spacing.lg,
+    },
+
+    avatarWrap: {
+      position: "relative",
     },
 
     avatar: {
