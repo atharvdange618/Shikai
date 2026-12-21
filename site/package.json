@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "@tanstack/highlight": "^1.2.12",
-    "@tanstack/markdown": "^1.2.1",
+    "@tanstack/markdown": "^1.2.2",
     "@types/react": "~19.3.3",
     "@types/react-dom": "^19.2.0",
     "typescript": "^7.0.2",
