@@ -127,6 +127,7 @@ Deeper docs: `notes/ARCHITECTURE.md` (data flow, token rules, background work) a
 ## Key Conventions
 
 - **Path aliases**: `@/*` → project root. `shikai-security` → `./modules/shikai-security`.
+- **Browser automation**: use the browse MCP tools (the user's real browser, already signed in). Never use agent-browser, Puppeteer or Playwright for it; agent-browser is uninstalled.
 - **Theme**: Use `useTheme()` from `contexts/ThemeContext` (or re-exported from `constants/theme.ts`). Colors live in `constants/themes.ts`. Never hardcode colors.
 - **Fonts**: Inter (body) and JetBrains Mono (code). Loaded in root layout via `@expo-google-fonts/*`.
 - **Lists**: Use `@shopify/flash-list` `FlashList`, not `FlatList`.
