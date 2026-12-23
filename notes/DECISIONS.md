@@ -581,3 +581,15 @@ The comment rule uses Oxlint's own JavaScript and TypeScript comment tokens. It 
 **Rejected.** GitHub server search through `searchIssues()`: correct reach, but unusable without a PAT the user may not have, and PR search results come back in the issue shape, which the pull request row cannot render. Loaded-rows-only filtering: simple, but on the emulator it missed a closed issue past page 1, which is the exact case that prompted the feature.
 
 **Consequences.** On a repo with tens of thousands of closed rows the sweep stops at 450 loaded rows and says so in the footer instead of claiming full coverage; refining the words is the way through. Searching spends sequential page requests (at most 30) per query, only while a query is active. JS-only change; it can ship as an OTA on the 1.10.0 runtime.
+
+## D-055: Play's "deep links may be failing" notice is ignored
+
+**Date.** 2026-12-23. **Status.** Accepted.
+
+**Context.** The Play Console dashboard for Shikai carries a notice, dated 2026-12-07, that "2 deep links may be failing because your web domains aren't associated with your app". Play raises it when an app declares https intent filters it cannot verify through Digital Asset Links (`assetlinks.json` on the associated domain).
+
+**Decision.** Ignore the notice. Shikai's deep links are the `shikai://` custom scheme (OAuth return, cold-start replay, D-033/D-038) and unverified `github.com` VIEW filters (D-020, roadmap 3.1). Neither needs a web domain, and Shikai has no https domain of its own that should open the app: the marketing site is a separate Cloudflare deploy and links from it are not app links. Atharv confirmed the notice is a false positive on 2026-12-23.
+
+**Rejected.** Associating the marketing site domain and shipping an `assetlinks.json` just to clear the notice. It adds a host that must stay in step with the package name and signature for a link kind Shikai does not use.
+
+**Consequences.** The notice stays on the dashboard. Sessions that read Play Console should not report it as a problem. Revisit if Shikai ever wants https links to open the app directly; that is the point at which domain association returns.
