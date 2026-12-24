@@ -28,7 +28,7 @@ The first build takes 5 to 10 minutes. After that, JS changes reload through Met
 
 ### Signing in during development
 
-Leave `.env` blank. On the sign-in screen, tap **Sign in with a token** and paste a [personal access token](https://github.com/settings/tokens) with `repo` and `read:user` scopes. The OAuth button needs the maintainer's GitHub App and OAuth proxy, which aren't public, so it won't work in your build.
+Leave `.env` blank. On the sign-in screen, tap **Sign in with a token** and paste a [personal access token](https://github.com/settings/tokens) with `repo`, `read:user` and `gist` scopes. The OAuth button needs the maintainer's GitHub App and OAuth proxy, which aren't public, so it won't work in your build.
 
 Add `notifications` to the token's scopes if you're working on notifications or alerts.
 

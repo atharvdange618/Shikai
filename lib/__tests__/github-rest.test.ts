@@ -27,6 +27,7 @@ import {
   fetchFollowers,
   fetchFollowing,
   fetchForks,
+  fetchGists,
   fetchNotificationCheckRun,
   fetchNotificationComment,
   fetchParticipatingNotifications,
@@ -393,5 +394,21 @@ describe("notification enrichment fetches", () => {
     get.mockClear();
     await fetchPullRequestReviews("o", "r", 93);
     expect(get.mock.calls[0][1]?.headers).toBeUndefined();
+  });
+});
+
+describe("fetchGists", () => {
+  beforeEach(() => get.mockReset());
+
+  it("lists the signed-in user's gists from /gists", async () => {
+    get.mockResolvedValue({ status: 200, data: [], headers: {} });
+    await fetchGists("AtharvDange618", true, 1, 30);
+    expect(get).toHaveBeenCalledWith("/gists", { params: { page: 1, per_page: 30 } });
+  });
+
+  it("lists another user's public gists", async () => {
+    get.mockResolvedValue({ status: 200, data: [], headers: {} });
+    await fetchGists("octocat", false, 2, 30);
+    expect(get).toHaveBeenCalledWith("/users/octocat/gists", { params: { page: 2, per_page: 30 } });
   });
 });

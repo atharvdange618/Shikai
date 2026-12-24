@@ -47,7 +47,7 @@ const OAUTH_PROXY_URL = process.env.EXPO_PUBLIC_OAUTH_PROXY_URL!;
 const SCOPES = ["read:user", "user:email", "repo:status", "read:repo"].join(",");
 
 const NEW_TOKEN_URL =
-  "https://github.com/settings/tokens/new?scopes=repo,read:user&description=Shikai";
+  "https://github.com/settings/tokens/new?scopes=repo,read:user,gist&description=Shikai";
 
 const FEATURES: {
   icon: ComponentProps<typeof Octicons>["name"];
@@ -423,7 +423,7 @@ export default function SignInScreen() {
       setTokenError(
         error instanceof CredentialStorageError
           ? error.message
-          : "That token didn't work. Check it has the repo and read:user scopes.",
+          : "That token didn't work. Check it has the repo, read:user and gist scopes.",
       );
       setTokenLoading(false);
     }

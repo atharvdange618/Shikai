@@ -10,7 +10,6 @@ import { PullToRefresh } from "@/components/shared/PullToRefresh";
 import { useGists } from "@/hooks/useGists";
 import { queryKeys } from "@/lib/query-client";
 import { relativeTime } from "@/lib/utils";
-import { useAuthStore } from "@/stores/auth.store";
 import type { GitHubGist } from "@/types/github.types";
 
 import {
@@ -31,13 +30,18 @@ export default function GistsScreen() {
   const queryClient = useQueryClient();
   const { colors } = useTheme();
 
-  const myLogin = useAuthStore((s) => s.user?.login);
-  const isSelf = Boolean(myLogin && myLogin === username);
-
   const [refreshing, setRefreshing] = useState(false);
 
-  const { gists, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading, isError, refetch } =
-    useGists(username ?? "", isSelf);
+  const {
+    gists,
+    isSelf,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isLoading,
+    isError,
+    refetch,
+  } = useGists(username ?? "");
 
   useLayoutEffect(() => {
     navigation.setOptions({ title: "Gists" });
@@ -46,10 +50,10 @@ export default function GistsScreen() {
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     await queryClient.invalidateQueries({
-      queryKey: queryKeys.gists(username ?? ""),
+      queryKey: queryKeys.gists(username ?? "", isSelf),
     });
     setRefreshing(false);
-  }, [queryClient, username]);
+  }, [queryClient, username, isSelf]);
 
   const renderItem = useCallback(
     ({ item }: { item: GitHubGist }) => (
@@ -75,7 +79,7 @@ export default function GistsScreen() {
   ) : (
     <View style={s.centered}>
       <Octicons name="code" size={32} color={colors.textMuted} />
-      <Text style={s.emptyTitle}>No public gists</Text>
+      <Text style={s.emptyTitle}>{isSelf ? "No gists" : "No public gists"}</Text>
     </View>
   );
 

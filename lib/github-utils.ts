@@ -6,6 +6,13 @@ export function sortEventsNewestFirst(events: GitHubEvent[]): GitHubEvent[] {
   return [...events].sort((a, b) => b.created_at.localeCompare(a.created_at));
 }
 
+export function isSameGitHubLogin(
+  left: string | null | undefined,
+  right: string | null | undefined,
+): boolean {
+  return Boolean(left && right && left.toLowerCase() === right.toLowerCase());
+}
+
 export interface EventDisplay {
   icon: React.ComponentProps<typeof Octicons>["name"];
   iconColor: string;

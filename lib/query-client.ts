@@ -156,6 +156,6 @@ export const queryKeys = {
     ["search", "issues", query, sort, order] as const,
   notifications: () => ["notifications"] as const,
   receivedEvents: () => ["receivedEvents"] as const,
-  gists: (username: string) => ["gists", username] as const,
+  gists: (username: string, isSelf: boolean) => ["gists", username, isSelf] as const,
   gist: (id: string) => ["gist", id] as const,
 } as const;
