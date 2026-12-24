@@ -121,7 +121,7 @@ add route cases there as new screens land.)
 
 #### What's new modal after updates · shipped in 1.10.2
 
-Show what changed once, after an OTA update applies or a Play Store build lands, instead of the user seeing the new version with no explanation. Keep the last seen app version and OTA update id in MMKV, key the modal content in code by version (OTA entries keyed by update group id), and present it after boot reaches ready. Dismissing writes the marker, and About in Settings gets a way to reopen the latest entry. Content lives in the app, not fetched, so it works offline and needs no backend. Added 2026-12-15 at Atharv's request and shipped in 1.10.2: `lib/whats-new.ts` holds the entries and the show/seed decision, `hooks/useWhatsNewPrompt.ts` presents the existing Alert dialog once the seen marker differs, and Settings → Data & About reopens the current entry.
+Show what changed once, after an OTA update applies or a Play Store build lands, instead of the user seeing the new version with no explanation. Keep the last seen app version and OTA update id in MMKV, key the modal content in code by version (OTA entries keyed by `Updates.updateId`), and present it after boot reaches ready. Dismissing writes the marker, and About in Settings gets a way to reopen the latest entry. Content lives in the app, not fetched, so it works offline and needs no backend. Added 2026-12-15 at Atharv's request and shipped in 1.10.2: `lib/whats-new.ts` holds the entries and the show/seed decision, `hooks/useWhatsNewPrompt.ts` presents the existing Alert dialog once the seen marker differs, and Settings → Data & About reopens the current entry. Before every OTA publish or Play Store build, update that dialog copy. D-056.
 
 ### Phase 2 - Code reading
 

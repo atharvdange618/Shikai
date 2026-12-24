@@ -1,0 +1,12 @@
+---
+description: Always run commands in Git Bash; PowerShell only when bash cannot do the task
+alwaysApply: true
+---
+
+# Shell
+
+Git Bash is the primary shell on this machine. Run every command through `"C:\Program Files\Git\bin\bash.exe"`. Use PowerShell only when the task cannot be done in bash.
+
+The Cursor Shell tool starts in PowerShell. Pass the Git Bash executable with `-lc` and a single-quoted script. Do not run PowerShell cmdlets, PowerShell quoting, or Command Prompt unless bash cannot do the job.
+
+Exported build variables live in Git Bash.
