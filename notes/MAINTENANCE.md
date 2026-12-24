@@ -31,8 +31,9 @@ Google Play requires updates to target a recent Android API level and usually ra
 ## Releasing
 
 1. Bump `version` in `package.json` and `app.config.ts`, and bump `android.versionCode` in `app.config.ts`. Play rejects a versionCode it has seen before.
-2. Move the entries included in this build from [Unreleased](../CHANGES.md#unreleased) into its version section.
-3. **Play Store:** build on EAS. First check that the `production` environment has the full variable set (`eas env:list --environment production`). `preview` and `production` don't share variables.
+2. Update the what's-new dialog in `lib/whats-new.ts` with this release's copy. Do this before scheduling the Play Store build. A Play entry is keyed by `version` and omits `otaGroupId`. See D-056.
+3. Move the entries included in this build from [Unreleased](../CHANGES.md#unreleased) into its version section.
+4. **Play Store:** build on EAS. First check that the `production` environment has the full variable set (`eas env:list --environment production`). `preview` and `production` don't share variables.
 
    ```bash
    eas build --platform android --profile production
@@ -40,7 +41,7 @@ Google Play requires updates to target a recent Android API level and usually ra
 
    EAS signs with its own stored credentials. The signing and ABI-split plugins skip themselves there.
 
-4. **GitHub release APKs:** build locally, then attach the three APKs from `android/app/build/outputs/apk/release/` to the release.
+5. **GitHub release APKs:** build locally, then attach the three APKs from `android/app/build/outputs/apk/release/` to the release.
 
    ```bash
    export SHIKAI_KEYSTORE_PASSWORD=...   # Gradle reads it at build time
@@ -50,7 +51,7 @@ Google Play requires updates to target a recent Android API level and usually ra
 
    `android:assemble` skips the Sentry source-map upload, since GitHub APKs don't need it. Local builds embed no update channel, and Expo's update server rejects requests without one. GitHub APK users never get OTA updates, so they update by installing each release's APK over the old one.
 
-5. **Tag and publish:** create the tag on the release commit, then publish the GitHub release with the three APKs.
+6. **Tag and publish:** create the tag on the release commit, then publish the GitHub release with the three APKs.
 
    ```bash
    git tag vX.Y.Z && git push origin vX.Y.Z
@@ -65,6 +66,7 @@ Google Play requires updates to target a recent Android API level and usually ra
 `runtimeVersion` uses the `appVersion` policy: an `eas update` goes to every installed build with the same `version`.
 
 - **JS-only change:** an OTA update is fine. Run `npm run sentry:sourcemaps` afterwards so stack traces stay readable.
+- **What's-new dialog:** before every OTA, update `lib/whats-new.ts` with the copy for what this update ships. Do this before `eas update`. An OTA entry currently matches `Updates.updateId`, the Android update UUID EAS assigns at publish (`id` in the `eas update` JSON, not the group). That id is unknown beforehand, so this OTA cannot carry its own id. Write the copy before publishing. After publish, record the Android update id. The next update carries that entry, which is when users who already took the previous OTA see the dialog. See D-056.
 - **Changelog:** after publishing an OTA, record its date, runtime, channel, source commit and update group in `CHANGES.md`. Leave source changes that the group does not contain under Unreleased.
 - **`sentry:sourcemaps` fails on Windows** with `spawnSync ... @sentry\cli\bin\sentry-cli ENOENT`: the script starts `sentry-cli`, a Node script with a shebang, through `spawnSync`, which Windows can't run. Upload the bundle `eas update` left in `dist/` through npx instead. `SENTRY_AUTH_TOKEN` lives in the EAS production environment, not in a local env file, so pull it into the shell without printing it (the `export` matters: a plain assignment never reaches the child process):
 

@@ -594,3 +594,17 @@ The comment rule uses Oxlint's own JavaScript and TypeScript comment tokens. It 
 **Rejected.** Associating the marketing site domain and shipping an `assetlinks.json` just to clear the notice. It adds a host that must stay in step with the package name and signature for a link kind Shikai does not use.
 
 **Consequences.** The notice stays on the dashboard. Sessions that read Play Console should not report it as a problem. Revisit if Shikai ever wants https links to open the app directly; that is the point at which domain association returns.
+
+## D-056: Update the what's-new dialog before every OTA or Play Store build
+
+**Date.** 2026-12-25. **Status.** Accepted.
+
+**Context.** The what's-new dialog (`lib/whats-new.ts`) is how a signed-in user learns what an update changed. 1.10.2 OTA update 1 shipped the secret-gist list fix without a dialog entry. `whatsNewFor` matches a Play entry by `version`, and an OTA entry by `otaGroupId === Updates.updateId`. `Updates.updateId` is the platform update UUID, not the EAS group id recorded in `CHANGES.md`. EAS assigns that UUID at publish time.
+
+**Decision.** Before every OTA publish and before scheduling every Play Store build, update the what's-new copy in `lib/whats-new.ts`. A Play entry uses the new `version` and omits `otaGroupId`. An OTA entry needs the Android update `id` from the publish JSON. Write the OTA copy before `eas update`. After publish, fill `otaGroupId` with that Android update id. The next update carries the entry, which is when users who already applied the previous OTA see it.
+
+**Rejected.** Shipping an OTA or Play build and filling the dialog later, or never. Keying an OTA entry by the group id from `eas update`, because the running app compares against `Updates.updateId`. Inventing the update id before publish.
+
+**Consequences.** A Play Store build can show its own dialog, because the version is known before `eas build`. An OTA cannot show its own dialog on first apply under the current matcher: the id is only known after that publish. Users see the OTA notes after the following update. Revisit if matching uses a key chosen before publish, so the same OTA can carry its own entry.
+
+**Revisit if.** `whatsNewFor` starts matching a pre-publish OTA key, or Expo exposes a stable id before `eas update` finishes.

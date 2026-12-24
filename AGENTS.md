@@ -10,7 +10,8 @@ Read-only GitHub companion for Android. React Native + Expo SDK 58, expo-router,
 - The critical black-screen report traced to SDK 58's `shikai://?__expo_url=…` pushing the blank index over Overview. `isDevClientUrl()` now rejects both launcher URL formats for native routing and initial-link replay. Phone replay, app restart and a fresh GitHub OAuth sign-in (debug build on the emulator, release build on the phone, 2026-11-07) all land on Overview. See D-038 and `notes/ROADMAP.md`.
 - GitHub `main` includes the Christmas special (snowfall, avatar hats, redrawn hat artwork) and the whats-new dialog through `0ff781d`, plus the 1.10.2 release prep (`9dd9a4d`). Predictive back shipped in the 1.10.0 binary but does not preview: verified on the emulator 2026-12-10, the gesture takes the callback path with no window animation (see `notes/MAINTENANCE.md`).
 - Secret gists were missing from your own Gists list because the GitHub App had no Gists permission. The App now has Gists write, and the list treats the signed-in login as self. A fresh sign-in on the emulator showed a secret gist on 2026-12-25. Existing sessions need to sign in again. See `notes/GITHUB-QUIRKS.md` and D-001. The JS shipped as 1.10.2 OTA update 1.
-- Use Git Bash for commands on this machine. Exported build variables live there, not in Command Prompt or PowerShell.
+- Always run commands in Git Bash (`"C:\Program Files\Git\bin\bash.exe"`). It is the primary shell on this machine. Use PowerShell only when a task cannot be done in bash. Exported build variables live in Git Bash. The Cursor Shell tool starts in PowerShell, so pass the Git Bash executable rather than running PowerShell syntax.
+- Before every OTA publish or Play Store build, update the what's-new dialog copy in `lib/whats-new.ts`. See `notes/MAINTENANCE.md` and D-056.
 
 ## Commands
 
