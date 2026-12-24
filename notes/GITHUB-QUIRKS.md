@@ -107,6 +107,13 @@ Add an entry whenever a bug traces back to GitHub, in the same change as the fix
 - **Check:** `gh api apps/shikai-app --jq .permissions` shows no `checks` entry, while the same check-runs call succeeds with a user token.
 - **Handled:** Checks read-only added to the Shikai app on 2026-12-11 with a developer note for users, and the owner's installation accepted the same day. PR #129's Checks screen then loaded 4 of 4 on device, including check-run detail.
 
+## Secret gists stay off the App token until Gists is granted
+
+- **Symptom:** Your own Gists screen says "No public gists" (or "No gists") even though GitHub shows secret gists on the account.
+- **Cause:** `GET /gists` is permissionless for public gists and answers 200 with only the public ones when the token cannot see secret gists. The Shikai GitHub App had Gists set to No access, so a user-to-server token omitted every secret gist. Verified 2026-12-24 on the emulator: the same account's gist-scoped `gh` token listed a secret gist, and Shikai's `GET /gists` returned `[]`, then only a public gist after one was created. GitHub's Gists permission has no read-only level. A classic PAT without the `gist` scope behaves the same way ([gist API authz, 2015](https://bounty.github.com/2015/06/30/gist-api-authz.html)).
+- **Check:** compare `gh api /gists --jq '.[] | {id, public}'` with the Gists screen. A secret gist that appears in `gh` and is missing in Shikai is this limit. `gh api apps/shikai-app --jq .permissions.gists` should be `"write"`.
+- **Handled:** Gists write added to the Shikai app on 2026-12-25. Existing authorizations do not pick it up until the user signs in again. After a fresh sign-in on the emulator the same day, `GET /gists` returned a secret gist and the list showed it. Token sign-in asks for `gist`. Own-list empty copy no longer says "public". D-001.
+
 ## Custom licenses read as NOASSERTION, not missing
 
 - **Symptom:** a repo with a LICENSE file shows a "No license" warning badge in Shikai.

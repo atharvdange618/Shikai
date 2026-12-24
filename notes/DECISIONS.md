@@ -30,6 +30,7 @@ Entries D-001 to D-021 were backfilled on 2026-10-15 from commits, the changelog
 **Decision.** The app makes no write calls to GitHub, with one exception: marking notifications as read (`markNotificationAsRead`, `markAllNotificationsAsRead`). Swipe to mark read and tapping an alert use the same call, so they add no new kind of write.
 **Rejected.** Comments, reactions and review actions. Each one adds a new kind of risk and pulls the product toward a full client.
 **Consequences.** Tokens only need read scopes, plus `notifications`. Any feature idea that needs a write is out of scope unless this entry changes.
+**Update, December 25, 2026.** GitHub has no read-only Gists permission: the App setting and a fine-grained PAT only offer write, and a classic token needs the `gist` scope, which is also write. The Shikai App now requests Gists write so a signed-in user's own list can include secret gists. The app still never creates, edits, or deletes a gist. Token sign-in asks for `gist` for the same reason.
 **Open.** `DELETE /notifications/threads/{id}/subscription` (unsubscribe from a thread) is undecided. It's useful for triage, but it's a new kind of write. We lean toward stopping at mark as read.
 
 ## D-002: Sign in through a GitHub App, PKCE, a browser auth session and a token proxy

@@ -132,7 +132,7 @@ This guide describes the current source. See which changes are in each release i
 4. Your dashboard loads instantly
 5. Optionally, add a PAT in Profile > Settings > Account > Access token for notifications, your work, and issue search
 
-No browser handy, or GitHub's device verification getting in the way? Use **Sign in with a token** instead: paste a classic or fine-grained PAT with `repo` and `read:user` scopes to start a session directly.
+No browser handy, or GitHub's device verification getting in the way? Use **Sign in with a token** instead: paste a classic or fine-grained PAT with `repo`, `read:user` and `gist` scopes to start a session directly. The `gist` scope is what lets your own Gists list include secret gists.
 
 ---
 

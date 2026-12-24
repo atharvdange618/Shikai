@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- **Your Gists list** includes secret gists. The Shikai GitHub App now has the Gists permission, so `GET /gists` can return them. Sign out and sign in again to grant it; an existing session keeps the old token. Token sign-in asks for the `gist` scope. Your own empty list says "No gists" instead of "No public gists".
+
 ## v1.10.2 (December 16, 2026)
 
 **v1.10.2** (Android version code **15**) is available on [Google Play](https://play.google.com/store/apps/details?id=com.atharvdange618.Shikai).

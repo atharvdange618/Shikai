@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { ColorTokens } from "@/constants/theme";
-import { getEventDisplay, sortEventsNewestFirst } from "@/lib/github-utils";
+import { getEventDisplay, isSameGitHubLogin, sortEventsNewestFirst } from "@/lib/github-utils";
 import type { GitHubEvent } from "@/types/github.types";
 
 const colors = {
@@ -84,6 +84,15 @@ describe("getEventDisplay", () => {
     expect(
       getEventDisplay(event({ type: "GollumEvent", repo: { name: "a/b" }, payload: {} }), colors),
     ).toBeNull();
+  });
+});
+
+describe("isSameGitHubLogin", () => {
+  it("matches GitHub logins without regard to case", () => {
+    expect(isSameGitHubLogin("AtharvDange618", "atharvdange618")).toBe(true);
+    expect(isSameGitHubLogin("alice", "bob")).toBe(false);
+    expect(isSameGitHubLogin(undefined, "alice")).toBe(false);
+    expect(isSameGitHubLogin("alice", "")).toBe(false);
   });
 });
 
