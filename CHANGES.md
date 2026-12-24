@@ -1,11 +1,5 @@
 # Changelog
 
-## Unreleased
-
-### Fixes
-
-- **Your Gists list** includes secret gists. The Shikai GitHub App now has the Gists permission, so `GET /gists` can return them. Sign out and sign in again to grant it; an existing session keeps the old token. Token sign-in asks for the `gist` scope. Your own empty list says "No gists" instead of "No public gists".
-
 ## v1.10.2 (December 16, 2026)
 
 **v1.10.2** (Android version code **15**) is available on [Google Play](https://play.google.com/store/apps/details?id=com.atharvdange618.Shikai).
@@ -15,6 +9,14 @@
 - **Santa hat icon** for Christmas. The normal icon returns in a later release.
 - **What's new dialog** shows what changed once after you update, with larger releases getting their own entry in the app. Settings, Data and About, can reopen the latest one.
 - **Christmas snowfall** falls over the Overview screen until December 31, piles up along the top edge of the tab bar, then clears and starts collecting again. Your profile picture wears a Santa hat on Overview, Profile, and Settings. Snow is red in the light theme so it stays visible against a light background. Turn snowfall off under Settings, Appearance, Festive snowfall.
+
+## v1.10.2 OTA update 1 (December 25, 2026)
+
+Android update for runtime `1.10.2` on the `production` channel. Update group `f6eb4f73-b06f-431b-9848-86a79d2fec12`. [Update source](https://github.com/atharvdange618/Shikai/commit/210791fbc34fa11d2bbb19699a7e8fb038d07042)
+
+### Fixes
+
+- **Your Gists list** includes secret gists. The Shikai GitHub App now has the Gists permission, so `GET /gists` can return them. Sign out and sign in again to grant it; an existing session keeps the old token. Token sign-in asks for the `gist` scope. Your own empty list says "No gists" instead of "No public gists".
 
 ## v1.10.1 (December 14, 2026)
 
