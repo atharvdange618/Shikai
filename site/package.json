@@ -17,7 +17,7 @@
     "@tanstack/markdown": "^1.2.2",
     "@types/react": "~19.3.3",
     "@types/react-dom": "^19.2.0",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vite": "^8.4.3"
   }
 }
