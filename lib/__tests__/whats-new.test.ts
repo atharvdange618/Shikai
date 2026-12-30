@@ -17,6 +17,11 @@ describe("whatsNewFor", () => {
     expect(whatsNewFor("1.10.1", null)).toBeNull();
     expect(whatsNewFor("9.9.9", "some-update-id")).toBeNull();
   });
+
+  it("keeps an OTA copy without an update id from replacing the Play entry", () => {
+    expect(whatsNewFor("1.10.2", null)?.title).toBe("What's new in Shikai 1.10.2");
+    expect(whatsNewFor("1.10.2", "some-update-id")?.title).toBe("What's new in Shikai 1.10.2");
+  });
 });
 
 describe("whatsNewKey", () => {

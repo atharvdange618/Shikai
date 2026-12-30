@@ -20,6 +20,14 @@ export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
       "• Snowfall from the recent update runs until December 31. It piles up on the tab bar, then clears and starts again. Turn it off in Settings, Appearance.",
     ],
   },
+  {
+    version: "1.10.2",
+    title: "What's new in this update",
+    lines: [
+      "• Lists, cards, and repo screens share the same spacing, type, and icon sizes.",
+      "• Light theme cards sit on a white surface, and Search uses the same search field as the rest of the app.",
+    ],
+  },
 ];
 
 export function whatsNewKey(entry: WhatsNewEntry): string {
@@ -27,13 +35,17 @@ export function whatsNewKey(entry: WhatsNewEntry): string {
 }
 
 export function whatsNewFor(version: string, updateId: string | null): WhatsNewEntry | null {
-  return (
-    WHATS_NEW_ENTRIES.find(
-      (entry) =>
-        entry.version === version ||
-        (entry.otaGroupId !== undefined && entry.otaGroupId === updateId),
-    ) ?? null
-  );
+  const forVersion = WHATS_NEW_ENTRIES.filter((entry) => entry.version === version);
+
+  if (updateId !== null) {
+    const exact = forVersion.find((entry) => entry.otaGroupId === updateId);
+    if (exact) return exact;
+  }
+
+  const carried = forVersion.find((entry) => entry.otaGroupId !== undefined);
+  if (carried) return carried;
+
+  return forVersion.find((entry) => entry.otaGroupId === undefined) ?? null;
 }
 
 export type WhatsNewDecision = "show" | "seed" | "none";
