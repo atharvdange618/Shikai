@@ -232,11 +232,11 @@ const s = StyleSheet.create({
   labelPill: {
     borderRadius: Radius.full,
     paddingHorizontal: Spacing.sm + 2,
-    paddingVertical: 3,
+    paddingVertical: Spacing.xs,
   },
   labelText: {
     fontFamily: FontFamily.medium,
-    fontSize: 11,
+    fontSize: FontSize.caption,
   },
 
   authorBar: {

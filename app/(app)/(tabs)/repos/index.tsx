@@ -38,12 +38,12 @@ import { FlashList, type FlashListRef } from "@shopify/flash-list";
 const keyExtractor = (item: GitHubRepo) => String(item.id);
 
 const overrideItemLayout = (layout: { span?: number; size?: number }, item: GitHubRepo) => {
-  let size = 96;
+  let size = 104;
   if (item.description) {
-    size += 36;
+    size += 40;
   }
   if (item.topics && item.topics.length > 0) {
-    size += 34;
+    size += 32;
   }
   layout.size = size;
 };
@@ -51,7 +51,7 @@ const overrideItemLayout = (layout: { span?: number; size?: number }, item: GitH
 const getItemType = (item: GitHubRepo) => (item.topics.length > 0 ? 2 : item.description ? 1 : 0);
 
 export default function ReposScreen() {
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
   const router = useRouter();
   const queryClient = useQueryClient();
   const flashListRef = useRef<FlashListRef<GitHubRepo>>(null);
@@ -115,14 +115,13 @@ export default function ReposScreen() {
         repo={item}
         sort={sort}
         colors={colors}
-        isDark={isDark}
         showOwner={false}
         onPress={handleRepoPress}
         onPressIn={handleRepoPressIn}
         onTopicPress={handleTopicPress}
       />
     ),
-    [handleRepoPress, handleRepoPressIn, handleTopicPress, sort, isDark, colors],
+    [handleRepoPress, handleRepoPressIn, handleTopicPress, sort, colors],
   );
 
   const onViewableItemsChanged = useMemo(

@@ -73,13 +73,13 @@ export function RecentRepos({ repos, isLoading, onSeeAll }: RecentReposProps) {
               <View style={s.stats}>
                 {repo.stargazers_count > 0 && (
                   <View style={s.stat}>
-                    <Octicons name="star" size={11} color={colors.star} />
+                    <Octicons name="star" size={12} color={colors.star} />
                     <Text style={s.statText}>{formatCount(repo.stargazers_count)}</Text>
                   </View>
                 )}
                 {repo.forks_count > 0 && (
                   <View style={s.stat}>
-                    <Octicons name="repo-forked" size={11} color={colors.textMuted} />
+                    <Octicons name="repo-forked" size={12} color={colors.textMuted} />
                     <Text style={s.statText}>{formatCount(repo.forks_count)}</Text>
                   </View>
                 )}
@@ -134,7 +134,7 @@ function buildStyles(colors: ColorTokens) {
 
     info: {
       flex: 1,
-      gap: 2,
+      gap: 4,
     },
 
     name: {

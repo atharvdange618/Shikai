@@ -157,7 +157,7 @@ function ReleaseDetailScreenContent() {
             })
           }
         >
-          <Octicons name="git-compare" size={14} color={colors.accent} />
+          <Octicons name="git-compare" size={16} color={colors.accent} />
           <Text style={[s.compareText, { color: colors.accent }]}>Compare to {prevTag}</Text>
         </Pressable>
       )}
@@ -258,8 +258,8 @@ function AssetRow({
       ]}
       onPress={onPress}
     >
-      <Octicons name={icon} size={14} color={colors.textMuted} />
-      <View style={{ flex: 1, gap: 2 }}>
+      <Octicons name={icon} size={16} color={colors.textMuted} />
+      <View style={{ flex: 1, gap: Spacing.xs }}>
         <Text style={[s.assetName, { color: colors.textPrimary }]} numberOfLines={1}>
           {name}
         </Text>
@@ -489,12 +489,12 @@ const s = StyleSheet.create({
   },
   badge: {
     borderRadius: Radius.full,
-    paddingHorizontal: Spacing.xs + 2,
-    paddingVertical: 2,
+    paddingHorizontal: Spacing.sm,
+    paddingVertical: Spacing.xs,
   },
   badgeText: {
     fontFamily: FontFamily.medium,
-    fontSize: 10,
+    fontSize: FontSize.caption,
   },
   compareLink: {
     flexDirection: "row",
@@ -540,7 +540,7 @@ const s = StyleSheet.create({
   },
   assetMeta: {
     fontFamily: FontFamily.regular,
-    fontSize: 11,
+    fontSize: FontSize.caption,
   },
   menuBackdrop: {
     flex: 1,

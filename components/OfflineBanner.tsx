@@ -1,5 +1,5 @@
 import { Octicons } from "@expo/vector-icons";
-import { TextStyles, useTheme } from "@/constants/theme";
+import { Spacing, TextStyles, useTheme } from "@/constants/theme";
 import NetInfo from "@react-native-community/netinfo";
 import { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
@@ -28,7 +28,7 @@ export function OfflineBanner() {
       style={[styles.banner, { backgroundColor: colors.accent, paddingTop: insets.top + 6 }]}
     >
       <View style={styles.content}>
-        <Octicons name="cloud-offline" size={14} color={colors.textOnAccent} />
+        <Octicons name="cloud-offline" size={16} color={colors.textOnAccent} />
         <Text style={[TextStyles.caption, { color: colors.textOnAccent }]}>
           {"You're offline - showing cached data"}
         </Text>
@@ -47,6 +47,6 @@ const styles = StyleSheet.create({
   content: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: Spacing.sm,
   },
 });

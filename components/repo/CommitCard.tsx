@@ -4,7 +4,6 @@ import {
   FontFamily,
   FontSize,
   Radius,
-  Shadows,
   Spacing,
   useTheme,
 } from "@/constants/theme";
@@ -27,8 +26,7 @@ export const CommitCard = memo(function CommitCard({
   prNumber?: string;
 }) {
   const router = useRouter();
-  const { colors, isDark } = useTheme();
-  const shadows = useMemo(() => (isDark ? {} : Shadows.light.sm), [isDark]);
+  const { colors } = useTheme();
   const s = useMemo(() => buildStyles(colors), [colors]);
   const [copied, setCopied] = useState(false);
 
@@ -58,7 +56,7 @@ export const CommitCard = memo(function CommitCard({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`${subject}, ${authorName}, ${timestamp}`}
-      style={({ pressed }) => [s.item, shadows, pressed && s.itemPressed]}
+      style={({ pressed }) => [s.item, pressed && s.itemPressed]}
       onPress={handlePress}
     >
       <View style={s.avatarWrap}>
@@ -121,7 +119,7 @@ function buildStyles(colors: ColorTokens) {
 
     avatarWrap: {
       flexShrink: 0,
-      marginTop: 1,
+      marginTop: Spacing.xs,
     },
 
     avatar: {
@@ -171,7 +169,7 @@ function buildStyles(colors: ColorTokens) {
       paddingHorizontal: Spacing.sm,
       paddingVertical: 4,
       flexShrink: 0,
-      marginTop: 1,
+      marginTop: Spacing.xs,
     },
 
     shaBadgePressed: {

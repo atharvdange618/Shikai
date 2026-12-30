@@ -27,7 +27,7 @@ export function DiffCommitList({
         </Text>
         <Octicons
           name={expanded ? "chevron-up" : "chevron-down"}
-          size={14}
+          size={16}
           color={colors.textMuted}
         />
       </Pressable>
@@ -71,8 +71,8 @@ function CommitRow({
         })
       }
     >
-      <Octicons name="git-commit" size={14} color={colors.textMuted} />
-      <View style={{ flex: 1, gap: 2 }}>
+      <Octicons name="git-commit" size={16} color={colors.textMuted} />
+      <View style={{ flex: 1, gap: Spacing.xs }}>
         <Text style={[s.rowText, { color: colors.textPrimary }]} numberOfLines={1}>
           {commit.commit.message.split("\n")[0]}
         </Text>
@@ -132,18 +132,18 @@ function buildStyles(colors: ColorTokens) {
     },
     commitMeta: {
       fontFamily: FontFamily.regular,
-      fontSize: 11,
+      fontSize: FontSize.caption,
       color: colors.textMuted,
     },
     shaBadge: {
       paddingHorizontal: Spacing.sm,
-      paddingVertical: 3,
+      paddingVertical: Spacing.xs,
       borderRadius: Radius.sm,
       backgroundColor: colors.surfaceSecondary,
     },
     shaText: {
       fontFamily: FontFamily.mono,
-      fontSize: 11,
+      fontSize: FontSize.caption,
       color: colors.textSecondary,
     },
   });

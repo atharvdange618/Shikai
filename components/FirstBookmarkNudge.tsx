@@ -29,7 +29,7 @@ export const FirstBookmarkNudge = memo(function FirstBookmarkNudge({
   return (
     <View style={s.container}>
       <View style={s.content}>
-        <Octicons name="bookmark" size={14} color={colors.accent} />
+        <Octicons name="bookmark" size={16} color={colors.accent} />
         <Text style={s.text}>Nice! Check your saved repos anytime from the Profile tab.</Text>
       </View>
       <Pressable onPress={onDismiss} hitSlop={8}>

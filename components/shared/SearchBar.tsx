@@ -1,11 +1,20 @@
 import { Octicons } from "@expo/vector-icons";
-import { useMemo } from "react";
-import { Pressable, StyleSheet, TextInput, TextInputProps, View } from "react-native";
+import { useMemo, type Ref } from "react";
+import {
+  Pressable,
+  StyleSheet,
+  TextInput,
+  TextInputProps,
+  View,
+  type TextInputInstance,
+} from "react-native";
 
 import {
   type ColorTokens,
+  Control,
   FontFamily,
   FontSize,
+  IconSize,
   Radius,
   Spacing,
   useTheme,
@@ -16,6 +25,7 @@ interface SearchBarProps {
   onChangeText: (text: string) => void;
   placeholder?: string;
   textInputProps?: Partial<TextInputProps>;
+  ref?: Ref<TextInputInstance>;
 }
 
 export function SearchBar({
@@ -23,15 +33,17 @@ export function SearchBar({
   onChangeText,
   placeholder = "Search…",
   textInputProps,
+  ref,
 }: SearchBarProps) {
   const { colors } = useTheme();
   const s = useMemo(() => buildStyles(colors), [colors]);
 
   return (
     <View style={s.container}>
-      <Octicons name="search" size={15} color={colors.textMuted} style={s.icon} />
+      <Octicons name="search" size={IconSize.sm} color={colors.textMuted} style={s.icon} />
 
       <TextInput
+        ref={ref}
         style={s.input}
         value={value}
         onChangeText={onChangeText}
@@ -53,7 +65,7 @@ export function SearchBar({
           accessibilityLabel="Clear search"
           accessibilityRole="button"
         >
-          <Octicons name="x-circle-fill" size={15} color={colors.textMuted} />
+          <Octicons name="x-circle-fill" size={IconSize.sm} color={colors.textMuted} />
         </Pressable>
       )}
     </View>
@@ -70,7 +82,7 @@ function buildStyles(colors: ColorTokens) {
       borderWidth: 1,
       borderColor: colors.border,
       paddingHorizontal: Spacing.md,
-      height: 44,
+      height: Control.height,
     },
 
     icon: {
@@ -88,8 +100,8 @@ function buildStyles(colors: ColorTokens) {
     clearButton: {
       padding: Spacing.xs,
       marginLeft: Spacing.xs,
-      minWidth: 40,
-      minHeight: 40,
+      minWidth: Control.hit,
+      minHeight: Control.hit,
       alignItems: "center",
       justifyContent: "center",
     },

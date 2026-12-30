@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
-import { FontFamily, Spacing, useTheme, type ColorTokens } from "@/constants/theme";
+import { FontFamily, Radius, Spacing, useTheme, type ColorTokens } from "@/constants/theme";
 import { renderSyntaxNodes } from "@/components/file/renderSyntaxNodes";
 import { highlightDiff, type DiffLine } from "@/lib/highlight";
 
@@ -50,7 +50,7 @@ function buildStyles(colors: ColorTokens) {
   return StyleSheet.create({
     container: {
       paddingVertical: Spacing.xs,
-      borderRadius: 6,
+      borderRadius: Radius.sm,
       overflow: "hidden",
       backgroundColor: colors.background,
     },

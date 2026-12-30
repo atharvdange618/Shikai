@@ -38,7 +38,7 @@ export default function UserReposScreen() {
   const navigation = useNavigation();
   const router = useRouter();
   const queryClient = useQueryClient();
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
 
   const [refreshing, setRefreshing] = useState(false);
 
@@ -86,14 +86,13 @@ export default function UserReposScreen() {
       <RepoCard
         repo={item}
         colors={colors}
-        isDark={isDark}
         showOwner={false}
         onPress={handleRepoPress}
         onPressIn={handleRepoPressIn}
         onTopicPress={handleTopicPress}
       />
     ),
-    [colors, isDark, handleRepoPress, handleRepoPressIn, handleTopicPress],
+    [colors, handleRepoPress, handleRepoPressIn, handleTopicPress],
   );
 
   const s = useMemo(() => buildStyles(colors), [colors]);

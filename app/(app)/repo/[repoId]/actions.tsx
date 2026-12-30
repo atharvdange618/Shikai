@@ -194,7 +194,7 @@ function buildStyles(colors: ColorTokens) {
       opacity: 0.6,
     },
     itemIcon: {
-      marginTop: 2,
+      marginTop: Spacing.xs,
       flexShrink: 0,
     },
     itemBody: {
@@ -216,13 +216,13 @@ function buildStyles(colors: ColorTokens) {
     branchPill: {
       backgroundColor: colors.accentSubtle,
       borderRadius: Radius.full,
-      paddingHorizontal: Spacing.xs + 2,
-      paddingVertical: 2,
+      paddingHorizontal: Spacing.sm,
+      paddingVertical: Spacing.xs,
       maxWidth: 180,
     },
     branchText: {
       fontFamily: FontFamily.mono,
-      fontSize: 10,
+      fontSize: FontSize.caption,
       color: colors.accent,
     },
     itemMetaText: {

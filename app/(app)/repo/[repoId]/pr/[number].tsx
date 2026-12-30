@@ -237,7 +237,7 @@ function Overview() {
                   style={{
                     borderRadius: Radius.full,
                     paddingHorizontal: Spacing.sm + 2,
-                    paddingVertical: 3,
+                    paddingVertical: Spacing.xs,
                     backgroundColor: `#${label.color}20`,
                   }}
                 >

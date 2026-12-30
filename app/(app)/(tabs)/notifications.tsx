@@ -87,7 +87,7 @@ function NotificationItem({
         >
           <Octicons
             name={typeIcon}
-            size={14}
+            size={16}
             color={isAttention ? colors.accent : colors.textMuted}
           />
         </View>
@@ -132,7 +132,7 @@ function NotificationItem({
             onMarkRead();
           }}
         >
-          <Octicons name="check" size={18} color="#fff" />
+          <Octicons name="check" size={20} color="#fff" />
           <Text style={s.markReadActionText}>Read</Text>
         </Pressable>
       )}
@@ -210,13 +210,13 @@ function itemStyles(colors: ColorTokens) {
       width: 8,
       height: 8,
       borderRadius: 4,
-      marginTop: 6,
+      marginTop: Spacing.sm,
     },
     markReadAction: {
       width: 76,
       alignItems: "center",
       justifyContent: "center",
-      gap: 2,
+      gap: Spacing.xs,
     },
     markReadActionText: {
       fontFamily: FontFamily.medium,
@@ -514,7 +514,7 @@ function buildStyles(colors: ColorTokens, isDark: boolean) {
       fontFamily: FontFamily.regular,
       fontSize: FontSize.caption,
       color: colors.textMuted,
-      marginTop: 2,
+      marginTop: Spacing.xs,
     },
     markAllBtn: {
       paddingHorizontal: Spacing.md,
@@ -554,12 +554,12 @@ function buildStyles(colors: ColorTokens, isDark: boolean) {
       color: isDark ? colors.background : "#fff",
     },
     filterBadge: {
-      minWidth: 18,
-      height: 18,
-      borderRadius: 9,
+      minWidth: 16,
+      height: 16,
+      borderRadius: 8,
       alignItems: "center",
       justifyContent: "center",
-      paddingHorizontal: 5,
+      paddingHorizontal: 4,
       backgroundColor: colors.surfaceInset,
     },
     filterBadgeActive: {
@@ -567,7 +567,7 @@ function buildStyles(colors: ColorTokens, isDark: boolean) {
     },
     filterBadgeText: {
       fontFamily: FontFamily.semiBold,
-      fontSize: 10,
+      fontSize: FontSize.caption,
       color: colors.textPrimary,
     },
     filterBadgeTextActive: {

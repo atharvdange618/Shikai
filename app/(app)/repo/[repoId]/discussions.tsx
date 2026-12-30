@@ -223,7 +223,7 @@ function buildStyles(colors: ColorTokens) {
       opacity: 0.6,
     },
     itemIcon: {
-      marginTop: 2,
+      marginTop: Spacing.xs,
       flexShrink: 0,
     },
     itemBody: {
@@ -245,33 +245,33 @@ function buildStyles(colors: ColorTokens) {
     categoryPill: {
       backgroundColor: colors.surfaceSecondary,
       borderRadius: Radius.full,
-      paddingHorizontal: Spacing.xs + 2,
-      paddingVertical: 2,
+      paddingHorizontal: Spacing.sm,
+      paddingVertical: Spacing.xs,
     },
     categoryText: {
       fontFamily: FontFamily.medium,
-      fontSize: 10,
+      fontSize: FontSize.caption,
       color: colors.textSecondary,
     },
     answeredPill: {
       flexDirection: "row",
       alignItems: "center",
-      gap: 3,
+      gap: Spacing.xs,
       backgroundColor: `${colors.success}20`,
       borderRadius: Radius.full,
-      paddingHorizontal: Spacing.xs + 2,
-      paddingVertical: 2,
+      paddingHorizontal: Spacing.sm,
+      paddingVertical: Spacing.xs,
     },
     answeredText: {
       fontFamily: FontFamily.medium,
-      fontSize: 10,
+      fontSize: FontSize.caption,
       color: colors.success,
     },
     itemMeta: {
       flexDirection: "row",
       alignItems: "center",
       gap: Spacing.xs,
-      marginTop: 2,
+      marginTop: Spacing.xs,
     },
     authorAvatar: {
       width: AvatarSize.xs - 4,
@@ -287,9 +287,9 @@ function buildStyles(colors: ColorTokens) {
     commentsRow: {
       flexDirection: "row",
       alignItems: "center",
-      gap: 3,
+      gap: Spacing.xs,
       flexShrink: 0,
-      marginTop: 2,
+      marginTop: Spacing.xs,
     },
     commentsText: {
       fontFamily: FontFamily.regular,

@@ -326,11 +326,13 @@ function LabelPill({ label }: { label: GitHubLabel }) {
         borderColor: `#${label.color}50`,
         borderRadius: Radius.full,
         borderWidth: 1,
-        paddingHorizontal: Spacing.xs + 2,
-        paddingVertical: 2,
+        paddingHorizontal: Spacing.sm,
+        paddingVertical: Spacing.xs,
       }}
     >
-      <Text style={{ fontFamily: FontFamily.medium, fontSize: 10, color: text }}>{label.name}</Text>
+      <Text style={{ fontFamily: FontFamily.medium, fontSize: FontSize.caption, color: text }}>
+        {label.name}
+      </Text>
     </View>
   );
 }
@@ -401,7 +403,7 @@ function buildStyles(colors: ColorTokens) {
       opacity: 0.6,
     },
     itemIcon: {
-      marginTop: 2,
+      marginTop: Spacing.xs,
       flexShrink: 0,
     },
     itemBody: {
@@ -425,13 +427,13 @@ function buildStyles(colors: ColorTokens) {
       borderRadius: Radius.sm,
       borderWidth: 1,
       borderColor: colors.border,
-      paddingHorizontal: Spacing.xs + 2,
-      paddingVertical: 2,
-      marginTop: 1,
+      paddingHorizontal: Spacing.sm,
+      paddingVertical: Spacing.xs,
+      marginTop: Spacing.xs,
     },
     draftText: {
       fontFamily: FontFamily.medium,
-      fontSize: 10,
+      fontSize: FontSize.caption,
       color: colors.textMuted,
     },
     branchRow: {
@@ -449,7 +451,7 @@ function buildStyles(colors: ColorTokens) {
       color: colors.textMuted,
     },
     labelsScroll: {
-      marginTop: 2,
+      marginTop: Spacing.xs,
     },
     labelsContent: {
       gap: Spacing.xs,
@@ -458,7 +460,7 @@ function buildStyles(colors: ColorTokens) {
       flexDirection: "row",
       alignItems: "center",
       gap: Spacing.xs,
-      marginTop: 2,
+      marginTop: Spacing.xs,
     },
     authorAvatar: {
       width: AvatarSize.xs - 4,
@@ -474,9 +476,9 @@ function buildStyles(colors: ColorTokens) {
     commentsRow: {
       flexDirection: "row",
       alignItems: "center",
-      gap: 3,
+      gap: Spacing.xs,
       flexShrink: 0,
-      marginTop: 2,
+      marginTop: Spacing.xs,
     },
     commentsText: {
       fontFamily: FontFamily.regular,

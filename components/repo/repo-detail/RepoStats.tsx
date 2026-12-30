@@ -121,7 +121,7 @@ function StatItem({
   return (
     <Pressable
       style={({ pressed }) => [
-        { flex: 1, alignItems: "center", gap: 3 },
+        { flex: 1, alignItems: "center", gap: Spacing.xs },
         pressed && onPress && { opacity: 0.6 },
       ]}
       onPress={onPress}
@@ -130,7 +130,7 @@ function StatItem({
       accessibilityRole={onPress ? "button" : undefined}
       accessibilityLabel={`${formatCount(value)} ${label}`}
     >
-      <Octicons name={icon} size={14} color={iconColor ?? colors.textSecondary} />
+      <Octicons name={icon} size={16} color={iconColor ?? colors.textSecondary} />
       <Text
         style={{
           fontFamily: FontFamily.semiBold,

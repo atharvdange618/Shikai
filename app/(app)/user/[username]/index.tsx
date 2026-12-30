@@ -15,7 +15,6 @@ import {
   IconSize,
   Layout,
   Radius,
-  Shadows,
   Spacing,
   useTheme,
   type ColorTokens,
@@ -60,8 +59,7 @@ function buildLinks(user: GitHubUser | undefined): ProfileLink[] {
 
 export default function UserProfileScreen() {
   const { username } = useLocalSearchParams<{ username: string }>();
-  const { colors, isDark } = useTheme();
-  const shadows = useMemo(() => (isDark ? {} : Shadows.light.sm), [isDark]);
+  const { colors } = useTheme();
   const navigation = useNavigation();
   const router = useRouter();
 
@@ -97,7 +95,7 @@ export default function UserProfileScreen() {
     [router, username],
   );
 
-  const s = useMemo(() => buildStyles(colors, shadows), [colors, shadows]);
+  const s = useMemo(() => buildStyles(colors), [colors]);
 
   if (isError && !user) {
     return (
@@ -150,7 +148,7 @@ export default function UserProfileScreen() {
           >
             <Octicons name="code" size={IconSize.md} color={colors.textSecondary} />
             <Text style={s.rowLabel}>Gists</Text>
-            <Octicons name="chevron-right" size={13} color={colors.textMuted} />
+            <Octicons name="chevron-right" size={16} color={colors.textMuted} />
           </Pressable>
 
           <Pressable
@@ -159,7 +157,7 @@ export default function UserProfileScreen() {
           >
             <Octicons name="mark-github" size={IconSize.md} color={colors.textSecondary} />
             <Text style={s.rowLabel}>View on GitHub</Text>
-            <Octicons name="link-external" size={13} color={colors.textMuted} />
+            <Octicons name="link-external" size={16} color={colors.textMuted} />
           </Pressable>
         </View>
       )}
@@ -177,7 +175,7 @@ export default function UserProfileScreen() {
   );
 }
 
-function buildStyles(colors: ColorTokens, shadows: object) {
+function buildStyles(colors: ColorTokens) {
   return StyleSheet.create({
     loadingContainer: {
       flex: 1,
@@ -233,7 +231,6 @@ function buildStyles(colors: ColorTokens, shadows: object) {
       borderWidth: 1,
       borderColor: colors.border,
       overflow: "hidden",
-      ...shadows,
     },
 
     row: {

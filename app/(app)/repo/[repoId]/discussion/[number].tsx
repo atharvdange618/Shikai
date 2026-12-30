@@ -114,7 +114,7 @@ function DiscussionDetailScreenContent() {
         </View>
         {discussion.isAnswered && (
           <View style={[s.answeredPill, { backgroundColor: `${colors.success}20` }]}>
-            <Octicons name="check" size={11} color={colors.success} />
+            <Octicons name="check" size={12} color={colors.success} />
             <Text style={[s.answeredText, { color: colors.success }]}>Answered</Text>
           </View>
         )}
@@ -296,11 +296,11 @@ const s = StyleSheet.create({
   categoryPill: {
     borderRadius: Radius.full,
     paddingHorizontal: Spacing.sm + 2,
-    paddingVertical: 3,
+    paddingVertical: Spacing.xs,
   },
   categoryText: {
     fontFamily: FontFamily.medium,
-    fontSize: 11,
+    fontSize: FontSize.caption,
   },
   answeredPill: {
     flexDirection: "row",
@@ -308,11 +308,11 @@ const s = StyleSheet.create({
     gap: 4,
     borderRadius: Radius.full,
     paddingHorizontal: Spacing.sm + 2,
-    paddingVertical: 3,
+    paddingVertical: Spacing.xs,
   },
   answeredText: {
     fontFamily: FontFamily.medium,
-    fontSize: 11,
+    fontSize: FontSize.caption,
   },
 
   authorBar: {
@@ -392,14 +392,14 @@ const s = StyleSheet.create({
   answerBadge: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 3,
+    gap: Spacing.xs,
     borderRadius: Radius.full,
-    paddingHorizontal: Spacing.xs + 2,
-    paddingVertical: 2,
+    paddingHorizontal: Spacing.sm,
+    paddingVertical: Spacing.xs,
     marginLeft: "auto",
   },
   answerBadgeText: {
     fontFamily: FontFamily.medium,
-    fontSize: 10,
+    fontSize: FontSize.caption,
   },
 });

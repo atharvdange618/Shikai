@@ -238,7 +238,7 @@ function ContributionGraphSkeleton({ colors }: { colors: ColorTokens }) {
       <View
         style={{
           height: SVG_HEIGHT,
-          borderRadius: 6,
+          borderRadius: Radius.sm,
           backgroundColor: colors.surfaceSecondary,
         }}
       />
@@ -260,13 +260,13 @@ function buildStyles(colors: ColorTokens) {
 
     headerRight: {
       alignItems: "flex-end",
-      gap: 2,
+      gap: Spacing.xs,
     },
 
     sectionTitle: {
       fontFamily: FontFamily.semiBold,
-      fontSize: FontSize.title,
-      color: colors.textPrimary,
+      fontSize: FontSize.label,
+      color: colors.textSecondary,
     },
 
     totalCount: {

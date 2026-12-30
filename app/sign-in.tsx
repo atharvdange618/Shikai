@@ -20,7 +20,6 @@ import {
   FontSize,
   IconSize,
   Radius,
-  Shadows,
   Spacing,
   useTheme,
   type ColorTokens,
@@ -178,7 +177,6 @@ async function completeSignIn(
 
 export default function SignInScreen() {
   const { colors, isDark } = useTheme();
-  const shadows = useMemo(() => (isDark ? {} : Shadows.light.md), [isDark]);
   const insets = useSafeAreaInsets();
 
   const setToken = useAuthStore((s) => s.setToken);
@@ -430,8 +428,8 @@ export default function SignInScreen() {
   }, [tokenInput, finalizeSession]);
 
   const s = useMemo(
-    () => buildStyles(colors, isDark, shadows, insets.top, insets.bottom),
-    [colors, isDark, shadows, insets.top, insets.bottom],
+    () => buildStyles(colors, isDark, insets.top, insets.bottom),
+    [colors, isDark, insets.top, insets.bottom],
   );
 
   return (
@@ -573,7 +571,7 @@ export default function SignInScreen() {
                   <>
                     <Octicons
                       name="mark-github"
-                      size={18}
+                      size={20}
                       color={colors.textOnAccent}
                       style={s.buttonIcon}
                     />
@@ -604,13 +602,7 @@ export default function SignInScreen() {
   );
 }
 
-function buildStyles(
-  colors: ColorTokens,
-  isDark: boolean,
-  shadows: object,
-  topInset: number,
-  bottomInset: number,
-) {
+function buildStyles(colors: ColorTokens, isDark: boolean, topInset: number, bottomInset: number) {
   return StyleSheet.create({
     container: {
       flex: 1,
@@ -643,7 +635,6 @@ function buildStyles(
       borderWidth: 1,
       borderColor: colors.border,
       overflow: "hidden",
-      ...shadows,
     },
 
     logoImage: {
@@ -759,7 +750,7 @@ function buildStyles(
     },
 
     buttonIcon: {
-      marginTop: 1,
+      marginTop: Spacing.xs,
     },
 
     buttonText: {

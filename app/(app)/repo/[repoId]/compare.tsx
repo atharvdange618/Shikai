@@ -161,7 +161,7 @@ const s = StyleSheet.create({
   },
   diffStat: {
     fontFamily: FontFamily.mono,
-    fontSize: 11,
+    fontSize: FontSize.caption,
   },
   bodySection: {
     borderWidth: StyleSheet.hairlineWidth,

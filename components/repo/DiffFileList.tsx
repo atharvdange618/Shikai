@@ -68,7 +68,7 @@ export function DiffFileList({
           <DiffStat additions={totalAdditions} deletions={totalDeletions} />
           <Octicons
             name={sectionExpanded ? "chevron-up" : "chevron-down"}
-            size={14}
+            size={16}
             color={colors.textMuted}
           />
         </View>
@@ -86,12 +86,12 @@ export function DiffFileList({
               accessibilityRole="button"
               accessibilityLabel={`${file.filename}, ${file.additions} additions, ${file.deletions} deletions`}
             >
-              <Octicons name={display.icon} size={14} color={display.color} />
+              <Octicons name={display.icon} size={16} color={display.color} />
               <Text style={[s.rowText, { color: colors.textPrimary }]} numberOfLines={1}>
                 {file.filename}
               </Text>
               <DiffStat additions={file.additions} deletions={file.deletions} />
-              <Octicons name="chevron-right" size={14} color={colors.textMuted} />
+              <Octicons name="chevron-right" size={16} color={colors.textMuted} />
             </Pressable>
           );
         })}

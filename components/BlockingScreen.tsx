@@ -1,5 +1,5 @@
 import { useAlert } from "@/components/shared/Alert";
-import { Spacing, TextStyles, useTheme } from "@/constants/theme";
+import { Radius, Spacing, TextStyles, useTheme } from "@/constants/theme";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { ActivityIndicator, BackHandler, Pressable, StyleSheet, Text, View } from "react-native";
@@ -118,16 +118,16 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   content: {
-    paddingHorizontal: 32,
+    paddingHorizontal: Spacing.xxl,
     alignItems: "center",
   },
   reasons: {
     gap: 4,
   },
   overrideButton: {
-    paddingVertical: 14,
-    paddingHorizontal: 24,
-    borderRadius: 12,
+    paddingVertical: Spacing.lg,
+    paddingHorizontal: Spacing.xl,
+    borderRadius: Radius.md,
     borderWidth: 1,
     width: "100%",
     alignItems: "center",

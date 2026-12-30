@@ -1,7 +1,7 @@
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { PRHeader } from "@/components/repo/PRHeader";
 import { PRGitHubLink, PRList, PRPageState, prStyles as s } from "@/components/repo/PRList";
-import { FontFamily, Layout, Radius, Spacing, useTheme } from "@/constants/theme";
+import { FontFamily, FontSize, Layout, Radius, Spacing, useTheme } from "@/constants/theme";
 import {
   useChecks,
   usePullRequestDetail,
@@ -92,7 +92,7 @@ function Checks() {
               >
                 <Octicons
                   name={open ? "chevron-down" : "chevron-right"}
-                  size={14}
+                  size={16}
                   color={colors.textMuted}
                 />
                 <Text
@@ -157,7 +157,7 @@ function Checks() {
                 name={display.icon}
                 size={16}
                 color={display.color}
-                style={{ marginTop: 2 }}
+                style={{ marginTop: Spacing.xs }}
               />
               <View style={{ flex: 1, gap: Spacing.xs }}>
                 <Text style={[s.text, { color: colors.textPrimary }]}>{check.name}</Text>
@@ -177,8 +177,8 @@ function Checks() {
                       style={{
                         backgroundColor: colors.accentSubtle,
                         borderRadius: Radius.full,
-                        paddingHorizontal: Spacing.xs + 2,
-                        paddingVertical: 2,
+                        paddingHorizontal: Spacing.sm,
+                        paddingVertical: Spacing.xs,
                         maxWidth: 180,
                       }}
                     >
@@ -186,7 +186,7 @@ function Checks() {
                         numberOfLines={1}
                         style={{
                           fontFamily: FontFamily.mono,
-                          fontSize: 10,
+                          fontSize: FontSize.caption,
                           color: colors.accent,
                         }}
                       >

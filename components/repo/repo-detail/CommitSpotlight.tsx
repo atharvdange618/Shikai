@@ -70,7 +70,7 @@ export function CommitSpotlight({
             {checksState && (
               <Octicons
                 name={checksDisplay(checksState, colors).icon}
-                size={13}
+                size={16}
                 color={checksDisplay(checksState, colors).color}
               />
             )}

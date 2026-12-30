@@ -41,7 +41,7 @@ export const IssueResultCard = memo(function IssueResultCard({
       <View style={s.header}>
         <Octicons
           name={isPR ? "git-pull-request" : "issue-opened"}
-          size={14}
+          size={16}
           color={isPR ? colors.merged : colors.success}
         />
         <Text style={s.title} numberOfLines={1}>

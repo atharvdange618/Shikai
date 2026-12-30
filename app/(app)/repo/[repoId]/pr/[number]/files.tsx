@@ -89,7 +89,7 @@ function Files() {
                   gap: Spacing.xs,
                 }}
               >
-                <Octicons name={display.icon} size={14} color={display.color} />
+                <Octicons name={display.icon} size={16} color={display.color} />
                 <Text style={[s.meta, { color: colors.textSecondary }]}>{file.status}</Text>
                 <Text style={[s.meta, { color: colors.textMuted }]}>·</Text>
                 <DiffStat additions={file.additions} deletions={file.deletions} />

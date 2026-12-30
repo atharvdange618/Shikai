@@ -608,3 +608,31 @@ The comment rule uses Oxlint's own JavaScript and TypeScript comment tokens. It 
 **Consequences.** A Play Store build can show its own dialog, because the version is known before `eas build`. An OTA cannot show its own dialog on first apply under the current matcher: the id is only known after that publish. Users see the OTA notes after the following update. Revisit if matching uses a key chosen before publish, so the same OTA can carry its own entry.
 
 **Revisit if.** `whatsNewFor` starts matching a pre-publish OTA key, or Expo exposes a stable id before `eas update` finishes.
+
+## D-057: Snap the UI to a 4-point token scale and borders-only cards
+
+**Date.** 2026-12-30. **Status.** Accepted. Public badges restored by D-058.
+
+**Context.** Tokens already lived in `constants/theme.ts`, but screens still used off-scale sizes: 10px type, 11–15px Octicons, 1–3px gaps, and radii such as 5, 6, 9, and 11. Light-mode cards shared the page background and mixed hairline borders with drop shadows. Repo cards showed a Public badge on every public repo, and timestamps were prefixed with "Pushed", which made scanning slower than reading the time itself.
+
+**Decision.** Keep Inter, Octicons, and the five palettes. Snap radius to 8 / 12 / 16 / 24. Give type integer line heights (36 / 28 / 22 / 22 / 18 / 16). Snap icons to 12 / 16 / 20 / 24 / 32. Add `Control` heights (44 / 32) and `Interaction.pressedOpacity` 0.72. Light surfaces and the tab bar use `#FFFFFF` so a card reads against `#FAF9F6`. Cards use a border and no shadow. Tooltips and the branch dropdown keep elevation because they float. Fork, Private, and Public stay as shared `Badge`s. Timestamps render as the relative time alone. Contribution heatmap cells stay 11×11 with a 2px gap so the graph still matches GitHub's geometry. The splash screen and the home-screen widget are outside this pass.
+
+**Rejected.** A full rebrand, a new icon set, or snapping the heatmap to 8px cells. Dropping tooltip shadows. Showing "No description" on pinned cards.
+
+**Consequences.** New UI should take spacing, type, radius, and icon size from the tokens. A future reader should not drop 10px labels or restore light-mode card shadows without revisiting this entry. Public badges on list cards and repo headers are covered by D-058.
+
+**Revisit if.** GitHub changes contribution-cell geometry, or a later pass restyles splash and the widget.
+
+## D-058: Keep Public badges on repo list cards and headers
+
+**Date.** 2026-12-30. **Status.** Accepted.
+
+**Context.** D-057 dropped the Public badge from repo list cards and repo headers because Public is GitHub's default and the badge repeated on every public repo. After seeing the redesigned Repos list, the Public badge was asked back.
+
+**Decision.** Repo list cards and repo headers show Public or Private, plus Fork when the repo is a fork. Pinned cards still show Private only, matching the pre-redesign Overview.
+
+**Rejected.** Leaving Public implicit. Showing Public on pinned cards, which never had that badge.
+
+**Consequences.** Public repos stay labeled in lists and on the repo screen. Title rows stay a little busier than a Private-only treatment.
+
+**Revisit if.** Title rows overflow on small phones because Fork and Public sit beside a long repo name.

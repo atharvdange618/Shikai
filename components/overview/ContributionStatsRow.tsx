@@ -46,7 +46,7 @@ export function ContributionStatsRow({ stats }: Props) {
         <View style={s.labelRow}>
           <Text style={s.label}>Day streak</Text>
           <Tooltip content={STAT_INFO.streak} align="left">
-            <Octicons name="info" size={10} color={colors.textMuted} />
+            <Octicons name="info" size={12} color={colors.textMuted} />
           </Tooltip>
         </View>
         {stats.longestStreak > 0 && (
@@ -67,12 +67,12 @@ export function ContributionStatsRow({ stats }: Props) {
       <View style={s.divider} />
 
       <View style={s.item} accessibilityLabel={`${stats.longestStreak} day best streak`}>
-        <Octicons name="flame" size={14} color={colors.star} />
+        <Octicons name="flame" size={16} color={colors.star} />
         <Text style={s.value}>{stats.longestStreak}</Text>
         <View style={s.labelRow}>
           <Text style={s.label}>Best streak</Text>
           <Tooltip content={STAT_INFO.best} align="center">
-            <Octicons name="info" size={10} color={colors.textMuted} />
+            <Octicons name="info" size={12} color={colors.textMuted} />
           </Tooltip>
         </View>
       </View>
@@ -80,12 +80,12 @@ export function ContributionStatsRow({ stats }: Props) {
       <View style={s.divider} />
 
       <View style={s.item} accessibilityLabel={`Most active day: ${stats.mostActiveDay}`}>
-        <Octicons name="calendar" size={14} color={colors.accent} />
+        <Octicons name="calendar" size={16} color={colors.accent} />
         <Text style={s.value}>{stats.mostActiveDay}</Text>
         <View style={s.labelRow}>
           <Text style={s.label}>Most active</Text>
           <Tooltip content={STAT_INFO.active} align="right">
-            <Octicons name="info" size={10} color={colors.textMuted} />
+            <Octicons name="info" size={12} color={colors.textMuted} />
           </Tooltip>
         </View>
       </View>
@@ -108,7 +108,7 @@ function buildStyles(colors: ColorTokens) {
     item: {
       flex: 1,
       alignItems: "center",
-      gap: 2,
+      gap: Spacing.xs,
     },
     divider: {
       width: 1,
@@ -129,7 +129,7 @@ function buildStyles(colors: ColorTokens) {
     labelRow: {
       flexDirection: "row",
       alignItems: "center",
-      gap: 3,
+      gap: Spacing.xs,
     },
     label: {
       fontFamily: FontFamily.regular,

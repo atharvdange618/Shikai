@@ -13,7 +13,6 @@ import {
   FontSize,
   IconSize,
   Radius,
-  Shadows,
   Spacing,
   useTheme,
   type ColorTokens,
@@ -57,9 +56,8 @@ export function ProfileHeader({
   emptyBio,
   festiveHat,
 }: ProfileHeaderProps) {
-  const { colors, isDark } = useTheme();
-  const shadows = useMemo(() => (isDark ? {} : Shadows.light.sm), [isDark]);
-  const s = useMemo(() => buildStyles(colors, shadows), [colors, shadows]);
+  const { colors } = useTheme();
+  const s = useMemo(() => buildStyles(colors), [colors]);
 
   return (
     <>
@@ -109,7 +107,7 @@ export function ProfileHeader({
         {user?.bio ? <Text style={s.bio}>{user.bio}</Text> : user && emptyBio}
       </View>
 
-      <View style={[s.card, s.statsCard, shadows]}>
+      <View style={[s.card, s.statsCard]}>
         <StatBlock
           value={repoCount}
           label="Repositories"
@@ -133,7 +131,7 @@ export function ProfileHeader({
       </View>
 
       {!isLoading && links.length > 0 && (
-        <View style={[s.card, s.linksCard, shadows]}>
+        <View style={[s.card, s.linksCard]}>
           {links.map((link) => (
             <LinkRow key={link.text} link={link} colors={colors} />
           ))}
@@ -149,9 +147,9 @@ function LinkRow({ link, colors }: { link: ProfileLink; colors: ColorTokens }) {
   const content = (
     <View style={linkStyles.row}>
       {link.icon.set === "fontawesome6" ? (
-        <FontAwesome6 name={link.icon.name} size={15} color={iconColor} />
+        <FontAwesome6 name={link.icon.name} size={16} color={iconColor} />
       ) : (
-        <Octicons name={link.icon.name} size={15} color={iconColor} />
+        <Octicons name={link.icon.name} size={16} color={iconColor} />
       )}
       <Text
         style={[linkStyles.text, { color: url ? colors.accent : colors.textSecondary }]}
@@ -188,7 +186,7 @@ const linkStyles = StyleSheet.create({
   },
 });
 
-function buildStyles(colors: ColorTokens, shadows: object) {
+function buildStyles(colors: ColorTokens) {
   return StyleSheet.create({
     hero: {
       alignItems: "center",
@@ -199,7 +197,7 @@ function buildStyles(colors: ColorTokens, shadows: object) {
       width: AvatarSize.xl,
       height: AvatarSize.xl,
       borderRadius: AvatarSize.xl / 2,
-      borderWidth: 3,
+      borderWidth: 2,
       borderColor: colors.border,
     },
 
@@ -239,11 +237,11 @@ function buildStyles(colors: ColorTokens, shadows: object) {
     badge: {
       flexDirection: "row",
       alignItems: "center",
-      gap: 6,
+      gap: Spacing.sm,
       paddingHorizontal: Spacing.sm,
-      paddingVertical: 4,
+      paddingVertical: Spacing.xs,
       borderRadius: Radius.full,
-      marginTop: 4,
+      marginTop: Spacing.xs,
     },
 
     badgeText: {
@@ -290,7 +288,6 @@ function buildStyles(colors: ColorTokens, shadows: object) {
     linksCard: {
       padding: Spacing.lg,
       gap: Spacing.md,
-      ...shadows,
     },
   });
 }

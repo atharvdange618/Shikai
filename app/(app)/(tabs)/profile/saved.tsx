@@ -25,7 +25,7 @@ import { FontFamily, FontSize, Layout, Radius, Spacing, useTheme } from "@/const
 type Tab = "stars" | "watchlist";
 
 export default function SavedScreen() {
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
   const router = useRouter();
   const queryClient = useQueryClient();
   const [tab, setTab] = useState<Tab>("stars");
@@ -89,13 +89,12 @@ export default function SavedScreen() {
       <RepoCard
         repo={item}
         colors={colors}
-        isDark={isDark}
         onPress={handleRepoPress}
         onPressIn={handleRepoPressIn}
         onTopicPress={handleTopicPress}
       />
     ),
-    [handleRepoPress, handleRepoPressIn, handleTopicPress, isDark, colors],
+    [handleRepoPress, handleRepoPressIn, handleTopicPress, colors],
   );
 
   const keyExtractor = useCallback((item: GitHubRepo) => String(item.id), []);
@@ -237,7 +236,7 @@ function TabButton({
       ]}
       onPress={onPress}
     >
-      <Octicons name={icon} size={14} color={isActive ? "#fff" : colors.textMuted} />
+      <Octicons name={icon} size={16} color={isActive ? "#fff" : colors.textMuted} />
       <Text
         style={[
           tabStyles.label,
@@ -290,19 +289,19 @@ const tabStyles = StyleSheet.create({
     color: "#fff",
   },
   badge: {
-    minWidth: 18,
-    height: 18,
-    borderRadius: 9,
+    minWidth: 16,
+    height: 16,
+    borderRadius: 8,
     alignItems: "center",
     justifyContent: "center",
-    paddingHorizontal: 5,
+    paddingHorizontal: Spacing.sm,
   },
   badgeActive: {
     backgroundColor: "rgba(255,255,255,0.25)",
   },
   badgeText: {
     fontFamily: FontFamily.semiBold,
-    fontSize: 10,
+    fontSize: FontSize.caption,
   },
   badgeTextActive: {
     color: "#fff",

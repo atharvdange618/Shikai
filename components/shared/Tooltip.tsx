@@ -302,7 +302,7 @@ const s = StyleSheet.create({
     alignItems: "center",
     gap: 4,
     paddingHorizontal: Spacing.sm,
-    paddingVertical: 3,
+    paddingVertical: Spacing.xs,
     borderRadius: Radius.sm,
     borderWidth: 1,
   },

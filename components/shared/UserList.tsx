@@ -66,7 +66,7 @@ export function UserList({
           <Text style={s.name}>{item.login}</Text>
           {item.type && <Text style={s.type}>{item.type}</Text>}
         </View>
-        <Octicons name="chevron-right" size={14} color={colors.textMuted} />
+        <Octicons name="chevron-right" size={16} color={colors.textMuted} />
       </Pressable>
     ),
     [s, colors, router],
@@ -109,7 +109,7 @@ function buildStyles(colors: ColorTokens) {
     },
     info: {
       flex: 1,
-      gap: 2,
+      gap: Spacing.xs,
     },
     name: {
       fontFamily: FontFamily.semiBold,

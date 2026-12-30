@@ -227,7 +227,7 @@ export function ActivityFeed({
           }}
         >
           <View style={[s.iconWrap, { backgroundColor: `${group.display.iconColor}18` }]}>
-            <Octicons name={group.display.icon} size={14} color={group.display.iconColor} />
+            <Octicons name={group.display.icon} size={16} color={group.display.iconColor} />
           </View>
 
           <View style={s.itemText}>
@@ -239,7 +239,7 @@ export function ActivityFeed({
                 {group.display.secondaryText}
               </Text>
               {group.events[0].public === false && (
-                <Octicons name="lock" size={10} color={colors.textMuted} style={s.lockIcon} />
+                <Octicons name="lock" size={12} color={colors.textMuted} style={s.lockIcon} />
               )}
             </View>
           </View>
@@ -249,7 +249,7 @@ export function ActivityFeed({
           {isGroup && (
             <Octicons
               name={isExpanded ? "chevron-up" : "chevron-down"}
-              size={14}
+              size={16}
               color={colors.textMuted}
               style={s.chevron}
             />
@@ -325,8 +325,8 @@ function buildStyles(colors: ColorTokens) {
 
     sectionTitle: {
       fontFamily: FontFamily.semiBold,
-      fontSize: FontSize.title,
-      color: colors.textPrimary,
+      fontSize: FontSize.label,
+      color: colors.textSecondary,
       marginBottom: Spacing.xs,
     },
 
@@ -339,7 +339,7 @@ function buildStyles(colors: ColorTokens) {
     },
 
     itemPressed: {
-      opacity: 0.6,
+      opacity: 0.72,
     },
 
     iconWrap: {
@@ -353,7 +353,7 @@ function buildStyles(colors: ColorTokens) {
 
     itemText: {
       flex: 1,
-      gap: 2,
+      gap: Spacing.xs,
     },
 
     itemLabel: {
@@ -376,7 +376,7 @@ function buildStyles(colors: ColorTokens) {
     },
 
     lockIcon: {
-      marginLeft: 2,
+      marginLeft: Spacing.xs,
     },
 
     timestamp: {
@@ -393,7 +393,7 @@ function buildStyles(colors: ColorTokens) {
 
     expandedGroup: {
       marginLeft: 32 + Spacing.md,
-      gap: 2,
+      gap: Spacing.xs,
       paddingVertical: Spacing.xs,
     },
 

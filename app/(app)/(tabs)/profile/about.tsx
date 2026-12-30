@@ -12,7 +12,6 @@ import {
   IconSize,
   Layout,
   Radius,
-  Shadows,
   Spacing,
   useTheme,
   type ColorTokens,
@@ -55,9 +54,8 @@ const CREDITS = [
 
 export default function AboutScreen() {
   const { colors, isDark } = useTheme();
-  const shadows = useMemo(() => (isDark ? {} : Shadows.light.sm), [isDark]);
 
-  const s = useMemo(() => buildStyles(colors, shadows), [colors, shadows]);
+  const s = useMemo(() => buildStyles(colors), [colors]);
 
   return (
     <ScrollView
@@ -198,7 +196,7 @@ export default function AboutScreen() {
   );
 }
 
-function buildStyles(colors: ColorTokens, shadows: object) {
+function buildStyles(colors: ColorTokens) {
   return StyleSheet.create({
     scroll: {
       flex: 1,
@@ -231,7 +229,6 @@ function buildStyles(colors: ColorTokens, shadows: object) {
       borderWidth: 1,
       borderColor: colors.border,
       overflow: "hidden",
-      ...shadows,
     },
 
     logoImage: {
@@ -272,7 +269,6 @@ function buildStyles(colors: ColorTokens, shadows: object) {
       borderColor: colors.border,
       padding: Spacing.lg,
       gap: Spacing.sm,
-      ...shadows,
     },
 
     cardTitle: {
@@ -299,7 +295,7 @@ function buildStyles(colors: ColorTokens, shadows: object) {
       flexDirection: "row",
       alignItems: "center",
       gap: Spacing.md,
-      paddingVertical: 2,
+      paddingVertical: Spacing.xs,
     },
 
     featureDot: {
@@ -332,7 +328,7 @@ function buildStyles(colors: ColorTokens, shadows: object) {
 
     devInfo: {
       flex: 1,
-      gap: 2,
+      gap: Spacing.xs,
     },
 
     devName: {
@@ -357,7 +353,7 @@ function buildStyles(colors: ColorTokens, shadows: object) {
 
     privacyCopy: {
       flex: 1,
-      gap: 2,
+      gap: Spacing.xs,
     },
 
     privacyTitle: {

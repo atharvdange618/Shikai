@@ -214,7 +214,7 @@ function WorkflowRunScreenContent() {
             onPress={() => WebBrowser.openBrowserAsync(run.html_url)}
             style={({ pressed }) => [s.linkButton, pressed && { opacity: 0.6 }]}
           >
-            <Octicons name="link-external" size={14} color={colors.accent} />
+            <Octicons name="link-external" size={16} color={colors.accent} />
             <Text style={[s.linkButtonText, { color: colors.accent }]}>View on GitHub</Text>
           </Pressable>
         </View>
@@ -238,7 +238,7 @@ function MetaRow({
 }) {
   return (
     <View style={s.metaRow}>
-      <Octicons name={icon} size={14} color={colors.textMuted} />
+      <Octicons name={icon} size={16} color={colors.textMuted} />
       <Text
         style={[
           s.metaText,

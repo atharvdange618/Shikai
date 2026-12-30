@@ -2,6 +2,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import {
   type ColorTokens,
+  Control,
   FontFamily,
   FontSize,
   Radius,
@@ -96,7 +97,7 @@ function FilterPill({
         borderWidth: 1,
         paddingHorizontal: Spacing.md,
         paddingVertical: Spacing.xs,
-        minHeight: 36,
+        minHeight: Control.compact,
         justifyContent: "center" as const,
       },
       active: {
@@ -119,7 +120,7 @@ function FilterPill({
     () => ({
       fontFamily: FontFamily.medium,
       fontSize: FontSize.label,
-      color: active ? "#FFFFFF" : colors.textSecondary,
+      color: active ? colors.textOnAccent : colors.textSecondary,
     }),
     [active, colors],
   );

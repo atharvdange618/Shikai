@@ -135,7 +135,7 @@ function buildStyles(colors: ColorTokens, shadows: Partial<typeof Shadows.light.
       borderColor: colors.border,
       borderRadius: Radius.md,
       paddingHorizontal: Spacing.sm,
-      paddingVertical: Spacing.xs + 2,
+      paddingVertical: Spacing.sm,
     },
     triggerText: {
       flex: 1,
@@ -166,7 +166,7 @@ function buildStyles(colors: ColorTokens, shadows: Partial<typeof Shadows.light.
       justifyContent: "space-between",
       backgroundColor: colors.surface,
       paddingHorizontal: Spacing.sm,
-      paddingVertical: Spacing.xs + 2,
+      paddingVertical: Spacing.sm,
     },
     optionText: {
       fontFamily: FontFamily.regular,

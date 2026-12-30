@@ -133,10 +133,10 @@ function FollowingPreview({
     >
       <View style={followStyles.header}>
         <View style={followStyles.headerLeft}>
-          <Octicons name="people" size={14} color={colors.accent} />
+          <Octicons name="people" size={16} color={colors.accent} />
           <Text style={[followStyles.headerTitle, { color: colors.textPrimary }]}>Following</Text>
         </View>
-        <Text style={[followStyles.seeAll, { color: colors.accent }]}>See all</Text>
+        <Octicons name="chevron-right" size={16} color={colors.textMuted} />
       </View>
 
       {preview.map((event, i) => (
@@ -200,10 +200,6 @@ const followStyles = StyleSheet.create({
     fontFamily: FontFamily.semiBold,
     fontSize: FontSize.label,
   },
-  seeAll: {
-    fontFamily: FontFamily.medium,
-    fontSize: FontSize.caption,
-  },
   separator: {
     height: StyleSheet.hairlineWidth,
     marginHorizontal: Spacing.lg,
@@ -222,7 +218,7 @@ const followStyles = StyleSheet.create({
   },
   eventContent: {
     flex: 1,
-    gap: 1,
+    gap: Spacing.xs,
   },
   eventText: {
     fontFamily: FontFamily.regular,
@@ -431,7 +427,7 @@ export default function OverviewScreen() {
               onPress={() => router.push("/(app)/(tabs)/profile/settings")}
             >
               <View style={s.patPromptHeader}>
-                <Octicons name="bell" size={18} color={colors.accent} />
+                <Octicons name="bell" size={20} color={colors.accent} />
                 <Text style={[s.patPromptTitle, { color: colors.textPrimary }]}>
                   Unlock notifications
                 </Text>
@@ -474,7 +470,7 @@ export default function OverviewScreen() {
                 Review requests, assignments, and mentions
               </Text>
             </View>
-            <Octicons name="chevron-right" size={14} color={colors.textMuted} />
+            <Octicons name="chevron-right" size={16} color={colors.textMuted} />
           </Pressable>
         </FadeInView>
 
@@ -523,14 +519,14 @@ function buildStyles(colors: ColorTokens) {
 
     greeting: {
       fontFamily: FontFamily.regular,
-      fontSize: FontSize.label,
+      fontSize: FontSize.caption,
       color: colors.textMuted,
-      marginBottom: 2,
+      marginBottom: Spacing.xs,
     },
 
     userName: {
       fontFamily: FontFamily.semiBold,
-      fontSize: FontSize.title,
+      fontSize: FontSize.heading,
       color: colors.textPrimary,
     },
 
@@ -567,8 +563,8 @@ function buildStyles(colors: ColorTokens) {
 
     sectionTitle: {
       fontFamily: FontFamily.semiBold,
-      fontSize: FontSize.title,
-      color: colors.textPrimary,
+      fontSize: FontSize.label,
+      color: colors.textSecondary,
     },
 
     pinnedScroll: {
@@ -624,7 +620,7 @@ function buildStyles(colors: ColorTokens) {
 
     myWorkText: {
       flex: 1,
-      gap: 2,
+      gap: Spacing.xs,
     },
 
     myWorkTitle: {

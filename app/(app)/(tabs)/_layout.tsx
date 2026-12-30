@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { TabBarIcon } from "@/components/navigation/TabBarIcon";
-import { BorderWidth, FontFamily, Layout, Spacing, useTheme } from "@/constants/theme";
+import { BorderWidth, FontFamily, FontSize, Layout, Spacing, useTheme } from "@/constants/theme";
 import { useNotifications } from "@/hooks/useNotifications";
 import { useUser } from "@/hooks/useUser";
 import { prefetchOverview, prefetchProfile } from "@/lib/prefetch";
@@ -92,8 +92,8 @@ export default function TabsLayout() {
 
             tabBarLabelStyle: {
               fontFamily: FontFamily.medium,
-              fontSize: 12,
-              marginTop: -2,
+              fontSize: FontSize.caption,
+              marginTop: 0,
               marginBottom: 4,
             },
 

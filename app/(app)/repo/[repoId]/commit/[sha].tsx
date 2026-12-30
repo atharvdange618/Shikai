@@ -113,7 +113,7 @@ function CommitDetailScreenContent() {
           >
             <Octicons
               name={copied ? "check" : "copy"}
-              size={11}
+              size={12}
               color={copied ? colors.success : colors.textMuted}
             />
             <Text style={[s.shaText, { color: copied ? colors.success : colors.textSecondary }]}>
@@ -218,11 +218,11 @@ const s = StyleSheet.create({
   },
   shaText: {
     fontFamily: FontFamily.mono,
-    fontSize: 11,
+    fontSize: FontSize.caption,
   },
   diffStat: {
     fontFamily: FontFamily.mono,
-    fontSize: 11,
+    fontSize: FontSize.caption,
   },
   bodySection: {
     borderWidth: StyleSheet.hairlineWidth,

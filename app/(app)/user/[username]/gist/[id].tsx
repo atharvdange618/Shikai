@@ -79,7 +79,7 @@ export default function GistDetailScreen() {
       {files.map((file) => (
         <View key={file.filename} style={s.fileBlock}>
           <View style={s.fileHeader}>
-            <Octicons name="file" size={13} color={colors.textMuted} />
+            <Octicons name="file" size={16} color={colors.textMuted} />
             <Text style={s.fileName} numberOfLines={1}>
               {file.filename}
             </Text>

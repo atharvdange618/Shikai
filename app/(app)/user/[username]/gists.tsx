@@ -171,7 +171,7 @@ function buildStyles(colors: ColorTokens) {
       opacity: 0.6,
     },
     itemIcon: {
-      marginTop: 2,
+      marginTop: Spacing.xs,
       flexShrink: 0,
     },
     itemBody: {

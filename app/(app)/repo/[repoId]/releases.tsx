@@ -208,7 +208,7 @@ function buildStyles(colors: ColorTokens) {
       opacity: 0.6,
     },
     itemIcon: {
-      marginTop: 2,
+      marginTop: Spacing.xs,
       flexShrink: 0,
     },
     itemBody: {
@@ -229,12 +229,12 @@ function buildStyles(colors: ColorTokens) {
     },
     badge: {
       borderRadius: Radius.full,
-      paddingHorizontal: Spacing.xs + 2,
-      paddingVertical: 2,
+      paddingHorizontal: Spacing.sm,
+      paddingVertical: Spacing.xs,
     },
     badgeText: {
       fontFamily: FontFamily.medium,
-      fontSize: 10,
+      fontSize: FontSize.caption,
     },
     itemMetaText: {
       fontFamily: FontFamily.regular,
@@ -244,9 +244,9 @@ function buildStyles(colors: ColorTokens) {
     assetsRow: {
       flexDirection: "row",
       alignItems: "center",
-      gap: 3,
+      gap: Spacing.xs,
       flexShrink: 0,
-      marginTop: 2,
+      marginTop: Spacing.xs,
     },
     assetsText: {
       fontFamily: FontFamily.regular,

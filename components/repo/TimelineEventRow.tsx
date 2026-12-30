@@ -168,7 +168,7 @@ function buildStyles() {
     },
     time: {
       fontFamily: FontFamily.regular,
-      fontSize: 11,
+      fontSize: FontSize.caption,
       flexShrink: 0,
     },
   });

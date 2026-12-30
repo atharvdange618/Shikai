@@ -99,12 +99,12 @@ function buildStyles(colors: ColorTokens) {
     pathRow: {
       flexDirection: "row",
       alignItems: "center",
-      gap: 6,
+      gap: Spacing.sm,
     },
     pathText: {
       flex: 1,
       fontFamily: FontFamily.mono,
-      fontSize: 11,
+      fontSize: FontSize.caption,
     },
     hunkWrapper: {
       borderWidth: StyleSheet.hairlineWidth,
@@ -113,7 +113,7 @@ function buildStyles(colors: ColorTokens) {
       overflow: "hidden",
     },
     commentBlock: {
-      gap: 2,
+      gap: Spacing.xs,
     },
     commentHeader: {
       flexDirection: "row",
@@ -131,7 +131,7 @@ function buildStyles(colors: ColorTokens) {
     },
     commentTime: {
       fontFamily: FontFamily.regular,
-      fontSize: 11,
+      fontSize: FontSize.caption,
     },
     commentBody: {
       fontFamily: FontFamily.regular,

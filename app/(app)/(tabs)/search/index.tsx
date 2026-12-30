@@ -3,21 +3,14 @@ import NetInfo from "@react-native-community/netinfo";
 import { useQueryClient } from "@tanstack/react-query";
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  ActivityIndicator,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-  type TextInputInstance,
-} from "react-native";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { FlashList } from "@shopify/flash-list";
 
 import { RepoCard } from "@/components/repo/RepoCard";
 import { IssueResultCard } from "@/components/shared/IssueResultCard";
+import { SearchBar } from "@/components/shared/SearchBar";
 import { KeyboardAvoid } from "@/components/shared/KeyboardAvoid";
 import { ListItemSeparator } from "@/components/shared/ListItemSeparator";
 import { useDebounce } from "@/hooks/useDebounce";
@@ -47,10 +40,9 @@ const TABS: { key: SearchTab; label: string }[] = [
 const keyExtractor = (item: GitHubRepo | GitHubUser | GitHubIssue) => String(item.id);
 
 export default function SearchScreen() {
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
   const router = useRouter();
   const queryClient = useQueryClient();
-  const searchInputRef = useRef<TextInputInstance>(null);
   const params = useLocalSearchParams<{ q?: string }>();
 
   const [search, setSearch] = useState(params.q ?? "");
@@ -120,13 +112,12 @@ export default function SearchScreen() {
       <RepoCard
         repo={item}
         colors={colors}
-        isDark={isDark}
         onPress={handleRepoPress}
         onPressIn={handleRepoPressIn}
         onTopicPress={handleTopicPress}
       />
     ),
-    [handleRepoPress, handleRepoPressIn, handleTopicPress, isDark, colors],
+    [handleRepoPress, handleRepoPressIn, handleTopicPress, colors],
   );
 
   const renderUserItem = useCallback(
@@ -156,7 +147,7 @@ export default function SearchScreen() {
           <Text style={s.userName}>{item.login}</Text>
           {item.type && <Text style={s.userType}>{item.type}</Text>}
         </View>
-        <Octicons name="chevron-right" size={14} color={colors.textMuted} />
+        <Octicons name="chevron-right" size={16} color={colors.textMuted} />
       </Pressable>
     ),
     [s, colors, router],
@@ -226,7 +217,7 @@ export default function SearchScreen() {
                 style={({ pressed }) => [s.recentItem, pressed && { opacity: 0.7 }]}
                 onPress={() => handleRecentTermPress(term)}
               >
-                <Octicons name="history" size={14} color={colors.textMuted} />
+                <Octicons name="history" size={16} color={colors.textMuted} />
                 <Text style={s.recentTerm} numberOfLines={1}>
                   {term}
                 </Text>
@@ -281,26 +272,12 @@ export default function SearchScreen() {
     <KeyboardAvoid>
       <View style={s.container}>
         <View style={s.searchContainer}>
-          <View style={s.searchBar}>
-            <Octicons name="search" size={15} color={colors.textMuted} />
-            <TextInput
-              ref={searchInputRef}
-              style={s.searchInput}
-              value={search}
-              onChangeText={setSearch}
-              onSubmitEditing={handleSubmitEditing}
-              placeholder="Search GitHub…"
-              placeholderTextColor={colors.textMuted}
-              autoCapitalize="none"
-              autoCorrect={false}
-              returnKeyType="search"
-            />
-            {search.length > 0 && (
-              <Pressable onPress={() => setSearch("")} hitSlop={8}>
-                <Octicons name="x-circle-fill" size={15} color={colors.textMuted} />
-              </Pressable>
-            )}
-          </View>
+          <SearchBar
+            value={search}
+            onChangeText={setSearch}
+            placeholder="Search GitHub…"
+            textInputProps={{ onSubmitEditing: handleSubmitEditing }}
+          />
 
           <View style={s.tabRow}>
             {TABS.map((t) => (
@@ -354,26 +331,6 @@ function buildStyles(colors: ColorTokens) {
       paddingTop: Spacing.md,
       paddingBottom: Spacing.sm,
       gap: Spacing.sm,
-    },
-
-    searchBar: {
-      flexDirection: "row",
-      alignItems: "center",
-      backgroundColor: colors.surfaceSecondary,
-      borderRadius: Radius.md,
-      borderWidth: 1,
-      borderColor: colors.border,
-      paddingHorizontal: Spacing.md,
-      height: 44,
-      gap: Spacing.sm,
-    },
-
-    searchInput: {
-      flex: 1,
-      fontFamily: FontFamily.regular,
-      fontSize: FontSize.body,
-      color: colors.textPrimary,
-      paddingVertical: 0,
     },
 
     tabRow: {
@@ -524,7 +481,7 @@ function buildStyles(colors: ColorTokens) {
 
     userInfo: {
       flex: 1,
-      gap: 2,
+      gap: Spacing.xs,
     },
 
     userName: {

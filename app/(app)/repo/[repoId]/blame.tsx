@@ -186,12 +186,12 @@ function buildStyles(colors: ColorTokens) {
     },
     sha: {
       fontFamily: FontFamily.mono,
-      fontSize: 10,
+      fontSize: FontSize.caption,
     },
     date: {
       flexShrink: 1,
       fontFamily: FontFamily.regular,
-      fontSize: 10,
+      fontSize: FontSize.caption,
     },
     lineNumber: {
       width: 36,
@@ -199,12 +199,12 @@ function buildStyles(colors: ColorTokens) {
       textAlign: "right",
       paddingRight: Spacing.xs,
       fontFamily: FontFamily.mono,
-      fontSize: 11,
+      fontSize: FontSize.caption,
     },
     code: {
       flex: 1,
       fontFamily: FontFamily.mono,
-      fontSize: 11,
+      fontSize: FontSize.caption,
       paddingLeft: Spacing.xs,
     },
   });

@@ -75,7 +75,7 @@ const Light: Theme = {
     background: "#FAF9F6",
     backgroundSubtle: "#F8F6F0",
 
-    surface: "#FAF9F6",
+    surface: "#FFFFFF",
     surfaceSecondary: "#EBE6DC",
     surfaceInset: "#F5F1E8",
 
@@ -115,7 +115,7 @@ const Light: Theme = {
     contributeL3: "#30A14E",
     contributeL4: "#216E39",
 
-    tabBarBackground: "#FAF9F6",
+    tabBarBackground: "#FFFFFF",
     tabBarBorder: "#D9D3C7",
     tabBarActive: "#3B82F6",
     tabBarInactive: "#98A9B8",

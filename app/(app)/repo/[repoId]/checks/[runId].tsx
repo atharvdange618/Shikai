@@ -6,6 +6,7 @@ import {
   FontFamily,
   FontSize,
   IconSize,
+  LineHeight,
   Layout,
   Radius,
   Spacing,
@@ -148,7 +149,7 @@ function CheckRunScreenContent() {
                   ]}
                 >
                   <View style={s.annotationHeader}>
-                    <Octicons name={level.icon} size={13} color={level.color} />
+                    <Octicons name={level.icon} size={16} color={level.color} />
                     <Text
                       style={[s.annotationPath, { color: colors.textSecondary }]}
                       numberOfLines={1}
@@ -183,7 +184,7 @@ function CheckRunScreenContent() {
             >
               <Octicons
                 name={logExpanded ? "chevron-down" : "chevron-right"}
-                size={13}
+                size={16}
                 color={colors.textSecondary}
               />
               <Text style={[s.sectionTitle, { color: colors.textPrimary }]}>Job log</Text>
@@ -228,7 +229,7 @@ function CheckRunScreenContent() {
             },
           ]}
         >
-          <Octicons name="link-external" size={13} color={colors.textSecondary} />
+          <Octicons name="link-external" size={16} color={colors.textSecondary} />
           <Text style={[s.linkButtonText, { color: colors.textSecondary }]}>
             Open full logs on GitHub
           </Text>
@@ -319,7 +320,7 @@ const s = StyleSheet.create({
   annotationPath: {
     flex: 1,
     fontFamily: FontFamily.mono,
-    fontSize: 11,
+    fontSize: FontSize.caption,
   },
   annotationTitle: {
     fontFamily: FontFamily.semiBold,
@@ -332,8 +333,8 @@ const s = StyleSheet.create({
   },
   annotationRaw: {
     fontFamily: FontFamily.mono,
-    fontSize: 10,
-    lineHeight: 15,
+    fontSize: FontSize.caption,
+    lineHeight: LineHeight.caption,
   },
   jobLogSection: {
     gap: Spacing.sm,
@@ -350,8 +351,8 @@ const s = StyleSheet.create({
   },
   jobLogText: {
     fontFamily: FontFamily.mono,
-    fontSize: 10,
-    lineHeight: 15,
+    fontSize: FontSize.caption,
+    lineHeight: LineHeight.caption,
   },
   linkButton: {
     flexDirection: "row",

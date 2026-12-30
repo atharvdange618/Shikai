@@ -86,7 +86,7 @@ const TreeItem = memo(function TreeItem({
       style={({ pressed }) => ({
         flexDirection: "row",
         alignItems: "center",
-        paddingVertical: 7,
+        paddingVertical: Spacing.sm,
         paddingLeft: Spacing.md + indent,
         paddingRight: Spacing.md,
         backgroundColor: pressed ? colors.surfaceSecondary : "transparent",
@@ -115,7 +115,7 @@ const TreeItem = memo(function TreeItem({
                 : "file-directory-fill"
               : "file"
         }
-        size={14}
+        size={16}
         color={isDir && !searchMode ? colors.star : colors.textSecondary}
         style={!isDir || searchMode ? { marginLeft: 12 } : undefined}
       />

@@ -21,7 +21,6 @@ import {
   IconSize,
   Layout,
   Radius,
-  Shadows,
   Spacing,
   useTheme,
   type ColorTokens,
@@ -80,8 +79,7 @@ function buildLinks(
 }
 
 export default function ProfileScreen() {
-  const { colors, isDark } = useTheme();
-  const shadows = useMemo(() => (isDark ? {} : Shadows.light.sm), [isDark]);
+  const { colors } = useTheme();
   const router = useRouter();
   const queryClient = useQueryClient();
 
@@ -124,7 +122,7 @@ export default function ProfileScreen() {
     [router, login],
   );
 
-  const s = useMemo(() => buildStyles(colors, shadows), [colors, shadows]);
+  const s = useMemo(() => buildStyles(colors), [colors]);
 
   return (
     <ScrollView
@@ -158,9 +156,9 @@ export default function ProfileScreen() {
             style={({ pressed }) => [s.profilePrompt, pressed && s.pressed]}
             onPress={() => Linking.openURL("https://github.com/settings/profile")}
           >
-            <Octicons name="person" size={14} color={colors.accent} />
+            <Octicons name="person" size={16} color={colors.accent} />
             <Text style={s.profilePromptText}>Add a bio to your profile</Text>
-            <Octicons name="link-external" size={10} color={colors.textMuted} />
+            <Octicons name="link-external" size={12} color={colors.textMuted} />
           </Pressable>
         }
       />
@@ -178,7 +176,7 @@ export default function ProfileScreen() {
         >
           <Octicons name="bookmark" size={IconSize.md} color={colors.textSecondary} />
           <Text style={s.rowLabel}>Saved Repos</Text>
-          <Octicons name="chevron-right" size={13} color={colors.textMuted} />
+          <Octicons name="chevron-right" size={16} color={colors.textMuted} />
         </Pressable>
 
         {user?.login && (
@@ -193,7 +191,7 @@ export default function ProfileScreen() {
           >
             <Octicons name="code" size={IconSize.md} color={colors.textSecondary} />
             <Text style={s.rowLabel}>Gists</Text>
-            <Octicons name="chevron-right" size={13} color={colors.textMuted} />
+            <Octicons name="chevron-right" size={16} color={colors.textMuted} />
           </Pressable>
         )}
 
@@ -204,7 +202,7 @@ export default function ProfileScreen() {
           >
             <Octicons name="mark-github" size={IconSize.md} color={colors.textSecondary} />
             <Text style={s.rowLabel}>View on GitHub</Text>
-            <Octicons name="link-external" size={13} color={colors.textMuted} />
+            <Octicons name="link-external" size={16} color={colors.textMuted} />
           </Pressable>
         )}
       </View>
@@ -222,7 +220,7 @@ export default function ProfileScreen() {
   );
 }
 
-function buildStyles(colors: ColorTokens, shadows: object) {
+function buildStyles(colors: ColorTokens) {
   return StyleSheet.create({
     scroll: {
       flex: 1,
@@ -244,9 +242,9 @@ function buildStyles(colors: ColorTokens, shadows: object) {
     },
 
     headerIconButton: {
-      width: 40,
-      height: 40,
-      borderRadius: 20,
+      width: 44,
+      height: 44,
+      borderRadius: 22,
       alignItems: "center",
       justifyContent: "center",
       backgroundColor: colors.surfaceSecondary,
@@ -280,7 +278,6 @@ function buildStyles(colors: ColorTokens, shadows: object) {
       borderWidth: 1,
       borderColor: colors.border,
       overflow: "hidden",
-      ...shadows,
     },
 
     row: {

@@ -4,13 +4,15 @@ import { useRouter } from "expo-router";
 import { useCallback, useMemo } from "react";
 import { Dimensions, Pressable, StyleSheet, Text, View } from "react-native";
 
+import { Badge } from "@/components/shared/Badge";
 import {
   type ColorTokens,
   FontFamily,
   FontSize,
   IconSize,
+  Interaction,
+  LineHeight,
   Radius,
-  Shadows,
   Spacing,
   useTheme,
 } from "@/constants/theme";
@@ -28,8 +30,7 @@ interface PinnedRepoCardProps {
 }
 
 export function PinnedRepoCard({ repo }: PinnedRepoCardProps) {
-  const { colors, isDark } = useTheme();
-  const shadows = useMemo(() => (isDark ? {} : Shadows.light.sm), [isDark]);
+  const { colors } = useTheme();
   const router = useRouter();
   const queryClient = useQueryClient();
 
@@ -52,7 +53,7 @@ export function PinnedRepoCard({ repo }: PinnedRepoCardProps) {
         ?.color ?? colors.textMuted)
     : null;
 
-  const s = useMemo(() => buildStyles(colors, shadows), [colors, shadows]);
+  const s = useMemo(() => buildStyles(colors), [colors]);
 
   return (
     <Pressable
@@ -65,11 +66,7 @@ export function PinnedRepoCard({ repo }: PinnedRepoCardProps) {
         <Text style={s.repoName} numberOfLines={1}>
           {repo.name}
         </Text>
-        {repo.isPrivate && (
-          <View style={s.privateBadge}>
-            <Text style={s.privateBadgeText}>Private</Text>
-          </View>
-        )}
+        {repo.isPrivate && <Badge label="Private" tone="private" colors={colors} />}
       </View>
 
       {repo.description ? (
@@ -77,7 +74,7 @@ export function PinnedRepoCard({ repo }: PinnedRepoCardProps) {
           {repo.description}
         </Text>
       ) : (
-        <Text style={s.descriptionEmpty}>No description</Text>
+        <View style={s.descriptionSpacer} />
       )}
 
       <View style={s.footer}>
@@ -93,13 +90,13 @@ export function PinnedRepoCard({ repo }: PinnedRepoCardProps) {
         <View style={s.statsRow}>
           {repo.stargazerCount > 0 && (
             <View style={s.stat}>
-              <Octicons name="star" size={12} color={colors.star} />
+              <Octicons name="star" size={IconSize.xs} color={colors.star} />
               <Text style={s.statText}>{formatCount(repo.stargazerCount)}</Text>
             </View>
           )}
           {repo.forkCount > 0 && (
             <View style={s.stat}>
-              <Octicons name="repo-forked" size={12} color={colors.textMuted} />
+              <Octicons name="repo-forked" size={IconSize.xs} color={colors.textMuted} />
               <Text style={s.statText}>{formatCount(repo.forkCount)}</Text>
             </View>
           )}
@@ -109,7 +106,7 @@ export function PinnedRepoCard({ repo }: PinnedRepoCardProps) {
   );
 }
 
-function buildStyles(colors: ColorTokens, shadows: object) {
+function buildStyles(colors: ColorTokens) {
   return StyleSheet.create({
     card: {
       width: CARD_WIDTH,
@@ -117,54 +114,37 @@ function buildStyles(colors: ColorTokens, shadows: object) {
       borderRadius: Radius.lg,
       borderWidth: 1,
       borderColor: colors.border,
-      padding: Spacing.md,
+      padding: Spacing.lg,
       gap: Spacing.sm,
-      ...shadows,
     },
 
     cardPressed: {
-      opacity: 0.75,
+      opacity: Interaction.pressedOpacity,
     },
 
     topRow: {
       flexDirection: "row",
       alignItems: "center",
-      gap: Spacing.xs,
+      gap: Spacing.sm,
     },
 
     repoName: {
       flex: 1,
       fontFamily: FontFamily.semiBold,
-      fontSize: FontSize.label,
+      fontSize: FontSize.body,
+      lineHeight: LineHeight.body,
       color: colors.accent,
-    },
-
-    privateBadge: {
-      backgroundColor: colors.badgePrivateBg,
-      borderRadius: Radius.full,
-      paddingHorizontal: 6,
-      paddingVertical: 2,
-    },
-
-    privateBadgeText: {
-      fontFamily: FontFamily.medium,
-      fontSize: FontSize.caption,
-      color: colors.badgePrivateText,
     },
 
     description: {
       fontFamily: FontFamily.regular,
       fontSize: FontSize.caption,
       color: colors.textSecondary,
-      lineHeight: FontSize.caption * 1.5,
+      lineHeight: LineHeight.caption,
       flex: 1,
     },
 
-    descriptionEmpty: {
-      fontFamily: FontFamily.regular,
-      fontSize: FontSize.caption,
-      color: colors.textMuted,
-      fontStyle: "italic",
+    descriptionSpacer: {
       flex: 1,
     },
 
@@ -178,7 +158,7 @@ function buildStyles(colors: ColorTokens, shadows: object) {
     langRow: {
       flexDirection: "row",
       alignItems: "center",
-      gap: 4,
+      gap: Spacing.xs,
       flex: 1,
     },
 
@@ -191,6 +171,7 @@ function buildStyles(colors: ColorTokens, shadows: object) {
     langName: {
       fontFamily: FontFamily.regular,
       fontSize: FontSize.caption,
+      lineHeight: LineHeight.caption,
       color: colors.textSecondary,
     },
 
@@ -202,12 +183,13 @@ function buildStyles(colors: ColorTokens, shadows: object) {
     stat: {
       flexDirection: "row",
       alignItems: "center",
-      gap: 3,
+      gap: Spacing.xs,
     },
 
     statText: {
       fontFamily: FontFamily.regular,
       fontSize: FontSize.caption,
+      lineHeight: LineHeight.caption,
       color: colors.textSecondary,
     },
   });

@@ -2,6 +2,7 @@ import { Octicons } from "@expo/vector-icons";
 import * as Linking from "expo-linking";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
+import { Badge } from "@/components/shared/Badge";
 import { InfoDot } from "@/components/shared/Tooltip";
 import {
   BorderWidth,
@@ -60,40 +61,13 @@ export function RepoHeader({
         <Text style={s.repoName} numberOfLines={1}>
           {repo?.name}
         </Text>
-        {repo?.fork && (
-          <View
-            style={[
-              s.badge,
-              {
-                backgroundColor: colors.badgeForkBg,
-                borderColor: colors.accentMuted,
-              },
-            ]}
-          >
-            <Text style={[s.badgeText, { color: colors.badgeForkText }]}>Fork</Text>
-          </View>
-        )}
+        {repo?.fork && <Badge label="Fork" tone="fork" colors={colors} />}
         {repo && (
-          <View
-            style={[
-              s.badge,
-              {
-                backgroundColor: repo.private ? colors.badgePrivateBg : colors.badgePublicBg,
-                borderColor: repo.private ? colors.border : colors.successSubtle,
-              },
-            ]}
-          >
-            <Text
-              style={[
-                s.badgeText,
-                {
-                  color: repo.private ? colors.badgePrivateText : colors.badgePublicText,
-                },
-              ]}
-            >
-              {repo.private ? "Private" : "Public"}
-            </Text>
-          </View>
+          <Badge
+            label={repo.private ? "Private" : "Public"}
+            tone={repo.private ? "private" : "public"}
+            colors={colors}
+          />
         )}
       </View>
       {badges.length > 0 && (
@@ -181,25 +155,11 @@ function buildStyles(colors: ColorTokens) {
       color: colors.textPrimary,
     },
 
-    badge: {
-      flexDirection: "row",
-      alignItems: "center",
-      borderRadius: Radius.full,
-      paddingHorizontal: Spacing.sm,
-      paddingVertical: 3,
-      borderWidth: BorderWidth.normal,
-    },
-
-    badgeText: {
-      fontFamily: FontFamily.medium,
-      fontSize: 10,
-    },
-
     healthBadgeRow: {
       flexDirection: "row",
       flexWrap: "wrap",
       gap: Spacing.xs,
-      marginTop: 2,
+      marginTop: Spacing.xs,
     },
 
     description: {

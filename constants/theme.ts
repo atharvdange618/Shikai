@@ -21,53 +21,59 @@ export const LineHeight = {
   tight: 1.2,
   normal: 1.5,
   relaxed: 1.7,
+  display: 36,
+  heading: 28,
+  title: 22,
+  body: 22,
+  label: 18,
+  caption: 16,
 } as const;
 
 export const TextStyles = {
   display: {
     fontFamily: FontFamily.bold,
     fontSize: FontSize.display,
-    lineHeight: FontSize.display * LineHeight.tight,
+    lineHeight: LineHeight.display,
   },
   heading: {
     fontFamily: FontFamily.semiBold,
     fontSize: FontSize.heading,
-    lineHeight: FontSize.heading * LineHeight.tight,
+    lineHeight: LineHeight.heading,
   },
   title: {
     fontFamily: FontFamily.semiBold,
     fontSize: FontSize.title,
-    lineHeight: FontSize.title * LineHeight.tight,
+    lineHeight: LineHeight.title,
   },
   body: {
     fontFamily: FontFamily.regular,
     fontSize: FontSize.body,
-    lineHeight: FontSize.body * LineHeight.normal,
+    lineHeight: LineHeight.body,
   },
   bodyMedium: {
     fontFamily: FontFamily.medium,
     fontSize: FontSize.body,
-    lineHeight: FontSize.body * LineHeight.normal,
+    lineHeight: LineHeight.body,
   },
   label: {
     fontFamily: FontFamily.medium,
     fontSize: FontSize.label,
-    lineHeight: FontSize.label * LineHeight.normal,
+    lineHeight: LineHeight.label,
   },
   caption: {
     fontFamily: FontFamily.regular,
     fontSize: FontSize.caption,
-    lineHeight: FontSize.caption * LineHeight.normal,
+    lineHeight: LineHeight.caption,
   },
   mono: {
     fontFamily: FontFamily.mono,
     fontSize: FontSize.label,
-    lineHeight: FontSize.label * LineHeight.normal,
+    lineHeight: LineHeight.label,
   },
   monoCaption: {
     fontFamily: FontFamily.mono,
     fontSize: FontSize.caption,
-    lineHeight: FontSize.caption * LineHeight.normal,
+    lineHeight: LineHeight.caption,
   },
 } as const;
 
@@ -83,10 +89,10 @@ export const Spacing = {
 } as const;
 
 export const Radius = {
-  sm: 6,
-  md: 10,
-  lg: 14,
-  xl: 20,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
   full: 9999,
 } as const;
 
@@ -136,7 +142,7 @@ export const IconSize = {
   sm: 16,
   md: 20,
   lg: 24,
-  xl: 28,
+  xl: 24,
   xxl: 32,
 } as const;
 
@@ -148,10 +154,20 @@ export const AvatarSize = {
   xl: 96,
 } as const;
 
+export const Control = {
+  height: 44,
+  compact: 32,
+  hit: 44,
+} as const;
+
+export const Interaction = {
+  pressedOpacity: 0.72,
+} as const;
+
 export const Layout = {
   screenPadding: Spacing.lg,
 
-  tabBarHeight: 60,
+  tabBarHeight: 64,
 
   repoCardHeight: 148,
 

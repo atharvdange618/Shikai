@@ -20,7 +20,7 @@ export default function ForksScreen() {
   const [owner, repoName] = decodeRepoId(repoId ?? "");
   const router = useRouter();
   const queryClient = useQueryClient();
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
 
   const { forks, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading, isError, refetch } =
     useForks(owner, repoName);
@@ -54,13 +54,12 @@ export default function ForksScreen() {
       <RepoCard
         repo={item}
         colors={colors}
-        isDark={isDark}
         onPress={handleRepoPress}
         onPressIn={handleRepoPressIn}
         onTopicPress={handleTopicPress}
       />
     ),
-    [colors, isDark, handleRepoPress, handleRepoPressIn, handleTopicPress],
+    [colors, handleRepoPress, handleRepoPressIn, handleTopicPress],
   );
 
   return (

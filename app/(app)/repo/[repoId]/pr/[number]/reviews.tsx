@@ -91,7 +91,7 @@ function Reviews() {
                       <Text style={[s.meta, { color: colors.textMuted }]}>{replies}</Text>
                     </>
                   )}
-                  <Octicons name="chevron-right" size={14} color={colors.textMuted} />
+                  <Octicons name="chevron-right" size={16} color={colors.textMuted} />
                 </View>
                 <Text numberOfLines={2} style={[styles.body, { color: colors.textPrimary }]}>
                   {thread.root.body}
@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
   fileHeader: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: Spacing.sm,
     paddingTop: Spacing.md,
     paddingBottom: Spacing.sm,
   },
@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
   cardHeader: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: Spacing.sm,
   },
   body: {
     fontSize: FontSize.label,
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
   authorRow: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: Spacing.sm,
   },
   avatar: {
     width: 16,

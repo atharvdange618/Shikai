@@ -70,7 +70,7 @@ export function RepoActivity({
           >
             <Octicons
               name="issue-opened"
-              size={14}
+              size={16}
               color={openIssues > 0 ? colors.success : colors.textMuted}
             />
             <Text style={s.activityCount}>{openIssues}</Text>
@@ -92,7 +92,7 @@ export function RepoActivity({
           >
             <Octicons
               name="git-pull-request"
-              size={14}
+              size={16}
               color={openPRs > 0 ? colors.accent : colors.textMuted}
             />
             <Text style={s.activityCount}>{openPRs}</Text>
@@ -114,7 +114,7 @@ export function RepoActivity({
                 onPress={onReleasesPress}
                 onPressIn={onReleasesPressIn}
               >
-                <Octicons name="tag" size={14} color={colors.textMuted} />
+                <Octicons name="tag" size={16} color={colors.textMuted} />
                 <Text style={s.activityCount}>{releaseCount}</Text>
                 <Text style={s.activityLabel}>Releases</Text>
                 <Octicons
@@ -136,7 +136,7 @@ export function RepoActivity({
                 onPress={onActionsPress}
                 accessibilityLabel={`Actions, latest run ${latestRunStatus.label}`}
               >
-                <Octicons name={latestRunStatus.icon} size={14} color={latestRunStatus.color} />
+                <Octicons name={latestRunStatus.icon} size={16} color={latestRunStatus.color} />
                 <Text style={s.activityLabel}>Actions</Text>
                 <Octicons
                   name="chevron-right"
@@ -156,7 +156,7 @@ export function RepoActivity({
                 style={({ pressed }) => [s.activityRow, pressed && { opacity: 0.6 }]}
                 onPress={onDiscussionsPress}
               >
-                <Octicons name="comment-discussion" size={14} color={colors.textMuted} />
+                <Octicons name="comment-discussion" size={16} color={colors.textMuted} />
                 <Text style={s.activityLabel}>Discussions</Text>
                 <Octicons
                   name="chevron-right"
@@ -174,7 +174,7 @@ export function RepoActivity({
             style={({ pressed }) => [s.activityRow, pressed && { opacity: 0.6 }]}
             onPress={onInsightsPress}
           >
-            <Octicons name="graph" size={14} color={colors.textMuted} />
+            <Octicons name="graph" size={16} color={colors.textMuted} />
             <Text style={s.activityLabel}>Insights</Text>
             <Octicons
               name="chevron-right"

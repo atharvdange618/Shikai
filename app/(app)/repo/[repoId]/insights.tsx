@@ -229,7 +229,7 @@ function ContributorList({
               />
             ) : (
               <View style={[s.avatar, s.avatarFallback]}>
-                <Octicons name="person" size={14} color={colors.textMuted} />
+                <Octicons name="person" size={16} color={colors.textMuted} />
               </View>
             )}
             <View style={s.contributorBody}>
@@ -404,7 +404,7 @@ function buildStyles(colors: ColorTokens) {
     },
     axisText: {
       fontFamily: FontFamily.regular,
-      fontSize: 10,
+      fontSize: FontSize.caption,
       color: colors.textMuted,
     },
 
@@ -426,7 +426,7 @@ function buildStyles(colors: ColorTokens) {
     },
     contributorBody: {
       flex: 1,
-      gap: 2,
+      gap: Spacing.xs,
     },
     contributorName: {
       fontFamily: FontFamily.medium,
@@ -440,7 +440,7 @@ function buildStyles(colors: ColorTokens) {
     },
     lines: {
       alignItems: "flex-end",
-      gap: 2,
+      gap: Spacing.xs,
     },
     lineText: {
       fontFamily: FontFamily.mono,
@@ -458,7 +458,7 @@ function buildStyles(colors: ColorTokens) {
     dayLabel: {
       width: 28,
       fontFamily: FontFamily.regular,
-      fontSize: 10,
+      fontSize: FontSize.caption,
       color: colors.textMuted,
     },
     dayLabelSpacer: {

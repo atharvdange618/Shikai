@@ -512,7 +512,7 @@ export default function SettingsScreen() {
                   Missing private repos? Choose which ones Shikai can see on GitHub.
                 </Text>
               </View>
-              <Octicons name="link-external" size={13} color={colors.textMuted} />
+              <Octicons name="link-external" size={16} color={colors.textMuted} />
             </Pressable>
 
             <Pressable
@@ -561,7 +561,7 @@ export default function SettingsScreen() {
               >
                 <Octicons name="megaphone" size={IconSize.md} color={colors.textSecondary} />
                 <Text style={s.rowLabel}>What's new in this version</Text>
-                <Octicons name="chevron-right" size={13} color={colors.textMuted} />
+                <Octicons name="chevron-right" size={16} color={colors.textMuted} />
               </Pressable>
             )}
 
@@ -571,7 +571,7 @@ export default function SettingsScreen() {
             >
               <Octicons name="info" size={IconSize.md} color={colors.textSecondary} />
               <Text style={s.rowLabel}>About Shikai</Text>
-              <Octicons name="chevron-right" size={13} color={colors.textMuted} />
+              <Octicons name="chevron-right" size={16} color={colors.textMuted} />
             </Pressable>
           </View>
         </View>
@@ -668,7 +668,7 @@ function buildStyles(colors: ColorTokens) {
     themePreviewCard: {
       borderRadius: Radius.sm,
       borderWidth: 1,
-      padding: 6,
+      padding: Spacing.sm,
       gap: 4,
     },
 
@@ -728,7 +728,7 @@ function buildStyles(colors: ColorTokens) {
 
     rowBody: {
       flex: 1,
-      gap: 2,
+      gap: Spacing.xs,
     },
 
     rowLabel: {
@@ -758,7 +758,7 @@ function buildStyles(colors: ColorTokens) {
     tokenStatus: {
       flexDirection: "row",
       alignItems: "center",
-      gap: 6,
+      gap: Spacing.sm,
     },
 
     statusDot: {
