@@ -14,18 +14,19 @@ export interface WhatsNewEntry {
 export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
   {
     version: "1.10.2",
-    title: "What's new in Shikai 1.10.2",
-    lines: [
-      "• The app icon wears a Santa hat for Christmas, and so does your profile picture.",
-      "• Snowfall from the recent update runs until December 31. It piles up on the tab bar, then clears and starts again. Turn it off in Settings, Appearance.",
-    ],
-  },
-  {
-    version: "1.10.2",
+    otaGroupId: "01a2c7bc-c7e7-790a-adf0-52501fe93e19",
     title: "What's new in this update",
     lines: [
       "• Lists, cards, and repo screens share the same spacing, type, and icon sizes.",
       "• Light theme cards sit on a white surface, and Search uses the same search field as the rest of the app.",
+    ],
+  },
+  {
+    version: "1.10.2",
+    title: "What's new in Shikai 1.10.2",
+    lines: [
+      "• The app icon wears a Santa hat for Christmas, and so does your profile picture.",
+      "• Snowfall from the recent update runs until December 31. It piles up on the tab bar, then clears and starts again. Turn it off in Settings, Appearance.",
     ],
   },
 ];

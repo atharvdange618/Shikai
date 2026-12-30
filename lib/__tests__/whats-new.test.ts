@@ -18,9 +18,11 @@ describe("whatsNewFor", () => {
     expect(whatsNewFor("9.9.9", "some-update-id")).toBeNull();
   });
 
-  it("keeps an OTA copy without an update id from replacing the Play entry", () => {
-    expect(whatsNewFor("1.10.2", null)?.title).toBe("What's new in Shikai 1.10.2");
-    expect(whatsNewFor("1.10.2", "some-update-id")?.title).toBe("What's new in Shikai 1.10.2");
+  it("returns the carried OTA entry for the current version", () => {
+    expect(whatsNewFor("1.10.2", null)?.title).toBe("What's new in this update");
+    expect(whatsNewFor("1.10.2", "01a2c7bc-c7e7-790a-adf0-52501fe93e19")?.otaGroupId).toBe(
+      "01a2c7bc-c7e7-790a-adf0-52501fe93e19",
+    );
   });
 });
 

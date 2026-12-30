@@ -10,6 +10,14 @@
 - **What's new dialog** shows what changed once after you update, with larger releases getting their own entry in the app. Settings, Data and About, can reopen the latest one.
 - **Christmas snowfall** falls over the Overview screen until December 31, piles up along the top edge of the tab bar, then clears and starts collecting again. Your profile picture wears a Santa hat on Overview, Profile, and Settings. Snow is red in the light theme so it stays visible against a light background. Turn snowfall off under Settings, Appearance, Festive snowfall.
 
+## v1.10.2 OTA update 2 (December 30, 2026)
+
+Android update for runtime `1.10.2` on the `production` channel. Update group `01595fba-c701-463d-83c1-68237d79b5f1`. [Update source](https://github.com/atharvdange618/Shikai/commit/a97a8a71163702a35933123622d8e4cb58232aa7)
+
+### Improvements
+
+- **Shared spacing, type, and cards.** Lists, repo screens, and Search now use the same spacing, type, and icon sizes. Light theme cards sit on a white surface. Repo lists and headers still show Public, Private, and Fork.
+
 ## v1.10.2 OTA update 1 (December 25, 2026)
 
 Android update for runtime `1.10.2` on the `production` channel. Update group `f6eb4f73-b06f-431b-9848-86a79d2fec12`. [Update source](https://github.com/atharvdange618/Shikai/commit/210791fbc34fa11d2bbb19699a7e8fb038d07042)
