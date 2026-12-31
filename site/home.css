@@ -797,14 +797,14 @@ section {
   gap: 8px;
 }
 .dot {
-  width: 26px;
-  height: 26px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 2px solid var(--line);
   cursor: pointer;
   padding: 0;
   background: var(--b);
-  box-shadow: inset -13px 0 0 0 var(--a);
+  box-shadow: inset -22px 0 0 0 var(--a);
 }
 .dot:hover {
   border-color: var(--mute);
@@ -861,8 +861,8 @@ section {
 }
 
 .dot {
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
 }
 
 .cta {

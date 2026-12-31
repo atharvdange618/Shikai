@@ -187,6 +187,11 @@ nav.site-nav .w {
   font-size: 14px;
   color: var(--mute);
 }
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .links a:hover,
 .links a[aria-current="page"] {
   color: var(--fg);
@@ -213,6 +218,7 @@ nav.site-nav .w {
   font-weight: 500;
 }
 .btn.sm {
+  min-height: 44px;
   padding: 8px 14px;
   font-size: 14px;
 }
@@ -523,7 +529,7 @@ footer {
   .site-nav .links {
     order: 3;
     flex-basis: 100%;
-    gap: 8px 16px;
+    gap: 0 16px;
     flex-wrap: wrap;
   }
 

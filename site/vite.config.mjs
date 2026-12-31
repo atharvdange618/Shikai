@@ -11,6 +11,7 @@ const changelogPage = path("./changelog/index.html");
 const storyPage = path("./story.html");
 const privacyPage = path("./privacy/index.html");
 const termsPage = path("./terms/index.html");
+const notFoundPage = path("./404.html");
 const entries = [
   path("./index.html"),
   privacyPage,
@@ -18,6 +19,7 @@ const entries = [
   termsPage,
   changelogPage,
   storyPage,
+  notFoundPage,
 ];
 const policies = new Map([
   [normalizePath(privacyPage), path("../store/privacy-policy.md")],
