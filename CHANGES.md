@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## v1.10.3 (January 1, 2027)
 
-These notes are prepared for 1.10.3. They stay here until that version is tagged, so the site changelog still lists 1.10.2 as the latest release. GitHub APK installs of the next release get no OTA updates.
+**v1.10.3** (Android version code **16**) is available on [GitHub](https://github.com/atharvdange618/Shikai/releases/tag/v1.10.3). GitHub APK installs of this release get no OTA updates.
 
 ### Features
 
