@@ -1,1 +1,1 @@
-Christmas special: the app icon wears a Santa hat, your profile picture does too, and snow falls on Overview until December 31. A new What's new dialog shows what changed after updates. Light theme snow is red now so it stays visible.
+The launcher icon is the normal Shikai mark again. Snowfall and Santa hats are gone. Settings can rotate an access token without removing the old one first. About links Terms of Service next to Privacy Policy.

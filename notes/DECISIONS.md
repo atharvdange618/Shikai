@@ -545,7 +545,7 @@ The comment rule uses Oxlint's own JavaScript and TypeScript comment tokens. It 
 
 **Rejected.** Enriching every in-app row: that is one fetch per row for a list that reloads. Fetching the PR or its timeline to name who requested a review: `requested_reviewers` is empty once the request is consumed, and timeline events cost a paginated call to answer one headline. Hunting the last reviews page on PRs with over 100 reviews: page 1 at 100 per page is the cap, and the reason headline covers the miss.
 
-**Consequences.** A poll that fires alerts spends at most 3 extra requests, only in that case. PRs with more than 100 reviews can lose the actor headline. Enrichment failures are silent by design; the alert still arrives, just plainer. The dev test alert in Settings now posts a realistic approval so the format can be checked on a device without waiting for a real notification.
+**Consequences.** A poll that fires alerts spends at most 3 extra requests, only in that case. PRs with more than 100 reviews can lose the actor headline. Enrichment failures are silent by design; the alert still arrives, just plainer.
 
 ## D-052: Run strict lint in CI and delete the dead GitHub Pages site
 
@@ -636,3 +636,17 @@ The comment rule uses Oxlint's own JavaScript and TypeScript comment tokens. It 
 **Consequences.** Public repos stay labeled in lists and on the repo screen. Title rows stay a little busier than a Private-only treatment.
 
 **Revisit if.** Title rows overflow on small phones because Fork and Public sit beside a long repo name.
+
+## D-059: Rotate a Settings PAT in place, and keep the old one if the new one fails
+
+**Date.** 2026-12-31. **Status.** Accepted.
+
+**Context.** When a Settings PAT expired, the only path was Remove, then paste. Notifications stayed off until the new token saved, and a typo after Remove left the user with no token. D-004 already requires a PAT to belong to the signed-in account at sign-in.
+
+**Decision.** Settings shows Rotate on an existing PAT. The new value is checked for prefix, GitHub `/user`, and owner match with the signed-in login before `savePAT` overwrites the stored token. A failed check leaves the previous PAT in place. The first save of a PAT uses the same owner check. After a successful save, the PAT-rejected marker is cleared.
+
+**Rejected.** Deleting the PAT before the new one is validated. Accepting any working PAT regardless of owner. Treating a 401 on the session token as a PAT rotate, because that 401 signs the user out.
+
+**Consequences.** Rotate is the optional Settings PAT. Sign-in with a token is a new session, so it does not run this rotate path. First save now rejects a PAT from another GitHub account instead of storing it until a later restore check.
+
+**Revisit if.** Settings starts storing a PAT without an owner check, or GitHub stops returning the owner from `/user` for classic and fine-grained tokens.

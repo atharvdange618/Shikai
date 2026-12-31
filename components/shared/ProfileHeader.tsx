@@ -5,7 +5,6 @@ import type { ComponentProps, ReactNode } from "react";
 import { useMemo } from "react";
 import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
 
-import { SantaHatOverlay } from "@/components/shared/SantaHat";
 import { StatBlock } from "@/components/shared/StatBlock";
 import {
   AvatarSize,
@@ -41,8 +40,6 @@ interface ProfileHeaderProps {
   onFollowingPress?: () => void;
   /** Shown in place of the bio when the user has none. */
   emptyBio?: ReactNode;
-  /** Perches a Santa hat on the avatar. Set only for the signed-in user's own profile. */
-  festiveHat?: boolean;
 }
 
 export function ProfileHeader({
@@ -54,7 +51,6 @@ export function ProfileHeader({
   onFollowersPress,
   onFollowingPress,
   emptyBio,
-  festiveHat,
 }: ProfileHeaderProps) {
   const { colors } = useTheme();
   const s = useMemo(() => buildStyles(colors), [colors]);
@@ -77,7 +73,6 @@ export function ProfileHeader({
               <Octicons name="person" size={IconSize.xxl} color={colors.textMuted} />
             </View>
           )}
-          {festiveHat && !isLoading && <SantaHatOverlay size={AvatarSize.xl} />}
         </View>
 
         {isLoading ? (

@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { type WhatsNewEntry, whatsNewDecision, whatsNewFor, whatsNewKey } from "@/lib/whats-new";
+import {
+  WHATS_NEW_ENTRIES,
+  type WhatsNewEntry,
+  whatsNewDecision,
+  whatsNewFor,
+  whatsNewKey,
+} from "@/lib/whats-new";
 
 const entry: WhatsNewEntry = {
   version: "9.9.9",
@@ -11,11 +17,21 @@ const entry: WhatsNewEntry = {
 describe("whatsNewFor", () => {
   it("finds the entry for a known version", () => {
     expect(whatsNewFor("1.10.2", null)?.version).toBe("1.10.2");
+    expect(whatsNewFor("1.10.3", null)?.title).toBe("What's new in Shikai 1.10.3");
   });
 
   it("returns null for a version with no entry", () => {
     expect(whatsNewFor("1.10.1", null)).toBeNull();
     expect(whatsNewFor("9.9.9", "some-update-id")).toBeNull();
+  });
+
+  it("names the festive window without promising snow through a single date", () => {
+    const play = WHATS_NEW_ENTRIES.find(
+      (item) => item.version === "1.10.2" && item.otaGroupId === undefined,
+    );
+    const copy = play?.lines.join(" ") ?? "";
+    expect(copy).toMatch(/December 15 to 31/);
+    expect(copy).not.toMatch(/until December 31/);
   });
 
   it("returns the carried OTA entry for the current version", () => {

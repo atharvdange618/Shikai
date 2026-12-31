@@ -11,29 +11,29 @@ import {
   StyleSheet,
   Switch,
   Text,
-  TextInput,
   useWindowDimensions,
   View,
 } from "react-native";
 
 import { useAlert } from "@/components/shared/Alert";
 import { KeyboardAvoid } from "@/components/shared/KeyboardAvoid";
-import { SantaHatOverlay } from "@/components/shared/SantaHat";
+import { SecretField } from "@/components/shared/SecretField";
 import { useUser } from "@/hooks/useUser";
 import { rateLimit } from "@/lib/axios";
 import {
   areAlertsEnabled,
+  clearPatRejected,
   disableAlerts,
   enableAlerts,
-  postTestAlert,
   wasPatRejected,
   type EnableAlertsResult,
 } from "@/lib/background-notifications";
-import { isFestiveWindow } from "@/lib/festive";
-import { MANAGE_REPO_ACCESS_URL, validatePAT } from "@/lib/github-rest";
-import { clearAllMMKV, mmkv, SNOWFALL_KEY } from "@/lib/mmkv";
+import { MANAGE_REPO_ACCESS_URL } from "@/lib/github-rest";
+import { clearAllMMKV } from "@/lib/mmkv";
 import { getLastPoll, type LastPoll } from "@/lib/notification-poller";
-import { CredentialStorageError, deletePAT, savePAT } from "@/lib/secure-storage";
+import { patInputError } from "@/lib/pat-form";
+import { PatSaveError, saveOwnedPAT } from "@/lib/save-pat";
+import { CredentialStorageError, deletePAT } from "@/lib/secure-storage";
 import { signOut } from "@/lib/session";
 import { format24HourTime, relativeTime } from "@/lib/utils";
 import { whatsNewFor } from "@/lib/whats-new";
@@ -77,15 +77,11 @@ export default function SettingsScreen() {
   const pat = useAuthStore((s) => s.pat);
   const setPat = useAuthStore((s) => s.setPat);
   const [patInput, setPatInput] = useState("");
+  const [replacingPat, setReplacingPat] = useState(false);
   const [credentialBusy, setCredentialBusy] = useState(false);
   const credentialChangeInProgress = useRef(false);
   const [patError, setPatError] = useState<string | null>(null);
-  const [snowfallOn, setSnowfallOn] = useState(() => mmkv.getBoolean(SNOWFALL_KEY) ?? true);
-
-  const handleToggleSnowfall = useCallback((value: boolean) => {
-    mmkv.set(SNOWFALL_KEY, value);
-    setSnowfallOn(value);
-  }, []);
+  const [patRejected, setPatRejected] = useState(false);
 
   const runCredentialChange = useCallback(async (change: () => Promise<void>) => {
     if (credentialChangeInProgress.current) return;
@@ -106,46 +102,48 @@ export default function SettingsScreen() {
   useFocusEffect(
     useCallback(() => {
       setRateLimitSnapshot({ ...rateLimit });
-      setSnowfallOn(mmkv.getBoolean(SNOWFALL_KEY) ?? true);
     }, []),
   );
 
   const handleSavePAT = useCallback(async () => {
-    const trimmed = patInput.trim();
-    if (!trimmed) return;
+    const inputError = patInputError(patInput);
+    if (inputError) {
+      setPatError(inputError);
+      return;
+    }
 
-    if (!trimmed.startsWith("ghp_") && !trimmed.startsWith("github_pat_")) {
-      setPatError("Token must start with ghp_ or github_pat_");
+    const login = user?.login;
+    if (!login) {
+      setPatError("Something went wrong. Please try again.");
       return;
     }
 
     try {
       await runCredentialChange(async () => {
         setPatError(null);
-        if (!(await validatePAT(trimmed))) {
-          setPatError("Invalid token. Make sure it has the 'notifications' scope.");
-          return;
-        }
-
-        await savePAT(trimmed);
-        setPat(trimmed);
+        const saved = await saveOwnedPAT(patInput, login);
+        setPat(saved);
         setPatInput("");
+        setReplacingPat(false);
+        clearPatRejected();
+        setPatRejected(false);
         void queryClient.invalidateQueries({ queryKey: ["notifications"] });
       });
     } catch (error) {
       setPatError(
-        error instanceof CredentialStorageError
+        error instanceof CredentialStorageError || error instanceof PatSaveError
           ? error.message
           : "Something went wrong. Please try again.",
       );
     }
-  }, [patInput, setPat, queryClient, runCredentialChange]);
+  }, [patInput, setPat, queryClient, runCredentialChange, user?.login]);
 
   const handleRemovePAT = useCallback(() => {
     async function removePAT() {
       await deletePAT();
       setPat(null);
       setPatInput("");
+      setReplacingPat(false);
       setPatError(null);
       void queryClient.invalidateQueries({ queryKey: ["notifications"] });
     }
@@ -175,7 +173,6 @@ export default function SettingsScreen() {
 
   const [alertsOn, setAlertsOn] = useState(false);
   const [alertsBusy, setAlertsBusy] = useState(false);
-  const [patRejected, setPatRejected] = useState(false);
   const [lastPoll, setLastPoll] = useState<LastPoll | null>(null);
 
   useFocusEffect(
@@ -253,9 +250,10 @@ export default function SettingsScreen() {
     alert.show({
       variant: "danger",
       title: "Sign out",
-      message: "Are you sure you want to sign out?",
+      message:
+        "This removes your GitHub sign-in, access token, and cached account data from this device, including your watchlist and recent searches. Your theme stays.",
       actions: [
-        { text: "Cancel", style: "cancel" },
+        { text: "Keep signed in", style: "cancel" },
         {
           text: "Sign out",
           style: "destructive",
@@ -285,7 +283,6 @@ export default function SettingsScreen() {
           <View style={[s.card, s.accountHeader]}>
             <View style={s.avatarWrap}>
               <Image source={{ uri: user.avatar_url }} style={s.avatar} contentFit="cover" />
-              <SantaHatOverlay size={AvatarSize.md} />
             </View>
             <View style={s.rowBody}>
               <Text style={s.accountName} numberOfLines={1}>
@@ -362,27 +359,6 @@ export default function SettingsScreen() {
               );
             })}
           </ScrollView>
-
-          {isFestiveWindow() && (
-            <View style={s.card}>
-              <View style={s.row}>
-                <Octicons name="sparkle" size={IconSize.md} color={colors.textSecondary} />
-                <View style={s.rowBody}>
-                  <Text style={s.rowLabel}>Festive snowfall</Text>
-                  <Text style={s.rowDetail}>
-                    Snowfall on the Overview screen through December 31.
-                  </Text>
-                </View>
-                <Switch
-                  value={snowfallOn}
-                  onValueChange={handleToggleSnowfall}
-                  trackColor={{ false: colors.border, true: colors.accent }}
-                  thumbColor={colors.surface}
-                  accessibilityLabel="Festive snowfall"
-                />
-              </View>
-            </View>
-          )}
         </View>
 
         {pat && (
@@ -395,7 +371,7 @@ export default function SettingsScreen() {
                   <Text style={s.rowLabel}>Notification alerts</Text>
                   <Text style={s.rowDetail}>
                     {patRejected && !alertsOn
-                      ? "Turned off because GitHub rejected your token. Add a new token, then turn alerts on again."
+                      ? "Turned off because GitHub rejected your token. Rotate it, then turn alerts on again."
                       : "Checks for review requests, mentions and assignments every 15 minutes or so. Android may wait longer to save battery."}
                   </Text>
                   {alertsOn && (
@@ -417,16 +393,6 @@ export default function SettingsScreen() {
                   accessibilityLabel="Notification alerts"
                 />
               </View>
-
-              {__DEV__ && alertsOn && (
-                <Pressable
-                  style={({ pressed }) => [s.row, s.rowDivider, pressed && s.pressed]}
-                  onPress={() => postTestAlert().catch(console.error)}
-                >
-                  <Octicons name="beaker" size={IconSize.md} color={colors.textSecondary} />
-                  <Text style={s.rowLabel}>Post a test alert (dev)</Text>
-                </Pressable>
-              )}
             </View>
           </View>
         )}
@@ -434,14 +400,28 @@ export default function SettingsScreen() {
         <View style={s.section}>
           <Text style={s.sectionTitle}>Account</Text>
           <View style={s.card}>
-            {pat ? (
+            {pat && !replacingPat ? (
               <View style={s.row}>
                 <Octicons name="key" size={IconSize.md} color={colors.textSecondary} />
-                <Text style={s.rowLabel}>Access token</Text>
-                <View style={s.tokenStatus}>
-                  <View style={s.statusDot} />
-                  <Text style={s.rowDetail}>Active</Text>
+                <View style={s.rowBody}>
+                  <Text style={s.rowLabel}>Access token</Text>
+                  <View style={s.tokenStatus}>
+                    <View style={[s.statusDot, patRejected && s.statusDotRejected]} />
+                    <Text style={s.rowDetail}>{patRejected ? "Rejected" : "Active"}</Text>
+                  </View>
                 </View>
+                <Pressable
+                  style={({ pressed }) => [s.removeBtn, pressed && s.pressed]}
+                  onPress={() => {
+                    setReplacingPat(true);
+                    setPatInput("");
+                    setPatError(null);
+                  }}
+                  disabled={credentialBusy}
+                  hitSlop={8}
+                >
+                  <Text style={s.replaceText}>Rotate</Text>
+                </Pressable>
                 <Pressable
                   style={({ pressed }) => [s.removeBtn, pressed && s.pressed]}
                   onPress={handleRemovePAT}
@@ -455,12 +435,14 @@ export default function SettingsScreen() {
               <View style={s.tokenSetup}>
                 <View style={s.tokenSetupHeader}>
                   <Octicons name="key" size={IconSize.md} color={colors.textSecondary} />
-                  <Text style={s.rowLabel}>Access token</Text>
+                  <Text style={s.rowLabel}>{replacingPat ? "Rotate token" : "Access token"}</Text>
                 </View>
                 <Text style={s.rowDetail}>
-                  Turns on Notifications, alerts, Your work and issue search. It needs the{" "}
-                  <Text style={s.bold}>notifications</Text> and <Text style={s.bold}>repo</Text>{" "}
-                  scopes.{" "}
+                  {replacingPat
+                    ? "Paste a new token for this GitHub account. Notifications keep using the current token until the new one saves."
+                    : "Turns on Notifications, alerts, Your work and issue search."}{" "}
+                  It needs the <Text style={s.bold}>notifications</Text> and{" "}
+                  <Text style={s.bold}>repo</Text> scopes.{" "}
                   <Text
                     style={s.link}
                     onPress={() =>
@@ -472,32 +454,39 @@ export default function SettingsScreen() {
                     Create a token
                   </Text>
                 </Text>
-                <TextInput
-                  style={s.patInput}
+                <SecretField
                   value={patInput}
                   onChangeText={(text) => {
                     setPatInput(text);
                     setPatError(null);
                   }}
                   placeholder="ghp_xxxx or github_pat_xxxx"
-                  placeholderTextColor={colors.textMuted}
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  secureTextEntry
                   editable={!credentialBusy}
                 />
                 {patError && <Text style={s.patError}>{patError}</Text>}
                 <Pressable
                   style={({ pressed }) => [s.saveBtn, (pressed || credentialBusy) && s.pressed]}
                   onPress={handleSavePAT}
-                  disabled={credentialBusy || !patInput.trim()}
+                  disabled={credentialBusy}
                 >
                   {credentialBusy ? (
                     <ActivityIndicator size="small" color={colors.textOnAccent} />
                   ) : (
-                    <Text style={s.saveBtnText}>Save</Text>
+                    <Text style={s.saveBtnText}>{replacingPat ? "Rotate" : "Save"}</Text>
                   )}
                 </Pressable>
+                {replacingPat && (
+                  <Pressable
+                    onPress={() => {
+                      setReplacingPat(false);
+                      setPatInput("");
+                      setPatError(null);
+                    }}
+                    disabled={credentialBusy}
+                  >
+                    <Text style={s.cancelReplace}>Keep current token</Text>
+                  </Pressable>
+                )}
               </View>
             )}
 
@@ -768,6 +757,10 @@ function buildStyles(colors: ColorTokens) {
       backgroundColor: colors.success,
     },
 
+    statusDotRejected: {
+      backgroundColor: colors.danger,
+    },
+
     removeBtn: {
       paddingHorizontal: Spacing.sm,
       paddingVertical: Spacing.xs,
@@ -778,6 +771,20 @@ function buildStyles(colors: ColorTokens) {
       fontFamily: FontFamily.medium,
       fontSize: FontSize.label,
       color: colors.danger,
+    },
+
+    replaceText: {
+      fontFamily: FontFamily.medium,
+      fontSize: FontSize.label,
+      color: colors.accent,
+    },
+
+    cancelReplace: {
+      fontFamily: FontFamily.medium,
+      fontSize: FontSize.label,
+      color: colors.accent,
+      textAlign: "center",
+      paddingVertical: Spacing.xs,
     },
 
     tokenSetup: {
@@ -799,18 +806,6 @@ function buildStyles(colors: ColorTokens) {
     link: {
       fontFamily: FontFamily.medium,
       color: colors.textLink,
-    },
-
-    patInput: {
-      fontFamily: FontFamily.mono,
-      fontSize: FontSize.label,
-      color: colors.textPrimary,
-      backgroundColor: colors.surfaceInset,
-      borderRadius: Radius.sm,
-      borderWidth: 1,
-      borderColor: colors.border,
-      paddingHorizontal: Spacing.md,
-      paddingVertical: Spacing.sm,
     },
 
     patError: {

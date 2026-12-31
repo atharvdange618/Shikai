@@ -27,14 +27,7 @@ vi.mock("@/stores/recent-searches.store", () => ({
   },
 }));
 
-import {
-  clearAllMMKV,
-  mmkv,
-  mmkvStorage,
-  SNOWFALL_KEY,
-  THEME_KEY,
-  WHATS_NEW_SEEN_KEY,
-} from "@/lib/mmkv";
+import { clearAllMMKV, mmkv, mmkvStorage, THEME_KEY, WHATS_NEW_SEEN_KEY } from "@/lib/mmkv";
 
 beforeEach(() => {
   m.store.clear();
@@ -56,14 +49,6 @@ describe("clearAllMMKV", () => {
     clearAllMMKV();
 
     expect(mmkv.getString(THEME_KEY)).toBe("tokyoNight");
-  });
-
-  it("keeps the saved snowfall preference", () => {
-    mmkv.set(SNOWFALL_KEY, false);
-
-    clearAllMMKV();
-
-    expect(mmkv.getBoolean(SNOWFALL_KEY)).toBe(false);
   });
 
   it("keeps the whats-new seen marker", () => {

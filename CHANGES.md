@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+These notes are prepared for 1.10.3. They stay here until that version is tagged, so the site changelog still lists 1.10.2 as the latest release. GitHub APK installs of the next release get no OTA updates.
+
+### Features
+
+- **Rotate an access token** in Settings without removing the old one first. The new token has to belong to the signed-in GitHub account.
+
+### Improvements
+
+- **About** links Terms of Service next to Privacy Policy. Those rows keep the external-link mark and drop the leading icons.
+- **Sign-out** names what leaves the device. The buttons are Keep signed in and Sign out.
+- **Token fields** stay usable when empty, explain a missing token, and can show or hide the pasted value.
+- **Settings** no longer shows the development test-alert row now that notification alerts are in production.
+- **Launcher icon** returns to the normal Shikai mark. The Christmas adaptive foreground goes with it.
+- **Release builds** no longer declare `SYSTEM_ALERT_WINDOW`.
+- **Snowfall and Santa hats** are gone. Overview no longer snows, avatars no longer wear hats, and the unused Christmas icon assets are deleted.
+
 ## v1.10.2 (December 16, 2026)
 
 **v1.10.2** (Android version code **15**) is available on [Google Play](https://play.google.com/store/apps/details?id=com.atharvdange618.Shikai).

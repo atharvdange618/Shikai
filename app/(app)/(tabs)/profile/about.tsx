@@ -107,10 +107,24 @@ export default function AboutScreen() {
             android_ripple={{ color: colors.accentSubtle }}
             style={s.linkRow}
           >
-            <Octicons name="shield" size={IconSize.md} color={colors.accent} />
             <View style={s.privacyCopy}>
               <Text style={s.privacyTitle}>Privacy Policy</Text>
               <Text style={s.privacyDescription}>How Shikai handles your data</Text>
+            </View>
+            <Octicons name="link-external" size={IconSize.sm} color={colors.textMuted} />
+          </Pressable>
+        </Link>
+        <Link href="https://shikaihq.atharvdange.com/terms/" asChild>
+          <Pressable
+            accessibilityRole="link"
+            accessibilityLabel="Terms of Service"
+            accessibilityHint="Opens in your browser"
+            android_ripple={{ color: colors.accentSubtle }}
+            style={s.linkRow}
+          >
+            <View style={s.privacyCopy}>
+              <Text style={s.privacyTitle}>Terms of Service</Text>
+              <Text style={s.privacyDescription}>The rules for using Shikai</Text>
             </View>
             <Octicons name="link-external" size={IconSize.sm} color={colors.textMuted} />
           </Pressable>

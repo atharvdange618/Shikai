@@ -1,16 +1,17 @@
 # Shikai Roadmap
 
-> **Latest release:** 1.10.2 live on Play and GitHub · **Last updated:** December 30, 2026 · **Status:** Active development
+> **Latest release:** 1.10.2 live on Play and GitHub · **Last updated:** December 31, 2026 · **Status:** Active development
 
 This document tracks the feature backlog and development progress for Shikai.
 
-## Current progress (December 30, 2026)
+## Current progress (December 31, 2026)
 
 - **Released:** v1.10.1 (versionCode 14) is live on Play (2026-12-14, the Play review prompt crash fix). v1.10.2 (versionCode 15) is live on Play and GitHub (2026-12-16); it carries the Santa hat launcher icon and the whats-new dialog. See [Changelog](../CHANGES.md#v1102-december-16-2026).
+- **Next binary:** 1.10.3 / `versionCode` 16 is prepared locally and is not tagged. It restores the normal launcher icon, drops `SYSTEM_ALERT_WINDOW` from release builds, and removes snowfall and Santa hats. Settings can rotate a PAT in place (D-059). `CHANGES.md` keeps those notes under Unreleased until the tag. Play screenshots were recaptured on December 31. GitHub APKs still need the keystore password, and those installs get no OTA.
 - **Black-screen fix:** a dev-launch link carrying `__expo_url` pushed the blank root index over Overview. The shared dev-client link filter now handles both launcher URL formats. A fresh browser sign-in reached Overview on the emulator debug build and a release build on the phone (2026-11-07).
 - **Production OTA:** 1.10.2 OTA update 2 (`01595fba`, 2026-12-30) carries the shared spacing, type, and card pass. 1.10.2 OTA update 1 (`f6eb4f73`, 2026-12-25) carries the own Gists list fix for secret gists. OTA updates 1 (`b745144e`, 2026-12-15) and 2 (`9d723ac0`, 2026-12-16) for runtime 1.10.1 carried the Christmas snowfall, avatar hats, themed snow colours, and the whats-new dialog code. Earlier OTAs on 1.10.0 remain listed in the changelog. See [Changelog](../CHANGES.md#v1102-ota-update-2-december-30-2026).
-- **On GitHub main:** the Christmas special, the whats-new dialog, the 1.10.2 release prep through `9dd9a4d`, the own Gists list fix (`210791f`), and the UI token pass (`4a38bbf`, `a97a8a7`); strict lint in CI (D-052). See [Changelog](../CHANGES.md#v1102-ota-update-2-december-30-2026).
-- **Validation:** all 542 Vitest tests passed. The token pass was checked on the emulator in dark and light themes (2026-12-30). Secret gists on your own list were checked on the emulator after a fresh sign-in (2026-12-25). The Christmas special was checked on the emulator and Atharv's phone (2026-12-15 and 2026-12-16): snowfall with the tab pile and Settings toggle, red snow in the light theme, avatar hats, the whats-new show/dismiss/reopen cycle, and the refreshed launcher icon after prebuild. WorkManager's scheduled wakeup and release-build behavior still need verification.
+- **On GitHub main:** the 1.10.2 release, the whats-new dialog, the own Gists list fix (`210791f`), the UI token pass (`4a38bbf`, `a97a8a7`), and the site 404, crawl files, headers, and tap-target pass (`aa974d3`); strict lint in CI (D-052). See [Changelog](../CHANGES.md#v1102-ota-update-2-december-30-2026).
+- **Validation:** after snow and hat removal, 53 Vitest files and 546 tests passed. The token rotate path and the current Overview, Profile, and Settings screens were checked on the Pixel 10a emulator on December 31, with no snow and no avatar hats. Secret gists on your own list were checked on the emulator after a fresh sign-in (2026-12-25). WorkManager's scheduled wakeup and release-build behavior still need verification.
 - **Native build:** predictive back shipped in the 1.10.0 binary but shows no preview, verified on the emulator 2026-12-10 (callback path, no window animation; see [Maintenance](MAINTENANCE.md)).
 - **Deferred:** the Sentry bump remains tied to Expo's supported version; see [Maintenance](MAINTENANCE.md).
 

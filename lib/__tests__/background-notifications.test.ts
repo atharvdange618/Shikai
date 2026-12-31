@@ -56,6 +56,7 @@ import {
   areAlertsEnabled,
   disableAlerts,
   enableAlerts,
+  clearPatRejected,
   lostAlertsAccess,
   wasPatRejected,
 } from "@/lib/background-notifications";
@@ -208,6 +209,12 @@ describe("the background task", () => {
     await expect(m.task.run!()).resolves.toBe(1);
     expect(m.unregisterTaskAsync).toHaveBeenCalledWith(ALERTS_TASK);
     expect(wasPatRejected()).toBe(true);
+  });
+
+  it("clears the PAT-rejected flag after a new token is saved", () => {
+    m.store.set("notification-alerts.pat-rejected", true);
+    clearPatRejected();
+    expect(wasPatRejected()).toBe(false);
   });
 
   it("reports a failure when the poll throws", async () => {

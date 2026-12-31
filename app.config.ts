@@ -24,9 +24,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: "Shikai",
   slug: "shikai",
-  version: "1.10.2",
+  version: "1.10.3",
   orientation: "portrait",
-  icon: "./assets/images/icon-christmas.png",
+  icon: "./assets/images/icon.png",
   scheme: "shikai",
   userInterfaceStyle: "automatic",
   ios: {
@@ -36,11 +36,12 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   android: {
     adaptiveIcon: {
       backgroundColor: "#FAF9F6",
-      foregroundImage: "./assets/images/splash-icon-christmas.png",
+      foregroundImage: "./assets/images/splash-icon.png",
     },
     predictiveBackGestureEnabled: true,
     package: "com.atharvdange618.Shikai",
-    versionCode: 15,
+    versionCode: 16,
+    blockedPermissions: ["android.permission.SYSTEM_ALERT_WINDOW"],
     intentFilters: [
       {
         action: "VIEW",

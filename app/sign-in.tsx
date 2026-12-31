@@ -5,7 +5,7 @@ import { Image } from "expo-image";
 import * as Linking from "expo-linking";
 import * as WebBrowser from "expo-web-browser";
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, {
   FadeInDown,
   useAnimatedStyle,
@@ -15,6 +15,7 @@ import Animated, {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { KeyboardAvoid } from "@/components/shared/KeyboardAvoid";
+import { SecretField } from "@/components/shared/SecretField";
 import {
   FontFamily,
   FontSize,
@@ -25,6 +26,7 @@ import {
   type ColorTokens,
 } from "@/constants/theme";
 import { fetchUserInstallations, hasOwnInstallation, validateToken } from "@/lib/github-rest";
+import { patInputError } from "@/lib/pat-form";
 import type { GitHubUser } from "@/types/github.types";
 import { clearAllMMKV } from "@/lib/mmkv";
 import { prefetchOverview } from "@/lib/prefetch";
@@ -404,12 +406,13 @@ export default function SignInScreen() {
   }, [finalizeSession]);
 
   const handleTokenSignIn = useCallback(async () => {
-    const trimmed = tokenInput.trim();
-    if (!trimmed.startsWith("ghp_") && !trimmed.startsWith("github_pat_")) {
-      setTokenError("Token must start with ghp_ or github_pat_");
+    const inputError = patInputError(tokenInput);
+    if (inputError) {
+      setTokenError(inputError);
       return;
     }
 
+    const trimmed = tokenInput.trim();
     setTokenLoading(true);
     setTokenError(null);
 
@@ -508,31 +511,22 @@ export default function SignInScreen() {
                   Create a token
                 </Text>
               </Text>
-              <TextInput
-                style={s.tokenInput}
+              <SecretField
                 value={tokenInput}
                 onChangeText={(text) => {
                   setTokenInput(text);
                   setTokenError(null);
                 }}
                 placeholder="ghp_… or github_pat_…"
-                placeholderTextColor={colors.textMuted}
-                autoCapitalize="none"
-                autoCorrect={false}
-                secureTextEntry
                 editable={!tokenLoading}
+                textInputProps={{ style: s.tokenInput }}
               />
               <AnimatedPressable
-                style={[
-                  s.button,
-                  tokenLoading && s.buttonLoading,
-                  !tokenLoading && !tokenInput.trim() && s.buttonDisabled,
-                  buttonStyle,
-                ]}
+                style={[s.button, tokenLoading && s.buttonLoading, buttonStyle]}
                 onPress={handleTokenSignIn}
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
-                disabled={tokenLoading || !tokenInput.trim()}
+                disabled={tokenLoading}
               >
                 {tokenLoading ? (
                   <ActivityIndicator color={colors.textOnAccent} size="small" />
@@ -720,21 +714,11 @@ function buildStyles(colors: ColorTokens, isDark: boolean, topInset: number, bot
       opacity: 0.85,
     },
 
-    buttonDisabled: {
-      opacity: 0.5,
-    },
-
     tokenInput: {
-      width: "100%",
-      height: 54,
-      borderWidth: 1,
-      borderColor: colors.border,
+      minHeight: 54,
       borderRadius: Radius.md,
-      paddingHorizontal: Spacing.md,
       fontFamily: FontFamily.regular,
       fontSize: FontSize.body,
-      color: colors.textPrimary,
-      backgroundColor: colors.surfaceInset,
     },
 
     secondaryButton: {

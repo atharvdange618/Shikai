@@ -13,6 +13,16 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
   {
+    version: "1.10.3",
+    title: "What's new in Shikai 1.10.3",
+    lines: [
+      "• The launcher icon is the normal Shikai mark again.",
+      "• Snowfall and Santa hats are gone.",
+      "• Settings can rotate an access token without removing the old one first.",
+      "• About links Terms of Service next to Privacy Policy.",
+    ],
+  },
+  {
     version: "1.10.2",
     otaGroupId: "01a2c7bc-c7e7-790a-adf0-52501fe93e19",
     title: "What's new in this update",
@@ -26,7 +36,7 @@ export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
     title: "What's new in Shikai 1.10.2",
     lines: [
       "• The app icon wears a Santa hat for Christmas, and so does your profile picture.",
-      "• Snowfall from the recent update runs until December 31. It piles up on the tab bar, then clears and starts again. Turn it off in Settings, Appearance.",
+      "• Snowfall and Santa hats run from December 15 to 31. Snow piles up on the tab bar, then clears and starts again. Turn it off in Settings, Appearance.",
     ],
   },
 ];
