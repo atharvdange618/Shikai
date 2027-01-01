@@ -42,6 +42,7 @@ Entries D-001 to D-021 were backfilled on 2026-10-15 from commits, the changelog
 **Update, November 3, 2026.** `8c1fdcb` replaced `Linking.openURL` with `WebBrowser.openAuthSessionAsync` so the browser closes on return. The browser result and the Linking listener both reach the same completion function, with a guard against concurrent exchanges of one code. This follows the v1.8.0 tag. D-038 covers the separate blank-route bug found during phone testing.
 **Update, November 18, 2026: why a GitHub App and not an OAuth App.** The first OAuth flow (`bfb25d0`, 2026-05-07) used a classic OAuth App, with the client secret in the app bundle. The next day `2e30c35` moved the swap to the Worker and added the GitHub App install flow. A classic OAuth App can only ask for broad scopes: reading private repos means the `repo` scope, which also grants write access to every repo the user can reach. That contradicts D-001. A GitHub App asks for fine-grained, read-only permissions, so a leaked Shikai token can read but never write. Atharv recalled the reason on 2026-11-18; no commit at the time wrote it down.
 **Rejected.** Keeping PAT-only sign-in. Putting the secret in the app. Running a full backend that holds tokens. Staying on a classic OAuth App: its `repo` scope grants write access, which a read-only app should never hold.
+**Update, January 1, 2027: rate limit lives on the Worker.** The January 1 audit found no dashboard rule. The Worker is only on `workers.dev`, and this account has no Cloudflare zone, so a WAF rate-limit rule cannot attach. D-060 moves the per-IP cap onto a Workers Rate Limiting binding.
 **Consequences.** A GitHub App only sees the repos its installation covers. Users who picked "Only select repositories" miss the rest, so Settings links to the installation page (`a62a1e8`). The proxy deploys on its own and has its own `wrangler.toml`.
 
 ## D-003: An optional PAT covers what the App token can't
@@ -650,3 +651,17 @@ The comment rule uses Oxlint's own JavaScript and TypeScript comment tokens. It 
 **Consequences.** Rotate is the optional Settings PAT. Sign-in with a token is a new session, so it does not run this rotate path. First save now rejects a PAT from another GitHub account instead of storing it until a later restore check.
 
 **Revisit if.** Settings starts storing a PAT without an owner check, or GitHub stops returning the owner from `/user` for classic and fine-grained tokens.
+
+## D-060: Rate-limit the OAuth proxy with a Workers binding
+
+**Date.** 2027-01-01. **Status.** Accepted.
+
+**Context.** D-002 said a Cloudflare dashboard rule rate-limits the OAuth proxy per IP. The Worker is published only at `shikai-oauth-proxy.atharvdange618.workers.dev`. Zone WAF rules need a custom domain on a zone this account owns, and the January 1 audit found none. Anyone can POST to the Worker and drive GitHub's token endpoint.
+
+**Decision.** `oauth-proxy/wrangler.toml` binds `OAUTH_RATE_LIMITER` at 10 requests per 60 seconds. The Worker keys the limit on `CF-Connecting-IP` and returns HTTP 429 with `{"error":"rate_limited"}` before it calls GitHub. Cloudflare's Rate Limiting API is approximate and counted per location.
+
+**Rejected.** Waiting for a custom domain just to use a WAF rule. Leaving the public POST endpoint unlimited. A Durable Object counter, which is stricter than this public sign-in hop needs.
+
+**Consequences.** The limit deploys with the Worker. Dashboard WAF pages will still show no rule. Ten POSTs a minute is well above one real sign-in.
+
+**Revisit if.** The Worker moves onto a custom domain and a zone WAF rule is preferred, or sign-in starts failing because shared mobile IPs hit the cap.

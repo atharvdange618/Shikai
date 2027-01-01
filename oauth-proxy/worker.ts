@@ -1,6 +1,11 @@
+interface RateLimiter {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
+}
+
 interface Env {
   GITHUB_CLIENT_SECRET: string;
   GITHUB_CLIENT_ID: string;
+  OAUTH_RATE_LIMITER: RateLimiter;
 }
 
 const EXPECTED_REDIRECT_URI = "shikai://";
@@ -9,6 +14,12 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     if (request.method !== "POST") {
       return new Response("Method not allowed", { status: 405 });
+    }
+
+    const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+    const { success } = await env.OAUTH_RATE_LIMITER.limit({ key: ip });
+    if (!success) {
+      return Response.json({ error: "rate_limited" }, { status: 429 });
     }
 
     let body: unknown;

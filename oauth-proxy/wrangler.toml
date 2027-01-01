@@ -4,3 +4,11 @@ compatibility_date = "2025-01-01"
 
 [vars]
 GITHUB_CLIENT_ID = "Iv23liA5f2hKEDDogpFV"
+
+[[ratelimits]]
+name = "OAUTH_RATE_LIMITER"
+namespace_id = "1103"
+
+[ratelimits.simple]
+limit = 10
+period = 60

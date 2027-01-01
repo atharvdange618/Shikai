@@ -27,17 +27,21 @@ separately and is never committed.
 ## Abuse protection
 
 The Worker is a public POST endpoint. Anyone can call it to drive GitHub's token
-endpoint, so it needs a per-IP rate limit. This is a Cloudflare dashboard rule,
-not code:
+endpoint, so it rate limits each client IP.
 
-**Security → WAF → Rate limiting rules → Create rule**
+The live host is `shikai-oauth-proxy.atharvdange618.workers.dev`. Zone WAF
+rate-limit rules need a custom domain on a Cloudflare zone, and this account
+has none, so the limit lives on a Workers Rate Limiting binding in
+`wrangler.toml`:
 
-- Name: `oauth-proxy token exchange`
-- If incoming requests match: `Hostname equals` the Worker's host (the one in `EXPO_PUBLIC_OAUTH_PROXY_URL`) and
-  `Request Method equals POST`
-- Rate: `10 requests per 1 minute` per client IP
-- Then: `Block` for `1 minute`
-- Response: `429`
+- Binding: `OAUTH_RATE_LIMITER`
+- Key: `CF-Connecting-IP`
+- Rate: `10` requests per `60` seconds, per Cloudflare location
+- Over the limit: HTTP `429` with `{"error":"rate_limited"}`
 
 Ten per minute is well above a real sign-in (one exchange per attempt) and low
-enough to make scripted abuse pointless. Adjust down if logs stay quiet.
+enough to make scripted abuse pointless. The binding is approximate and
+per-location; a burst can slip a few extra requests. Adjust `limit` in
+`wrangler.toml` and redeploy if logs stay quiet.
+
+A GET still returns 405 and does not count toward the limit.

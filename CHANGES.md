@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Security
+
+- **OAuth proxy** rate-limits each client IP to 10 token exchanges per minute. The live Worker is only on `workers.dev`, so the cap is a Workers Rate Limiting binding rather than a zone WAF rule.
+
 ## v1.10.3 (January 1, 2027)
 
 **v1.10.3** (Android version code **16**) is available on [Google Play](https://play.google.com/store/apps/details?id=com.atharvdange618.Shikai) and [GitHub](https://github.com/atharvdange618/Shikai/releases/tag/v1.10.3). GitHub APK installs of this release get no OTA updates.
