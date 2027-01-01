@@ -665,3 +665,17 @@ The comment rule uses Oxlint's own JavaScript and TypeScript comment tokens. It 
 **Consequences.** The limit deploys with the Worker. Dashboard WAF pages will still show no rule. Ten POSTs a minute is well above one real sign-in.
 
 **Revisit if.** The Worker moves onto a custom domain and a zone WAF rule is preferred, or sign-in starts failing because shared mobile IPs hit the cap.
+
+## D-061: Close a deferred Expo alignment PR after the store release ships
+
+**Date.** 2027-01-01. **Status.** Accepted.
+
+**Context.** PR #62 aligned Expo SDK 58 packages on 2026-12-02 and stayed open, marked deferred until the next Android store release. That release was v1.10.3. The PR then conflicted with `main`, still named version `1.10.0`, and lagged `npx expo install --check`. Native bumps need a version bump and a new store build, so the old branch could not land as an OTA.
+
+**Decision.** Close a deferred Expo alignment PR once the store release it waited for has shipped. Leave the branch if the old diff is still useful. When the next store build is planned, regenerate the alignment from current `main`: follow `npx expo install --check`, keep the `react-native` pin, wait for Sentry `~8.33.0`, bump `version`, and test the new binary.
+
+**Rejected.** Merging #62 after v1.10.3. Rebasing the December 2 lockfile onto current `main`. Shipping the native bumps as an OTA.
+
+**Consequences.** `main` keeps the live app version. The next alignment starts from the versions Expo currently supports. `notes/MAINTENANCE.md` records how to merge the site Dependabot PRs that share `site/package-lock.json`.
+
+**Revisit if.** A deferred alignment PR is still current on the day of the store release and can merge without moving the app version backwards.

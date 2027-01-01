@@ -14,6 +14,7 @@ Read-only GitHub companion for Android. React Native + Expo SDK 58, expo-router,
 - The UI token pass (`2f238f6`) and what's-new matcher fix (`d3fc418`) shipped as 1.10.2 OTA update 2. Users see that dialog after the next update, once the Android update id is in the bundle. See D-056, D-057, D-058, and D-059.
 - Always run commands in Git Bash (`"C:\Program Files\Git\bin\bash.exe"`). It is the primary shell on this machine. Use PowerShell only when a task cannot be done in bash. Exported build variables live in Git Bash. The Cursor Shell tool starts in PowerShell, so pass the Git Bash executable rather than running PowerShell syntax.
 - Before every OTA publish or Play Store build, update the what's-new dialog copy in `lib/whats-new.ts`. See `notes/MAINTENANCE.md` and D-056.
+- Site Dependabot PRs share `site/package-lock.json`: merge one, then rebase or recreate the rest. A deferred Expo alignment PR closes after the store release it waited for ships. See `notes/MAINTENANCE.md` and D-061.
 
 ## Commands
 
