@@ -1,1 +1,2 @@
+sed -i.bak '/^Co-authored-by: .*<cursoragent@cursor\.com>/d' "$1" && rm -f "$1.bak"
 npm exec -- commitlint --edit "$1"
