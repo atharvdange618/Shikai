@@ -17,7 +17,7 @@ const entry: WhatsNewEntry = {
 describe("whatsNewFor", () => {
   it("finds the entry for a known version", () => {
     expect(whatsNewFor("1.10.2", null)?.version).toBe("1.10.2");
-    expect(whatsNewFor("1.10.3", null)?.title).toBe("What's new in Shikai 1.10.3");
+    expect(whatsNewFor("1.10.3", null)?.otaGroupId).toBe("01a2d2b4-68b0-7ff1-962a-3a08213e64ec");
   });
 
   it("returns null for a version with no entry", () => {

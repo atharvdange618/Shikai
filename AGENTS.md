@@ -4,7 +4,9 @@
 
 Read-only GitHub companion for Android. React Native + Expo SDK 58, expo-router, TypeScript strict mode.
 
-## Current progress (January 1, 2027)
+## Current progress (January 2, 2027)
+
+- 1.10.3 OTA update 1 (group `0e4da306`, Android update `01a2d2b4`) explains the unused Gists write permission on the sign-in screen. The Play description says the same and was sent for review on January 2. Its what's-new entry reaches users with the next 1.10.3 update (D-056).
 
 - v1.10.3 (`versionCode` 16) is live on Google Play and GitHub, tag `v1.10.3`. Play listing updated December 31, 2026, with the 1.10.3 What's new. It restores the normal launcher icon, drops `SYSTEM_ALERT_WINDOW` from release manifests, removes snowfall and Santa hats, and lets users rotate a PAT in Settings. Play screenshots in gitignored `store/screenshots/` were recaptured on December 31 from the Pixel 10a emulator. GitHub APK installs get no OTA. See `CHANGES.md`.
 - v1.10.2 (versionCode 15) shipped on Play and GitHub as tag `v1.10.2` (2026-12-16); v1.10.1 (versionCode 14) shipped before it. The 1.10.2 build carried the Santa hat launcher icon and the what's-new dialog (`75799cd`, `0ff781d`). Snowfall shipped earlier to 1.10.1 by OTA updates 1 (`b745144e`, 2026-12-15) and 2 (`9d723ac0`, 2026-12-16). Secret gists on your own list shipped to 1.10.2 as OTA update 1 (`f6eb4f73`, 2026-12-25). The shared spacing, type, and card pass shipped as 1.10.2 OTA update 2 (`01595fba`, 2026-12-30).

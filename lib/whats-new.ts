@@ -14,6 +14,14 @@ export interface WhatsNewEntry {
 export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
   {
     version: "1.10.3",
+    otaGroupId: "01a2d2b4-68b0-7ff1-962a-3a08213e64ec",
+    title: "What's new in this update",
+    lines: [
+      "• The sign-in screen explains the Gists permission. Shikai never writes to your gists.",
+    ],
+  },
+  {
+    version: "1.10.3",
     title: "What's new in Shikai 1.10.3",
     lines: [
       "• The launcher icon is the normal Shikai mark again.",

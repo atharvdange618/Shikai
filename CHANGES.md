@@ -2,13 +2,17 @@
 
 ## Unreleased
 
-### Improvements
-
-- **Gists permission** is explained on the token sign-in screen, the site and the policies: sign-in asks for write access to list secret gists, and Shikai never writes to them. The token hint now names the `gist` scope.
-
 ### Security
 
 - **OAuth proxy** rate-limits each client IP to 10 token exchanges per minute. The live Worker is only on `workers.dev`, so the cap is a Workers Rate Limiting binding rather than a zone WAF rule.
+
+## v1.10.3 OTA update 1 (January 2, 2027)
+
+Android update for runtime `1.10.3` on the `production` channel. Update group `0e4da306-1064-4740-ba74-c9146146fad4`. [Update source](https://github.com/atharvdange618/Shikai/commit/648bf46ca59447639bb9ff9d41a6c73bf5bbbb04)
+
+### Improvements
+
+- **Gists permission** is explained on the sign-in screen: Shikai never writes to your gists. The token hint now names the `gist` scope.
 
 ## v1.10.3 (January 1, 2027)
 
