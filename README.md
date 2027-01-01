@@ -101,7 +101,7 @@ Pick your favourite from Profile > Settings > Appearance. Selection persists acr
 
 ### Offline Support
 
-Network state detection with MMKV-backed disk persistence. The app works offline with cached data and shows a banner when you're disconnected. Ephemeral queries are excluded from disk cache.
+Network state detection with MMKV-backed disk persistence. The app works offline with data cached in the last 24 hours and shows a banner when you're disconnected. Ephemeral queries are excluded from disk cache.
 
 ### Additional Features
 
@@ -127,7 +127,7 @@ This guide describes the current source. See which changes are in each release i
 ## Getting Started
 
 1. Open Shikai and tap **Sign in with GitHub**
-2. Authorize the app (read-only permissions only)
+2. Authorize the app. Access to your code, issues and pull requests is read-only. The one write permission is Gists, which Shikai [never uses to write](#security)
 3. Choose which repositories Shikai can read, or skip for now
 4. Your dashboard loads instantly
 5. Optionally, add a PAT in Profile > Settings > Account > Access token for notifications, your work, and issue search
@@ -141,6 +141,7 @@ No browser handy, or GitHub's device verification getting in the way? Use **Sign
 Shikai takes security seriously:
 
 - **Read-only repositories** - Browse your repos without changing them. With a notification token, you can mark notifications as read.
+- **Unused Gists write permission** - GitHub has no read-only Gists permission, and secret gists don't show without it, so sign-in asks for write access. Shikai never uses it to write: it does not create, edit or delete gists.
 - **Secure token exchange** - OAuth codes are exchanged for tokens by a Cloudflare Worker proxy, so the client secret never ships inside the app
 - **On-device encryption** - Tokens stored with `expo-secure-store` (Keychain/Keystore)
 - **Root/debugger detection** - Blocks usage on compromised environments

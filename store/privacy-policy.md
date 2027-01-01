@@ -1,10 +1,12 @@
 # Privacy Policy - Shikai
 
-**Last updated:** December 4, 2026
+**Last updated:** January 2, 2027
 
 ## Overview
 
 This policy covers the Shikai Android app and website. Shikai shows GitHub data without changing your repositories. If you add a token for notifications, you can mark notifications as read on GitHub.
+
+Signing in also asks for write access to your gists, because GitHub has no read-only option and your secret gists don't show without it. Shikai does not use that write access: it never creates, edits, or deletes a gist.
 
 ## Data Collection
 

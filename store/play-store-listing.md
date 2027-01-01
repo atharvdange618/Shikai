@@ -49,6 +49,6 @@ SECURITY
 Your OAuth code is exchanged for a token through a Cloudflare Worker proxy, so the client secret never ships inside the app. The token is kept in Android's encrypted storage and sent only to GitHub. The app detects rooted devices and debuggers to prevent usage on compromised environments.
 
 READ-ONLY BY DESIGN
-Browse your repositories without changing them. If you add a notification token, you can mark notifications as read on GitHub.
+Browse your repositories without changing them. If you add a notification token, you can mark notifications as read on GitHub. Sign-in asks for Gists write access only because GitHub has no read-only option for secret gists. Shikai never creates, edits, or deletes a gist.
 
 Built by Atharv Dange.

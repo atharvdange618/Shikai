@@ -52,7 +52,7 @@ I was the sole developer and designer on this. UI/UX, React Native implementatio
 
 ## The Solution
 
-Shikai is read-only by design. No write operations, no merge buttons. You open it, browse, and nothing bad happens.
+Shikai is read-only by design. No merge buttons, and the only thing it can change is marking notifications as read. Sign-in asks for Gists write so your secret gists show up, but Shikai never writes to them. You open it, browse, and nothing bad happens.
 
 ### Core Features
 
@@ -89,7 +89,7 @@ Three ideas drove the design:
 
 - **State and data**: TanStack Query for server state (caching, background refetching). Zustand for client state (auth tokens, sign-in state, watchlist). TanStack Query persists to MMKV with a 24-hour max age. Individual queries set their own stale times. Stale time controls background refetch frequency (5min default). Persist max age controls how long data survives offline (24h). They serve different purposes. MMKV was chosen over AsyncStorage because it is synchronous and ~30x faster; a thin async wrapper makes it compatible with TanStack Query's persister.
 - **Navigation**: Expo Router, file-based. Tabs layout (Overview, Repos, Search, Profile) with stack screens for repo details, user profiles, and settings.
-- **UI and animations**: Reanimated and Gesture Handler for 60fps animations on the UI thread. FlashList for large lists. React Native SVG for the contribution heatmap.
+- **UI and animations**: Reanimated and Gesture Handler for animations on the UI thread. FlashList for large lists. React Native SVG for the contribution heatmap.
 - **Prefetching**: A `lib/prefetch.ts` module with a 3-layer architecture (detailed in Challenges).
 - **Dual API**: REST for most data (repos, commits, issues, PRs, notifications, files). GraphQL for contribution graphs, pinned repos, and aggregate stats where it avoids over-fetching.
 - **Why not Octokit?**: GitHub's official `@octokit/rest` is built for Node.js and browsers. In React Native, a thin axios wrapper was simpler: one client handles both REST and GraphQL, custom interceptors track rate limits globally and sign out on a 401 from the session token, and the same auth path serves both OAuth tokens and PATs without Octokit's plugin adapters. The bundle is also smaller (~15KB vs ~50KB+).

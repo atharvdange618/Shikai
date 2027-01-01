@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Improvements
+
+- **Gists permission** is explained on the token sign-in screen, the site and the policies: sign-in asks for write access to list secret gists, and Shikai never writes to them. The token hint now names the `gist` scope.
+
 ### Security
 
 - **OAuth proxy** rate-limits each client IP to 10 token exchanges per minute. The live Worker is only on `workers.dev`, so the cap is a Workers Rate Limiting binding rather than a zone WAF rule.

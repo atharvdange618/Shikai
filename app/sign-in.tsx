@@ -505,8 +505,9 @@ export default function SignInScreen() {
           ) : showTokenInput ? (
             <>
               <Text style={s.tokenHint}>
-                The token needs the <Text style={s.bold}>repo</Text> and{" "}
-                <Text style={s.bold}>read:user</Text> scopes.{" "}
+                The token needs the <Text style={s.bold}>repo</Text>,{" "}
+                <Text style={s.bold}>read:user</Text> and <Text style={s.bold}>gist</Text> scopes.
+                Shikai never writes to your gists.{" "}
                 <Text style={s.link} onPress={() => Linking.openURL(NEW_TOKEN_URL)}>
                   Create a token
                 </Text>
@@ -589,7 +590,7 @@ export default function SignInScreen() {
             </Animated.View>
           )}
 
-          <Text style={s.footerNote}>Read-only. Shikai never changes your GitHub data.</Text>
+          <Text style={s.footerNote}>Read-only. Shikai never changes your repos or gists.</Text>
         </Animated.View>
       </View>
     </KeyboardAvoid>

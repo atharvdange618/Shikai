@@ -160,7 +160,8 @@
           <div class="verbs-note rv">
             <p>
               <b>Authorize once, read-only.</b> Choose which repositories Shikai can see when you
-              authorize the app.
+              authorize the app. It asks for Gists write to list your secret gists, and never writes
+              to them.
             </p>
             <p>
               <b>Nothing to mis-tap.</b> No accidental merge on a tiny screen, no noise from a full
@@ -631,8 +632,9 @@
                 <div>
                   <b>Read-only by design</b
                   ><span
-                    >Shikai never changes your repositories. You can mark notifications as read when
-                    you add a token.</span
+                    >Shikai never changes your repositories or gists. You can mark notifications as
+                    read when you add a token. GitHub has no read-only Gists permission, so sign-in
+                    asks for write access that Shikai never uses.</span
                   >
                 </div>
               </li>
