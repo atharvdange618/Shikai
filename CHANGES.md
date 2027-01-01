@@ -36,7 +36,7 @@
 
 ## v1.10.2 OTA update 2 (December 30, 2026)
 
-Android update for runtime `1.10.2` on the `production` channel. Update group `01595fba-c701-463d-83c1-68237d79b5f1`. [Update source](https://github.com/atharvdange618/Shikai/commit/a97a8a71163702a35933123622d8e4cb58232aa7)
+Android update for runtime `1.10.2` on the `production` channel. Update group `01595fba-c701-463d-83c1-68237d79b5f1`. [Update source](https://github.com/atharvdange618/Shikai/commit/d3fc418cda4b7b43dd55133e5c4691da5e4bdfed)
 
 ### Improvements
 
@@ -44,7 +44,7 @@ Android update for runtime `1.10.2` on the `production` channel. Update group `0
 
 ## v1.10.2 OTA update 1 (December 25, 2026)
 
-Android update for runtime `1.10.2` on the `production` channel. Update group `f6eb4f73-b06f-431b-9848-86a79d2fec12`. [Update source](https://github.com/atharvdange618/Shikai/commit/210791fbc34fa11d2bbb19699a7e8fb038d07042)
+Android update for runtime `1.10.2` on the `production` channel. Update group `f6eb4f73-b06f-431b-9848-86a79d2fec12`. [Update source](https://github.com/atharvdange618/Shikai/commit/05cd95228d153836a99bbaa31813f4882163d213)
 
 ### Fixes
 
